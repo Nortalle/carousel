@@ -2,7 +2,7 @@
 
 Decisions are recorded with [MADR](https://adr.github.io/madr/), one file per
 decision, named `NNNN-short-title.md` (for example
-`0001-record-decisions-with-madr.md`). Start from
+`0001-record-decisions-as-madr-files.md`). Start from
 [`adr-template.md`](adr-template.md).
 
 Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
@@ -12,30 +12,24 @@ Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
 
 | ADR | Title | Status |
 | --- | ----- | ------ |
-
-None yet.
+| [0001](0001-record-decisions-as-madr-files.md) | Record decisions as MADR files in the repository | accepted |
+| [0002](0002-use-a-devcontainer-as-the-reference-environment.md) | Use a devcontainer as the reference development environment | accepted |
+| [0003](0003-base-the-devcontainer-on-the-devcontainers-debian-image.md) | Base the devcontainer on the Dev Containers Debian trixie image, pinned by digest | accepted |
+| [0004](0004-use-the-openscad-language-support-extension.md) | Use the OpenSCAD Language Support extension in VS Code | proposed |
+| [0005](0005-use-editorconfig-as-the-formatting-reference.md) | Use EditorConfig as the formatting reference | accepted |
+| [0006](0006-install-the-github-cli-with-a-devcontainer-feature.md) | Install the GitHub CLI with a devcontainer feature | accepted |
+| [0007](0007-use-github-actions-for-ci.md) | Use GitHub Actions for continuous integration | accepted |
+| [0008](0008-lock-github-actions-with-gh-actions-lock.md) | Lock GitHub Actions with gh actions-lock | accepted |
+| [0009](0009-use-dependabot-for-updates.md) | Use Dependabot to propose updates | accepted |
+| [0010](0010-model-the-design-in-openscad.md) | Model the design in OpenSCAD | accepted |
+| [0011](0011-publish-the-project-site-on-github-pages.md) | Publish the project site on GitHub Pages | accepted |
+| [0012](0012-host-the-repository-on-github.md) | Host the repository on GitHub, public | accepted |
+| [0013](0013-write-scenarios-in-gherkin.md) | Write scenarios in Gherkin | accepted |
+| [0014](0014-license-the-hardware-design-under-cern-ohl-s-2-0.md) | License the hardware design under CERN-OHL-S-2.0 | accepted |
+| [0015](0015-license-the-documentation-under-cc-by-sa-4-0.md) | License the documentation under CC BY-SA 4.0 | proposed |
+| [0016](0016-license-the-scripts-under-gpl-3-0-or-later.md) | License the scripts under GPL-3.0-or-later | proposed |
+| [0017](0017-declare-licences-per-file-with-reuse.md) | Declare licences per file with the REUSE specification | proposed |
 
 ## Provisional choices
 
-Choices made before Step 0, for the repository skeleton or by the maintainer.
-Each one gets an ADR during Step 0.
-
-- Record decisions as MADR files in `docs/decisions/`.
-- Use a devcontainer as the reference environment, based on
-  `mcr.microsoft.com/devcontainers/base` (Debian trixie), pinned by tag and
-  digest; CI builds the same Dockerfile.
-- Use the VS Code extension `Leathong.openscad-language-support` (to verify in
-  the spike).
-- Use GitHub Actions for CI, with actions locked by `gh actions-lock`.
-- Use Dependabot to propose updates of actions and of the devcontainer.
-- Model in OpenSCAD, parametric (maintainer's decision; version and
-  installation chosen by the spike).
-- Publish the project site on GitHub Pages (maintainer's decision).
-- Install the GitHub CLI in the devcontainer through the
-  `ghcr.io/devcontainers/features/github-cli:1` feature.
-- Use the VS Code extension `EditorConfig.EditorConfig`, with `.editorconfig`
-  as the formatting reference.
-- Use Gherkin for scenarios (maintainer's decision; how they are run is
-  decided in the test strategy).
-- Hardware licence CERN-OHL-S-2.0 (maintainer's decision), covering the whole
-  repository until documentation and scripts licences are chosen.
+None. Every choice made before Step 0 now has an ADR.
