@@ -55,3 +55,5 @@ Reviewers check item m4 of the project-conventions skill; the test strategy (Ste
 ## More information
 
 EditorConfig: https://editorconfig.org/ (checked 2026-12-25).
+
+The maintainer confirmed this decision on 2026-12-25, after the Step 0 review.

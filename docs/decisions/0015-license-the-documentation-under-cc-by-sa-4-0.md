@@ -1,6 +1,7 @@
 ---
-status: proposed
+status: accepted
 date: 2026-12-25
+decision-makers: maintainer
 ---
 
 # License the documentation under CC BY-SA 4.0

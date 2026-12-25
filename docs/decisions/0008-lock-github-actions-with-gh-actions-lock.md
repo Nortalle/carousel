@@ -55,3 +55,5 @@ The workflow "Verify actions lockfile" fails if the lockfile and the workflows d
 ## More information
 
 gh-actions-lock: https://github.com/github/gh-actions-lock (verify/v0.5.1, checked 2026-12-25).
+
+The maintainer confirmed this decision on 2026-12-25, after the Step 0 review.

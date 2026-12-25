@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Carousel contributors
+# SPDX-License-Identifier: CC0-1.0
+#
+# Licence of every file, per ADR-0014 to ADR-0017. When several annotations
+# match a file, the last one wins. There is no catch-all: a file that no
+# annotation matches makes `reuse lint` fail, so its licence gets decided.
+# A licence text goes in LICENSES/ when the first file under it appears
+# (CERN-OHL-S-2.0 is also in LICENSE).
+
+version = 1
+
+[[annotations]]
+path = "cad/**"
+SPDX-FileCopyrightText = "2026 Carousel contributors"
+SPDX-License-Identifier = "CERN-OHL-S-2.0"
+
+[[annotations]]
+path = ["scripts/**", "site/**"]
+SPDX-FileCopyrightText = "2026 Carousel contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = ["**/*.md", "docs/**", ".claude/**", "features/**"]
+SPDX-FileCopyrightText = "2026 Carousel contributors"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = [".github/**", ".devcontainer/**", ".editorconfig", ".gitattributes", ".gitignore"]
+SPDX-FileCopyrightText = "2026 Carousel contributors"
+SPDX-License-Identifier = "CC0-1.0"

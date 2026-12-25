@@ -55,3 +55,5 @@ Chosen option: "GitHub Actions", because it sits with the repository and deploys
 ## More information
 
 GitHub Actions documentation: https://docs.github.com/en/actions (checked 2026-12-25).
+
+The maintainer confirmed this decision on 2026-12-25, after the Step 0 review.

@@ -21,4 +21,5 @@ question (Q-07 in `docs/00-framing/scope.md`).
   cabinet, reference fablab, scope, concept study, glossary and risk
   register, with their reviewer reports.
 - ADRs 0001 to 0017, recording every choice made before Step 0 and the
-  proposed licences for documentation and scripts.
+  licences for documentation and scripts.
+- Per-file licence declarations: `REUSE.toml` and `LICENSES/`.

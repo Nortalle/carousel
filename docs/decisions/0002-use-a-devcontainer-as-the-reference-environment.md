@@ -56,3 +56,5 @@ The CI job "Devcontainer image" builds `.devcontainer/Dockerfile` on every push 
 ## More information
 
 Development Containers specification: https://containers.dev/ (checked 2026-12-25).
+
+The maintainer confirmed this decision on 2026-12-25, after the Step 0 review.

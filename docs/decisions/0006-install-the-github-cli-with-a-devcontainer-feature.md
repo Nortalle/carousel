@@ -54,3 +54,5 @@ Chosen option: "Feature `ghcr.io/devcontainers/features/github-cli:1`", because 
 ## More information
 
 Feature: https://github.com/devcontainers/features/tree/main/src/github-cli; Dependabot devcontainers updater: https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories. Both checked 2026-12-25.
+
+The maintainer confirmed this decision on 2026-12-25, after the Step 0 review.

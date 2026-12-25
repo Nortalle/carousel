@@ -26,9 +26,9 @@ Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
 | [0012](0012-host-the-repository-on-github.md) | Host the repository on GitHub, public | accepted |
 | [0013](0013-write-scenarios-in-gherkin.md) | Write scenarios in Gherkin | accepted |
 | [0014](0014-license-the-hardware-design-under-cern-ohl-s-2-0.md) | License the hardware design under CERN-OHL-S-2.0 | accepted |
-| [0015](0015-license-the-documentation-under-cc-by-sa-4-0.md) | License the documentation under CC BY-SA 4.0 | proposed |
-| [0016](0016-license-the-scripts-under-gpl-3-0-or-later.md) | License the scripts under GPL-3.0-or-later | proposed |
-| [0017](0017-declare-licences-per-file-with-reuse.md) | Declare licences per file with the REUSE specification | proposed |
+| [0015](0015-license-the-documentation-under-cc-by-sa-4-0.md) | License the documentation under CC BY-SA 4.0 | accepted |
+| [0016](0016-license-the-scripts-under-gpl-3-0-or-later.md) | License the scripts under GPL-3.0-or-later | accepted |
+| [0017](0017-declare-licences-per-file-with-reuse.md) | Declare licences per file with the REUSE specification | accepted |
 
 ## Provisional choices
 

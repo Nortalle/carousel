@@ -68,3 +68,5 @@ Chosen option: "`mcr.microsoft.com/devcontainers/base:2.2.7-trixie`, pinned by d
 ## More information
 
 Tags (including `2.2.7-bookworm` and `ubuntu24.04`) checked with the registry API on 2026-12-25: https://mcr.microsoft.com/v2/devcontainers/base/tags/list. Debian `openscad` versions: https://sources.debian.org/src/openscad/; bookworm support: https://www.debian.org/releases/bookworm/. Docker Hub `openscad/openscad`: https://hub.docker.com/r/openscad/openscad (checked 2026-12-25).
+
+The maintainer confirmed this decision on 2026-12-25, after the Step 0 review.

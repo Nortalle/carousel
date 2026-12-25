@@ -55,3 +55,5 @@ Chosen option: "Dependabot version updates", because it is built into GitHub and
 ## More information
 
 Dependabot supported ecosystems: https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories (checked 2026-12-25).
+
+The maintainer confirmed this decision on 2026-12-25, after the Step 0 review.

@@ -78,6 +78,8 @@ Keep design "just enough": no feature outside the stated scope.
 
 - Parametric modelling with OpenSCAD.
 - Hardware licence: CERN-OHL-S-2.0.
+- Documentation licence: CC-BY-SA-4.0; scripts and site code:
+  GPL-3.0-or-later; licences declared per file with REUSE (ADRs 0015 to 0017).
 - Strong focus on repairability, with standard screws and standard materials.
 - Static checks and automated tests wherever feasible.
 - Project site on GitHub Pages.
@@ -103,7 +105,6 @@ Keep design "just enough": no feature outside the stated scope.
 - Manual protocol: friction, jamming, load, repair.
 - Site: animation, 3D view, files to download; later, cabinet dimensions typed
   in and rendered with openscad-wasm.
-- Documentation and scripts licences: to choose in the framing.
 
 ## Conventions
 

@@ -1,6 +1,7 @@
 ---
-status: proposed
+status: accepted
 date: 2026-12-25
+decision-makers: maintainer
 ---
 
 # Declare licences per file with the REUSE specification

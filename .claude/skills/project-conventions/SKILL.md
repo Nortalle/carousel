@@ -156,11 +156,19 @@ them in an ADR first.
 
 ### 9. Licensing
 
-- The hardware design is under CERN-OHL-S-2.0 (`LICENSE`). Until an ADR in
-  Step 0 chooses licences for documentation and scripts, the whole repository
-  is under CERN-OHL-S-2.0.
+- Every file has a licence declared per the REUSE specification (ADR-0017):
+  hardware design (`cad/` and what is made from it) CERN-OHL-S-2.0 (`LICENSE`);
+  documentation, `CLAUDE.md`, skills and scenarios CC-BY-SA-4.0; scripts and
+  site code GPL-3.0-or-later; configuration files, and issue and pull request
+  templates, CC0-1.0. The licence of tests is chosen in Step 3.
+- `REUSE.toml` maps paths to licences, with no catch-all; a new folder or
+  file kind that fits no annotation gets one there, following the ADRs. When the first file under a licence appears, its
+  text goes in `LICENSES/` (`reuse download <SPDX-ID>`), and `reuse lint`
+  passes.
+- Never copy code or text from a file under one licence into a file under
+  another (risk R-19).
 - Third-party material (fonts, libraries, images) is committed only with its
-  licence and source recorded next to it.
+  licence and source recorded, in its own header or in `REUSE.toml`.
 
 ### 10. Project skills
 

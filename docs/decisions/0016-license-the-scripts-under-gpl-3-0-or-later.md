@@ -1,6 +1,7 @@
 ---
-status: proposed
+status: accepted
 date: 2026-12-25
+decision-makers: maintainer
 ---
 
 # License the scripts under GPL-3.0-or-later

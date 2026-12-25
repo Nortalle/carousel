@@ -61,3 +61,5 @@ The reviewer checklists of the [project-conventions](../../.claude/skills/projec
 ## More information
 
 MADR 4.0.0 (2024-09-17): https://adr.github.io/madr/ and https://github.com/adr/madr/releases; Nygard, "Documenting Architecture Decisions" (2011): https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions. Checked 2026-12-25.
+
+The maintainer confirmed this decision on 2026-12-25, after the Step 0 review.

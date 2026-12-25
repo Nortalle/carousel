@@ -40,7 +40,17 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and
 
 ## License
 
-The design is licensed under the
-[CERN Open Hardware Licence Version 2 - Strongly Reciprocal](LICENSE)
-(CERN-OHL-S-2.0). Licences for the documentation and scripts will be chosen
-during the framing; until then, CERN-OHL-S-2.0 covers the whole repository.
+Each file declares its licence following the [REUSE specification](https://reuse.software/)
+([ADR-0017](docs/decisions/0017-declare-licences-per-file-with-reuse.md));
+[`REUSE.toml`](REUSE.toml) maps folders to licences and the texts are in
+[`LICENSES/`](LICENSES/).
+
+- Hardware design (OpenSCAD sources and the files made from them):
+  [CERN-OHL-S-2.0](LICENSE)
+  ([ADR-0014](docs/decisions/0014-license-the-hardware-design-under-cern-ohl-s-2-0.md)).
+- Documentation, including `CLAUDE.md` and the project skills: CC-BY-SA-4.0
+  ([ADR-0015](docs/decisions/0015-license-the-documentation-under-cc-by-sa-4-0.md)).
+- Scripts and site code: GPL-3.0-or-later
+  ([ADR-0016](docs/decisions/0016-license-the-scripts-under-gpl-3-0-or-later.md)).
+- Configuration files, and issue and pull request templates: CC0-1.0.
+- Tests: chosen with the test strategy (Step 3).
