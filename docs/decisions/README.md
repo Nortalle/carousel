@@ -29,6 +29,8 @@ Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
 | [0015](0015-license-the-documentation-under-cc-by-sa-4-0.md) | License the documentation under CC BY-SA 4.0 | accepted |
 | [0016](0016-license-the-scripts-under-gpl-3-0-or-later.md) | License the scripts under GPL-3.0-or-later | accepted |
 | [0017](0017-declare-licences-per-file-with-reuse.md) | Declare licences per file with the REUSE specification | accepted |
+| [0018](0018-install-openscad-2026-11-from-the-release-appimage.md) | Install OpenSCAD 2026.11 from the release AppImage | proposed |
+| [0019](0019-gate-models-on-openscad-warnings-without-sca2d.md) | Gate models on OpenSCAD warnings, without sca2d | proposed |
 
 ## Provisional choices
 

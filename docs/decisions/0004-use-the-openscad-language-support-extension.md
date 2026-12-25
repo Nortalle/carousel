@@ -23,7 +23,7 @@ The maintainer requires a VS Code extension for OpenSCAD in the devcontainer ([C
 
 ## Decision outcome
 
-Chosen option: "`Leathong.openscad-language-support`", because it bundles a language server (completion, go-to-definition, hover, simple diagnostics) and a formatter, and also launches the external OpenSCAD for preview. It stays proposed until the spike confirms it works in the devcontainer.
+Chosen option: "`Leathong.openscad-language-support`", because it bundles a language server (completion, go-to-definition, hover, rename; the spike found it publishes no diagnostics) and a formatter, and also launches the external OpenSCAD for preview. It stays proposed until the spike confirms it works in the devcontainer.
 
 ### Consequences
 
