@@ -68,7 +68,8 @@ Significant choices are recorded as MADR files in `docs/decisions/`.
 Actions are pinned in `.github/workflows/actions.lock`, checked by the
 "Verify actions lockfile" workflow. After changing a workflow, or on a
 Dependabot pull request that bumps an action, run `gh actions-lock` on the
-branch and commit the updated lockfile, or the check fails.
+branch and commit the updated lockfile, or the check fails. The extension is installed with
+`gh extension install github/gh-actions-lock`.
 
 ## Reporting issues
 
