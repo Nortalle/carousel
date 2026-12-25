@@ -64,11 +64,20 @@ def top_row(Wl, Hl, r):
 ACCESS = "row"   # "row": any top place; "front": the front top place only
 
 
+@functools.lru_cache(maxsize=None)
+def front_place(Wl, Hl, r):
+    """First arc length where the reference point is within ROW of the front column."""
+    s = Hl - r
+    while track(s, Wl, Hl, r, 0, 0)[0] > ROW:
+        s += 1
+    return s
+
+
 def reaches_top(n, q, Wl, Hl, r):
     P = length(Wl, Hl, r)
     lo, hi = top_row(Wl, Hl, r)
-    if ACCESS == "front":                         # from the end of the top run
-        lo = Hl - r + math.pi * r / 2 + Wl - 2 * r
+    if ACCESS == "front":                         # within ROW of the front column and of the top run
+        lo = front_place(Wl, Hl, r)
     smax = P - (n - 1) * q
     return smax >= 0 and all(max(lo - i * q, 0) <= min(hi - i * q, smax) for i in range(n))
 
