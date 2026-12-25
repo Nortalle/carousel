@@ -1,0 +1,16 @@
+# T-01 and T-03, concept A1; spike/mechanism 52826f5; 2026-12-25; a1.py in the spike-model image
+# plan 564 x 520 mm, item height 280 mm, 2 levels, at least 3 trays per level
+gap_mm,trays_per_level,R_mm,L_mm,tray_mm,corner_mm,min_distance_mm,usable_volume
+10,3,150,0,160x270,48,10.3,28.8%
+25,3,140,0,150x240,45,25.7,23.6%
+# plan 564 x 468 mm, item height 280 mm, 2 levels, at least 2 trays per level
+gap_mm,trays_per_level,R_mm,L_mm,tray_mm,corner_mm,min_distance_mm,usable_volume
+10,2,100,0,180x300,54,13.5,24.5%
+25,2,100,0,160x280,48,25.1,20.0%
+# plan 564 x 572 mm, item height 280 mm, 2 levels, at least 2 trays per level
+gap_mm,trays_per_level,R_mm,L_mm,tray_mm,corner_mm,min_distance_mm,usable_volume
+10,2,120,10,230x360,69,10.0,38.7%
+25,2,120,10,210x330,63,26.6,32.0%
+# first run, at least 2 trays per level (plan 564 x 520 mm, item height 280 mm)
+10,2,110,10,210x320,63,10.0,30.9%
+25,2,110,0,190x310,57,25.5,26.9%

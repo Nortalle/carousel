@@ -1,0 +1,41 @@
+# T-02 and T-03, concept A2; spike/mechanism bd4196a; 2026-12-25; a2.py in the spike-model image
+# plan 564 x 520 mm, item height 280 mm, 2 levels; levels fit the 684 mm usable height: yes; volumes as shares of the reference 0.2006 m3
+rows,gap_mm,trays_per_level,tray_mm,min_clearance_mm,max_steps,usable_volume
+2,10,3,267x245,10.0,3,47.3%
+2,25,3,244x222,25.0,3,38.8%
+3,10,5,267x160,10.0,8,49.4%
+3,25,5,244x140,25.0,8,38.6%
+4,10,7,267x118,10.0,14,48.4%
+4,25,7,244x99,25.0,14,35.7%
+# plan 564 x 468 mm, item height 280 mm, 2 levels; levels fit the 684 mm usable height: yes; volumes as shares of the reference 0.2006 m3
+rows,gap_mm,trays_per_level,tray_mm,min_clearance_mm,max_steps,usable_volume
+2,10,3,267x219,10.0,3,41.9%
+2,25,3,244x196,25.0,3,33.9%
+3,10,5,267x143,10.0,8,43.3%
+3,25,5,244x123,25.0,8,33.1%
+4,10,7,267x104,10.0,14,42.1%
+4,25,7,244x86,25.0,14,30.0%
+# plan 564 x 572 mm, item height 280 mm, 2 levels; levels fit the 684 mm usable height: yes; volumes as shares of the reference 0.2006 m3
+rows,gap_mm,trays_per_level,tray_mm,min_clearance_mm,max_steps,usable_volume
+2,10,3,267x271,10.0,3,52.8%
+2,25,3,244x248,25.0,3,43.7%
+3,10,5,267x177,10.0,8,55.4%
+3,25,5,244x157,25.0,8,44.0%
+4,10,7,267x130,10.0,14,54.7%
+4,25,7,244x112,25.0,14,41.5%
+# plan 564 x 520 mm, item height 252 mm, 2 levels; levels fit the 684 mm usable height: yes; volumes as shares of the reference 0.2006 m3
+rows,gap_mm,trays_per_level,tray_mm,min_clearance_mm,max_steps,usable_volume
+2,10,3,267x245,10.0,3,42.6%
+2,25,3,244x222,25.0,3,34.9%
+3,10,5,267x160,10.0,8,44.4%
+3,25,5,244x140,25.0,8,34.7%
+4,10,7,267x118,10.0,14,43.6%
+4,25,7,244x99,25.0,14,32.2%
+# plan 564 x 520 mm, item height 308 mm, 2 levels; levels fit the 684 mm usable height: no; volumes as shares of the reference 0.2006 m3
+rows,gap_mm,trays_per_level,tray_mm,min_clearance_mm,max_steps,usable_volume
+2,10,3,267x245,10.0,3,52.1%
+2,25,3,244x222,25.0,3,42.7%
+3,10,5,267x160,10.0,8,54.3%
+3,25,5,244x140,25.0,8,42.4%
+4,10,7,267x118,10.0,14,53.3%
+4,25,7,244x99,25.0,14,39.3%

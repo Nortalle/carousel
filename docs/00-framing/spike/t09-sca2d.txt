@@ -1,0 +1,61 @@
+# T-09, sca2d 0.4.0 (pip, python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f, Dockerfile.sca2d); spike/toolchain d84de5b; 2026-12-25; sca2d <file> for each file
+== test_model.scad
+test_model.scad:3:1: I4001: File test_model.scad has no docstring.
+test_model.scad:3:1: I1002: Overly complicated expression contains 7 tokens.
+test_model.scad:3:1: I3001: Global: outline does not match upper case naming style.
+test_model.scad:4:1: I3001: Global: w does not match upper case naming style.
+test_model.scad:4:10: I3001: Global: d does not match upper case naming style.
+test_model.scad:4:19: I3001: Global: h does not match upper case naming style.
+test_model.scad:4:28: I3001: Global: wall does not match upper case naming style.
+test_model.scad:4:38: I3001: Global: r does not match upper case naming style.
+test_model.scad:4:46: I3001: Global: hole_d does not match upper case naming style.
+test_model.scad:6:1: I4002: Module rounded has no docstring.
+test_model.scad:6:16: W2002: Overwriting `w` variable from a lower scope.
+test_model.scad:6:19: W2002: Overwriting `d` variable from a lower scope.
+test_model.scad:6:22: W2002: Overwriting `r` variable from a lower scope.
+test_model.scad:7:3: I0004: Module call scope is defined implicitly rather than with braces
+test_model.scad:7:17: I0004: Module call scope is defined implicitly rather than with braces
+test_model.scad:10:1: I4002: Module tray has no docstring.
+test_model.scad:12:5: I0004: Module call scope is defined implicitly rather than with braces
+test_model.scad:13:5: I0004: Module call scope is defined implicitly rather than with braces
+test_model.scad:13:29: I0004: Module call scope is defined implicitly rather than with braces
+test_model.scad:13:47: I0004: Module call scope is defined implicitly rather than with braces
+test_model.scad:15:7: I0004: Module call scope is defined implicitly rather than with braces
+SCA2D message summary
+=====================
+Fatal errors: 0
+Errors:       0
+Warnings:     3
+Info:         18
+Depreciated   0
+== planted.scad
+planted.scad:2:1: I4001: File planted.scad has no docstring.
+planted.scad:2:1: I3001: Global: unused_value does not match upper case naming style.
+planted.scad:3:1: I0004: Module call scope is defined implicitly rather than with braces
+planted.scad:3:27: E2001: Variable `missing_size` used but never defined.
+SCA2D message summary
+=====================
+Fatal errors: 0
+Errors:       1
+Warnings:     0
+Info:         3
+Depreciated   0
+== warn.scad
+warn.scad:2:1: I4001: File warn.scad has no docstring.
+warn.scad:2:6: E2001: Variable `size_undefined` used but never defined.
+SCA2D message summary
+=====================
+Fatal errors: 0
+Errors:       1
+Warnings:     0
+Info:         1
+Depreciated   0
+== clean.scad
+clean.scad:2:1: I4001: File clean.scad has no docstring.
+SCA2D message summary
+=====================
+Fatal errors: 0
+Errors:       0
+Warnings:     0
+Info:         1
+Depreciated   0

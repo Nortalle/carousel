@@ -7,7 +7,44 @@ never merged; raw measurements are in [`spike/`](spike/README.md).
 
 ## Summary
 
-The spike has started. This section is written once the trials are done.
+Trials run on 2026-12-25 on [`spike/toolchain`](https://github.com/Nortalle/carousel/tree/spike-toolchain-final/spike)
+(`d84de5b`) and [`spike/mechanism`](https://github.com/Nortalle/carousel/tree/spike-mechanism-final/spike) (`bd4196a`).
+
+| Trial | Verdict | In one line |
+| ----- | ------- | ----------- |
+| T-01 | Confirmed | A continuous loop of 3 rounded trays per level turns without collision, but only as an almost round loop (no straight run) |
+| T-02 | Confirmed (2 × 2 only) | Moves never collide; only the 2 × 2 grid brings every tray to the front in at most 5 steps |
+| T-03 | Refuted | Best carousel: A2 2 × 2 at 47.3 % with 10 mm gaps, 38.8 % with 25 mm gaps; A1 at most 30.9 % |
+| T-04 | Pending maintainer check | Mock-up instructions below |
+| T-05 | Pending maintainer check | Same mock-up |
+| T-06 | Confirmed for (a) and (b), refuted for (c) | Snapshot 2026.12.21 and release candidate 2026.11-RC1 render with Manifold, closed STL, exact DXF; 2021.01 has no Manifold |
+| T-07 | Confirmed | `--hardwarnings` exits 1 on a warning, 0 on a clean file |
+| T-08 | Confirmed | PNG renders without a display and without `xvfb-run` on (a) and (b) |
+| T-09 | Refuted | sca2d finds the undefined variable but not the unused one, and gives 18 messages on the test model that are not real problems |
+| T-10 | Refuted as stated, pending maintainer check | The bundled language server gives completion and formatting but no diagnostics; `Antyos.openscad` has no language server |
+| T-11 | Inconclusive, pending maintainer check | The OpenSCAD GUI opens through noVNC, but its 3D view stays black here |
+| T-12 | Refuted as stated | Both routes build cleanly, but the system libraries come from Debian without version pins |
+| T-13 | Refuted (the geometry passes, the volume does not) | A continuous front-to-back paternoster fits only 3 full-width trays 170–200 mm deep: 25 % with 10 mm gaps, 20 % with 25 mm gaps |
+| T-14 | Confirmed for the 2 × 2 geometry, refuted for 50 % | A stepwise front-to-back paternoster (B2) with 3 full-width trays 245 mm deep: 47.5 % with 10 mm gaps, 37.0 % with 25 mm gaps; each step lifts a loaded tray |
+
+What the spike proposes:
+
+- **[Q-01 (mechanism)](scope.md#open-questions):** by the decision rule, the trade-off goes to
+  the maintainer: nothing modelled reaches 50 % usable volume. The two best,
+  equal within a point, are the stepwise carousel (A2, flat 2 × 2 grid, 3
+  trays per level on two levels) and the stepwise front-to-back paternoster
+  (B2, 3 full-width trays): about 47 % with 10 mm gaps kept out of a
+  finger's reach, 37–39 % with 25 mm gaps. Drawers (C) are estimated at
+  about 76 % on paper (concept study, not modelled). The continuous carousel
+  (A1) and the continuous paternoster (B) stay at or under 31 %. The carousel
+  and paternoster figures rest on models only.
+- **Q-08 (toolchain):** OpenSCAD 2026.11 (RC1 until the final release) from
+  the release AppImage in the devcontainer, which CI also builds
+  ([ADR-0018](../decisions/0018-install-openscad-2026-11-from-the-release-appimage.md));
+  `openscad --hardwarnings` as the CI gate, without sca2d
+  ([ADR-0019](../decisions/0019-gate-models-on-openscad-warnings-without-sca2d.md));
+  the extension stays `Leathong.openscad-language-support` ([ADR-0004](../decisions/0004-use-the-openscad-language-support-extension.md),
+  proposed), to confirm in the editor.
 
 ## Plan
 
@@ -80,3 +117,284 @@ before any trial. Reference values come from the framing: inner plan
 
 T-04 and T-05 need a mock-up, T-10 and T-11 a check by the maintainer. Until
 the result is reported, these trials stay "pending maintainer check".
+
+### Change of plan, 2026-12-25
+
+Added after T-01 to T-12 had run, at the maintainer's request: the
+maintainer pictures the mechanism as a paternoster turning from front to
+back, with trays the full width of the cabinet and a little under half its
+depth, which T-01 to T-03 did not model (concept B of the
+[concept study](concept-study.md#b-vertical-paternoster)).
+
+| ID   | Hypothesis | Covers | Method and branch | Pass criterion | Time box |
+| ---- | ---------- | ------ | ----------------- | -------------- | -------- |
+| T-13 | A paternoster with a front and a back column of full-width trays, staying level, turns at the top and bottom without collision and reaches 50 % usable volume | [R-01](risks.md#register), [R-02](risks.md#register), [Q-01](scope.md#open-questions) | Model in the depth-height plane: trays hang from pivots on a vertical stadium loop; envelope of each tray = tray, item space and a 30 mm hanger allowance; sampled at most 5 mm of travel apart; 20 mm of chain on each side; `spike/mechanism` | For at least one layout: every tray envelope stays in 520 × 684 mm and keeps at least the gap (10 mm, then 25 mm) from the other trays and the carcass at every sample; any tray reaches the front in at most 5 tray pitches (K-01 at 2 s per pitch); usable volume ≥ 50 % | 4 h |
+
+| T-14 | A stepwise paternoster turning from front to back (B2: the A2 grid stood on its side, 2 columns front and back × k rows, one empty place, full-width trays) moves every tray to the front without collision and reaches 50 % usable volume | [R-01](risks.md#register), [R-02](risks.md#register), [Q-01](scope.md#open-questions) | Model in the depth-height section reusing the A2 code; each place holds a 9 mm tray bottom, the item space and 30 mm for the lifting carrier; 20 mm of guide on each side; `spike/mechanism` | Same as T-02 and T-03: clearance at every 1 mm sample, any tray at the front in at most 5 steps, usable volume ≥ 50 %, for 10 and 25 mm gaps | 2 h |
+
+T-14 was added on the same day after the spike report's review pointed out
+that T-13 covered only a continuous paternoster. The pass criteria of T-13
+and T-14 were written after T-01 to T-03 had run but before their own runs;
+their thresholds are those of the success criteria. For T-13, "at most 5
+pitches" holds by construction (at most 10 trays, turning either way).
+
+The decision rule for Q-01 applies to T-13 and T-14 as to T-01 and T-02.
+
+## Results
+
+Evidence files are in [`spike/`](spike/README.md); the code is on the spike
+branches at the tags `spike-toolchain-final` and `spike-mechanism-final`.
+
+### T-01, continuous carousel (A1)
+
+`a1.py` searches layouts (trays per level 2 to 6, tray width 120–280 mm,
+length 100–400 mm, turn radius 20–280 mm, straight run 0–400 mm, 10 mm steps;
+corner radius 60 % of the half width) and checks the best ones at at least
+360 positions per loop, at most 5 mm apart, keeping the layout with the
+highest usable volume that keeps the gap
+([t01-t03-a1.csv](spike/t01-t03-a1.csv)).
+
+- With at least 3 trays per level: trays 160 × 270 mm, turn radius 150 mm,
+  no straight run, smallest distance 10.3 mm (10 mm gaps); trays
+  150 × 240 mm, 25.7 mm (25 mm gaps). Pass, with a margin of 0.3 and 0.7 mm, close to the error of the
+  polygons that approximate the rounded corners (about 0.2 mm), so the A1
+  layouts are at the edge of the gap.
+- The best layouts overall have only 2 trays per level.
+- Every passing layout has a straight run of 0 to 10 mm: in the reference
+  depth A1 is a turntable carrying trays, not an oval loop.
+- Depth 468 mm: still passes with 2 trays; depth 572 mm: passes with a 10 mm
+  straight run.
+- Uncertain: only rounded rectangles with one corner ratio were searched.
+
+### T-02, stepwise carousel (A2)
+
+`a2.py` moves each tray into each neighbouring empty place, sampled every
+1 mm, and searches the fewest steps to a front place from every arrangement
+([t02-t03-a2.csv](spike/t02-t03-a2.csv)).
+
+- Smallest distance equals the gap (10.0 or 25.0 mm) in every grid: axis
+  moves between grid places never bring trays closer than the grid gaps.
+- Steps to the front, worst case: 3 (2 × 2), 8 (2 × 3), 14 (2 × 4). Only
+  2 × 2 meets the 5-step limit derived from K-01.
+- Uncertain: the model has no guides or play; a real tray moving across may
+  rack and jam, which only the mock-up shows (T-04).
+
+### T-03, usable volume
+
+| Layout | Gap 10 mm | Gap 25 mm | Meets T-02 |
+| ------ | --------- | --------- | ---------- |
+| A2 2 × 2, 3 trays per level | 47.3 % | 38.8 % | yes |
+| A2 2 × 3, 5 trays per level | 49.4 % | 38.6 % | no (8 steps) |
+| A2 2 × 4, 7 trays per level | 48.4 % | 35.7 % | no (14 steps) |
+| A1, 3 trays per level | 28.8 % | 23.6 % | n/a |
+| A1, 2 trays per level | 30.9 % | 26.9 % | n/a |
+
+Two levels of 280 mm item height and 60 mm of mechanism fit the 684 mm
+usable height. Margin to 50 % for the best eligible layout (A2 2 × 2): −2.7
+points with 10 mm gaps, −11.2 points with 25 mm gaps. Sensitivity for that
+layout: depth 468 / 572 mm gives 41.9 / 52.8 % (10 mm gaps); item height
+252 / 308 mm gives 42.6 / 52.1 %, but two levels of 308 mm items and their
+mechanism need 736 mm, more than the 684 mm available, so the upper case is
+not reachable in the reference height. Every volume is a share of the
+reference inner volume (0.2006 m³), also in the depth cases. A2 reaches
+50 % only if the cabinet is deeper than the reference.
+
+### T-13, continuous front-to-back paternoster (B)
+
+`pat.py` hangs level trays from pivots on a vertical loop in the
+depth-height section (front column, back column, tray turns at the top and
+bottom), searches layouts (2 to 10 trays, tray depth 150–270 mm, envelope
+height 80–400 mm, turn radius 80–260 mm, straight run 0–600 mm) and checks
+the best ones at at least 360 positions per loop, at most 5 mm apart
+([t13-paternoster.csv](spike/t13-paternoster.csv)).
+
+- 10 mm gaps: 3 trays, 200 mm deep and 191 mm of item height each, turn
+  radius 150 mm, straight run 130 mm: 25.3 %.
+- 25 mm gaps: 3 trays, 170 mm deep: 19.8 %.
+- Depth 468 / 572 mm: 22.5 / 28.0 % (10 mm gaps), 16.6 / 22.4 % (25 mm
+  gaps), as shares of the reference volume.
+- Why: a tray crossing at the top or bottom turn hangs between the two
+  columns, so the trays below it must be lower than its bottom; with
+  trays about 240 mm deep (a little under half the depth), four trays
+  collide at the turns. The turns and one tray height take most of the
+  684 mm, leaving room for about 3 trays.
+- Geometry passes (no collision, any tray at the front in 1 pitch); usable
+  volume is half the target. Margin: −24.7 points with 10 mm gaps.
+- Uncertain: hangers modelled as a 30 mm allowance; chains as 20 mm a side.
+  The model leaves out that a tray passing a turn sweeps through the
+  sprocket axle, so no shaft can join the two side chains: it favours B.
+- These figures apply to a continuous paternoster only; T-14 covers the
+  stepwise one.
+
+### T-14, stepwise front-to-back paternoster (B2)
+
+`b2.py` reuses the A2 grid, clearance and step search in the depth-height
+section ([t14-stepwise-paternoster.csv](spike/t14-stepwise-paternoster.csv)).
+
+- 2 × 2 (3 trays, 245 mm deep, 288 mm of item height, full width less
+  guides): 47.5 % with 10 mm gaps, 37.0 % with 25 mm gaps; any tray at the
+  front in 3 steps.
+- 2 × 3 (5 trays): 48.3 % / 36.2 %, but 8 steps; 2 × 4: 46.0 % / 32.8 %,
+  14 steps.
+- Margin to 50 % for 2 × 2: −2.5 points with 10 mm gaps, −13.0 with 25 mm.
+  Depth 468 / 572 mm: 42.1 / 53.0 %; height 616 / 752 mm: 41.9 / 53.1 %
+  (10 mm gaps).
+- Not modelled: each step lifts or lowers a loaded tray, about 12 kg or
+  118 N. At most 20 N at the handle ([K-03](README.md#success-criteria))
+  needs a reduction of at least 6:1 or a counterweight, which lengthens the
+  time to bring a tray to the front ([K-01](README.md#success-criteria)).
+
+### T-06 to T-08, OpenSCAD candidates
+
+| Candidate | Version | T-06 render, STL, DXF | T-07 exit codes | T-08 PNG | Evidence |
+| --------- | ------- | --------------------- | --------------- | -------- | -------- |
+| (a) `openscad/openscad@sha256:cefe0525…0f15e` | 2026.12.21 | 0.42 s, watertight, 249.000 × 227.000 mm | 1 / 0 | 35.6 % non-background, no `xvfb-run` needed (the image has none) | [log](spike/t06-t08-snapshot.txt) |
+| (b) RC1 AppImage on the devcontainer base | 2026.11-RC1 | 0.43 s, watertight, 249.000 × 227.000 mm | 1 / 0 | 35.6 %, no display | [log](spike/t06-t08-rc1.txt) |
+| (c) Debian package on the devcontainer base | 2021.01 | fails: `--backend` unknown (no Manifold) | 1 / 0 | fails without a display; `xvfb-run` did not finish in 10 min | [log](spike/t06-t08-debian.txt) |
+
+Checks: trimesh `is_watertight`, ezdxf bounding box, share of pixels that
+differ from the most frequent colour (`check.py`, pinned image
+`Dockerfile.check`).
+
+### T-09, sca2d
+
+sca2d 0.4.0 reports the undefined variable (`E2001`) but not the unused one,
+and on the 19-line test model gives 3 warnings about variables shadowed in a
+module (real, intended) and 18 information messages that are not problems
+here: 7 ask for upper-case globals (against the snake_case convention), 7 for
+braces, 4 for docstrings or expression length
+([t09-sca2d.txt](spike/t09-sca2d.txt)). Over the 5-message limit.
+
+### T-10, VS Code extension
+
+The language server bundled with `Leathong.openscad-language-support` 2.0.1
+(OpenSCAD-LSP 2.0.1) answers over `--stdio`: 83 completion items, one
+formatting edit, hover, definition, rename and symbols; it publishes no
+diagnostic, neither for the undefined variable nor for a syntax error.
+`Antyos.openscad` 1.3.2 contributes commands, a grammar and snippets but no
+language server ([t10-extension.txt](spike/t10-extension.txt)). Neither meets
+the criterion, so the toolchain decision rule ("the first one that passes
+T-10") selects none; the spike proposes Leathong anyway because it is the
+only one with completion and formatting, which departs from that rule; the server ran in a Python image rather than the devcontainer
+(it is a static binary). The editor check is the maintainer's.
+
+### T-11, graphical preview
+
+The `desktop-lite` devcontainer starts, noVNC answers on port 6080, and the
+OpenSCAD 2026.11-RC1 window opens in the browser and compiles the test model,
+but its 3D view stays black, also with Mesa software rendering forced and
+with the 2021.01 GUI, while `glxinfo` reports working OpenGL 4.5 (llvmpipe)
+([t11-preview.txt](spike/t11-preview.txt)). Time box reached.
+
+### T-12, installation
+
+Route 1 (RC1 AppImage, checksum verified) needed 13 system libraries found
+with `ldd`, and `chmod -R a+rX` so the non-root devcontainer user can run it;
+then `docker build --no-cache` succeeds in 42 s. Route 2 (Debian package)
+builds in 44 s. The base image and the AppImage are pinned; the Debian
+packages are not, so the criterion "pinned inputs only" fails for both.
+Docker Hub's tag retention for the snapshot images is **unconfirmed**
+([t12-install.txt](spike/t12-install.txt)).
+
+## Proposals
+
+- **[Q-01](scope.md#open-questions):** the maintainer chooses between:
+  1. stepwise carousel (A2), flat 2 × 2 grid, 3 trays per level on two
+     levels, trays 267 × 245 mm: about 39 % usable volume with 25 mm gaps
+     ([K-05](README.md#success-criteria) met by width), or 47 % with 10 mm
+     gaps kept out of reach; any tray at the front in 3 steps; trays slide,
+     no lifting;
+  2. stepwise front-to-back paternoster (B2), 3 full-width trays 245 mm deep
+     and 288 mm of item height: 37 % or 47.5 %; any tray at the front in 3
+     steps; each step lifts a loaded tray, so a reduction or a counterweight
+     is needed;
+  3. drawers (C): about 76 % on paper, bought runners, but no access without
+     clearance in front;
+  4. not proposed: the continuous carousel (A1, at most 31 %, only as a
+     turntable) and the continuous paternoster (B, at most 25 %).
+  Options 1 and 2 need [K-02](README.md#success-criteria) lowered to about
+  40 %, decided with Q-01. Jamming and handle force rest on models only until
+  T-04 and T-05 are done.
+- **Q-08:** [ADR-0018](../decisions/0018-install-openscad-2026-11-from-the-release-appimage.md)
+  and [ADR-0019](../decisions/0019-gate-models-on-openscad-warnings-without-sca2d.md),
+  both `proposed`. [ADR-0004](../decisions/0004-use-the-openscad-language-support-extension.md) stays `proposed`: the spike proposes to accept it
+  once the maintainer has checked completion and formatting in the editor,
+  since diagnostics come from CI (T-07) anyway.
+- **Q-02:** follows from Q-01; "Carousel" still fits option 1.
+
+## Updates to the framing
+
+Made in [risks.md](risks.md#register), [scope.md](scope.md#open-questions)
+and [concept-study.md](concept-study.md) in the same commit:
+
+- [R-01](risks.md#register): rewritten; collision geometry passes in the
+  models (T-01, T-02, T-13, T-14); likelihood stays high until the loaded
+  mock-up (T-04).
+- [R-02](risks.md#register): realised in the models (T-03, T-13, T-14);
+  closed when Q-01 is answered.
+- [R-04](risks.md#register): rewritten and re-rated from high/medium to
+  medium/low, since RC1 passes every toolchain trial (ADR-0018).
+- [R-05](risks.md#register): rewritten: what remains is the loss of the
+  release asset or the base image; mitigated by the checksum pin (ADR-0018).
+- [R-06](risks.md#register): rewritten: the extension publishes no
+  diagnostics (T-10).
+- [R-07](risks.md#register), [R-08](risks.md#register): closed (T-08, T-07).
+- [R-09](risks.md#register): closed: sca2d does not fit (T-09).
+- [R-10](risks.md#register): re-rated to high likelihood, pending the
+  maintainer's check (T-11).
+- [R-18](risks.md#register): handed to Step 2 (plan).
+- New [R-23](risks.md#register): the AppImage depends on unpinned Debian
+  libraries.
+- Concept study: A1 usable volume 24–31 %, A2 39–47 %, B 20–25 % and B2
+  37–48 %, from T-03, T-13 and T-14; the paper estimates are marked as
+  replaced.
+- [Q-01](scope.md#open-questions): its proposal points to the choice above.
+- [Q-04](scope.md#open-questions): split: the usable-volume target (K-02) is
+  settled with Q-01 at the end of the spike; the other values are re-dated
+  to before Step 2.
+- [Q-08](scope.md#open-questions): its proposal points to ADR-0018 and
+  ADR-0019; it becomes a decision at the freeze once they are accepted.
+
+## For Step 2
+
+- A2 moves are pure translations along two axes: guides can be straight
+  rails in both directions, with the empty place as the only free cell.
+- Gaps of 25 mm cost about 8 points of usable volume; walls or covers that
+  keep 10 mm gaps out of reach are worth designing.
+- The front place of A2 is a whole grid cell: the drawer-type front
+  ([Q-03](scope.md#open-questions)) can carry only the front row.
+- The AppImage needs `chmod -R a+rX` and 13 system libraries in the
+  devcontainer Dockerfile.
+
+## Instructions for maintainer checks
+
+### T-04 and T-05, mock-up of one A2 level
+
+- Build, at full size, a base board 564 × 520 mm (offcut, MDF or cardboard
+  on a flat board) with a 10 mm border, and three trays 267 × 245 mm with
+  9 mm walls about 60 mm high (cardboard or 9 mm offcuts), arranged in a
+  2 × 2 grid with one empty place and 10 mm gaps.
+- Guides: strips of offcut along the grid lines, so a tray can only slide
+  into the empty neighbouring place; trays slide on the board (no rollers).
+- Load each tray with 10 kg (water bottles or bags).
+- T-04: hook a luggage scale or force gauge (0–50 N, 1 N resolution) to a
+  tray and pull it into the empty place; record the peak force for one move
+  along a column and one cross move, then cycle every tray through 5 full
+  rounds and note any jam. Pass: peak ≤ 20 N, no jam.
+- T-05: with the loaded tray in a front place, push sideways at its front
+  edge with 50 N on the gauge, then pull forward with 50 N. Pass: it stays
+  in its guides.
+- Report the numbers and a photo; the spike adds them to `spike/`.
+
+### T-10, extension
+
+Open the repository in the devcontainer with `Leathong.openscad-language-support`
+installed, open a `.scad` file, and check: completion appears while typing
+`cyl`; "Format Document" reformats; a syntax error is or is not flagged.
+
+### T-11, preview
+
+On your machine, open the devcontainer with the `desktop-lite` feature of
+`spike/toolchain` (`route-appimage/.devcontainer/`), open
+`http://localhost:6080` (password `vscode`), run `openscad`, open a file and
+press F5. Pass: the model appears in the 3D view.

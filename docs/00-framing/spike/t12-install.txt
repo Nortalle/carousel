@@ -1,0 +1,10 @@
+# T-12, installation routes on the devcontainer base mcr.microsoft.com/devcontainers/base:2.2.7-trixie@sha256:41ff7ce12ec45f2704f27a6e091831186ad922ec8112e6339425bfefdf5a70f9; spike/toolchain d84de5b; 2026-12-25; docker build --no-cache of route-appimage/Dockerfile and route-debian/Dockerfile
+route-appimage: OpenSCAD-2026.11-RC1-x86_64.AppImage downloaded from the GitHub release, sha256 checked (da0af79fc39b76f6e754c91b9a361d2b91658ea5af4d938e23e060368ec929e3), extracted with --appimage-extract into /opt/openscad
+- first build: `openscad --version` fails, libharfbuzz.so.0 missing; ldd lists 13 system libraries the AppImage expects (EGL, GL, GLX, OpenGL, X11, X11-xcb, xcb, drm, gbm, wayland-client, fontconfig, freetype, harfbuzz)
+- with those 13 Debian packages installed: build 44 s, `openscad --version` = 2026.11-RC1 as root
+- as a non-root user (uid 1000, the devcontainer user): "Permission denied"; fixed with chmod -R a+rX /opt/openscad; rebuild 42 s, then T-06 to T-08 pass (t06-t08-rc1.txt)
+- image size 2.13 GB (base included)
+- pinned inputs: base image by digest, AppImage by sha256; the 13 Debian packages are not version-pinned (they follow trixie updates)
+route-debian: apt-get install openscad xvfb xauth; build 44 s; openscad 2021.01, package version 2021.01-8
+snapshot image alone (for CI): openscad/openscad@sha256:cefe05250dab26e8669984e044eae7bbd401dd89abafc60c4111a59d4b90f15e, OpenSCAD version 2026.12.21
+Docker Hub tag retention: the 2020 inactive-image retention policy (deletion after 6 months without push or pull on free accounts) was announced and then delayed; no current source confirms whether it applies today (https://www.docker.com/blog/docker-hub-image-retention-policy-delayed-and-subscription-updates/, checked 2026-12-25): unconfirmed

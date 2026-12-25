@@ -1,0 +1,14 @@
+# T-06 to T-08, candidate (c) Debian trixie openscad 2021.01-8 on the devcontainer base; spike/toolchain d84de5b; 2026-12-25; run_image.sh on route-debian. The xvfb-run step did not finish within 10 min, even on clean.scad, and was stopped.
+== version
+OpenSCAD version 2021.01
+== T-06 render (manifold)
+exit 1, seconds 3.536887583
+dxf exit 0
+== T-07 hardwarnings
+warn.scad exit 1
+clean.scad exit 0
+== T-08 png without xvfb
+exit 1
+DISPLAY=
+Can't create OpenGL OffscreenView. Code: -1.
+== T-08 png with xvfb-run

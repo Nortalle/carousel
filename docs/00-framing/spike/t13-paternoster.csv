@@ -1,0 +1,15 @@
+# T-13, concept B (paternoster turning from front to back, full-width trays); spike/mechanism 139da2d; 2026-12-25; pat.py in the spike-model image; volumes are shares of the reference inner volume 0.2006 m3
+# section 520 x 684 mm, width 564 mm
+gap_mm,trays,R_mm,L_mm,tray_depth_mm,envelope_height_mm,item_height_mm,min_distance_mm,max_pitches,usable_volume
+# gap 10: 279426 layouts within the quick bounds
+10,3,150,130,200,230,191,10.0,1,25.3%
+# gap 25: 126798 layouts within the quick bounds
+25,3,150,100,170,230,191,25.0,1,19.8%
+# section 468 x 684 mm, width 564 mm
+gap_mm,trays,R_mm,L_mm,tray_depth_mm,envelope_height_mm,item_height_mm,min_distance_mm,max_pitches,usable_volume
+10,3,130,170,180,230,191,10.0,1,22.5%
+25,3,125,170,160,210,171,25.0,1,16.6%
+# section 572 x 684 mm, width 564 mm
+gap_mm,trays,R_mm,L_mm,tray_depth_mm,envelope_height_mm,item_height_mm,min_distance_mm,max_pitches,usable_volume
+10,3,170,80,210,240,201,10.0,1,28.0%
+25,3,165,70,190,230,191,25.0,1,22.4%

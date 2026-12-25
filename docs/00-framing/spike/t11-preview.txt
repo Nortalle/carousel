@@ -1,0 +1,8 @@
+# T-11, devcontainer route-appimage + ghcr.io/devcontainers/features/desktop-lite:1 (major version 1; the resolved feature version was not recorded), built with @devcontainers/cli 0.80.2; spike/toolchain d84de5b; 2026-12-25; observations in the noVNC page at http://127.0.0.1:6080 (noVNC 1.6.0, TigerVNC, Fluxbox)
+- The desktop starts with /usr/local/share/desktop-init.sh; noVNC answers HTTP 200 on port 6080.
+- `openscad /w/test_model.scad` (2026.11-RC1) opens its window in the browser: editor, console and toolbar work; F5 compiles ("Compile and preview finished", 22 elements).
+- The 3D view stays black.
+- Same black view after adding libgl1-mesa-dri, libglx-mesa0 and libegl-mesa0, with LIBGL_ALWAYS_SOFTWARE=1 and QT_XCB_GL_INTEGRATION=xcb_glx.
+- `glxinfo -B` on the same display reports Mesa llvmpipe, OpenGL 4.5, direct rendering: yes.
+- The Debian 2021.01 GUI shows the same black 3D view, so the cause is not specific to the RC1 build.
+- Time box reached for the producer's share; the maintainer's check on their own machine is pending.

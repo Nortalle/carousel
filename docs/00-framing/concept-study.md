@@ -109,11 +109,26 @@ bottoms take about 60 mm per level (height factor 2 × 280 / 684 ≈ 0.82).
 
 | Concept | Method                                                                                                                                                      | Result      |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| A1      | Three trays per level, outer 240 × 200 mm (so 2 × 245 + 30 = 520 mm of depth) with rounded ends taking about 30 % of the rectangle; inner area 3 × 222 × 182 × 0.7 ≈ 0.085 m² = 29 % of the plan; × 0.82 | 20–25 %, a judgement on the tray shape the spike must check |
-| A2      | Three trays per level, outer 267 × 245 mm, inner 249 × 227 mm; 3 × 0.0565 = 0.170 m² = 58 % of the plan; × 0.82                                              | 45–50 %     |
-| B       | Six trays, outer 544 × 200 mm, inner 526 × 182 mm, 110 mm of item height each (the rest of the height goes to the hangers and the swing at the tray turns): 6 × 0.526 × 0.182 × 0.110 = 0.063 m³ | about 31 %  |
+| A1      | Three trays per level, outer 240 × 200 mm (so 2 × 245 + 30 = 520 mm of depth) with rounded ends taking about 30 % of the rectangle; inner area 3 × 222 × 182 × 0.7 ≈ 0.085 m² = 29 % of the plan; × 0.82 | 20–25 %, a judgement on the tray shape the spike must check; replaced by the spike |
+| A2      | Three trays per level, outer 267 × 245 mm, inner 249 × 227 mm; 3 × 0.0565 = 0.170 m² = 58 % of the plan; × 0.82                                              | 45–50 %, replaced by the spike     |
+| B       | Six trays, outer 544 × 200 mm, inner 526 × 182 mm, 110 mm of item height each (the rest of the height goes to the hangers and the swing at the tray turns): 6 × 0.526 × 0.182 × 0.110 = 0.063 m³ | about 31 %, replaced by the spike  |
 | C       | Three drawers, inner about 514 × 500 mm (runners and drawer sides take 50 mm of width), 594 mm of total drawer height: 0.153 m³                             | about 76 %  |
 | D       | Frame inner 518 × 500 mm, 594 mm of height, wire baskets using about 85 % of it: 0.131 m³                                                                  | about 65 %  |
+
+The feasibility spike checked A1, A2 and B with collision models in the
+reference cabinet ([spike report](spike.md#results), trials T-01 to T-03,
+T-13 and T-14), and these results replace the paper estimates above for A1,
+A2 and B:
+
+- A1 reaches 24–29 % with 3 trays per level and 27–31 % with 2, and only as
+  an almost round loop;
+- A2 reaches 39 % with 25 mm gaps and 47 % with 10 mm gaps (2 × 2 grid);
+- B as a continuous paternoster, with full-width trays turning from front to
+  back, reaches 20–25 %, because the tray turns at the top and the bottom
+  take most of the height;
+- B2, the same front-to-back layout moved in steps with one empty place (the
+  A2 grid stood on its side), reaches 37 % with 25 mm gaps and 47.5 % with
+  10 mm gaps, but each step lifts a loaded tray.
 
 ## Handle effort estimates
 
@@ -129,7 +144,7 @@ measures the real value ([R-03](risks.md#register)).
 
 | Criterion              | A1 continuous carousel                 | A2 stepwise carousel                          | B paternoster                         | C drawers                              | D pull-out                          |
 | ---------------------- | -------------------------------------- | --------------------------------------------- | ------------------------------------- | -------------------------------------- | ----------------------------------- |
-| Usable volume          | 20–25 %                                | 45–50 %                                       | about 31 %                            | about 76 %                             | about 65 %                          |
+| Usable volume          | 24–31 % (spike)                        | 39–47 % (spike)                               | 20–25 % continuous, 37–48 % stepwise (spike) | about 76 %                             | about 65 %                          |
 | Access at the front    | One tray at a time comes to the front | One tray at a time comes to the front          | One tray at a time, at one height     | Whole drawer pulled out, seen from above | Whole frame pulled out, seen from the side |
 | Clearance in front     | None beyond the open front             | None beyond the open front                     | None beyond the open front            | About 500 mm to pull a drawer out       | About 500 mm                         |
 | Handle effort          | 3.4–17 N per level, plus tray-turn losses | One or two trays per step: lower than A1    | Lifts trays: unbalanced loads can make it hard | One drawer on ball runners: low | Whole content on runners: low to medium |
@@ -149,7 +164,9 @@ front of the cabinet, and the project is a richer fabrication project
 of [K-02](README.md#success-criteria): A2 comes close; A1 is well below, because its loop must stay short to fit
 the depth, but it is the maintainer's idea and moves continuously.
 
-Open question [Q-01](scope.md#open-questions) stays open and blocks Step 1.
+Open question [Q-01](scope.md#open-questions) stays open and blocks Step 1;
+the spike's results and proposal are in the
+[spike report](spike.md#proposals).
 The spike tests these hypotheses before it is answered:
 
 1. A1 or A2 trays pass every tray turn or cross move without collision or

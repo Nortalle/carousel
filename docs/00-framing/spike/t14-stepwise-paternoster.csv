@@ -1,0 +1,41 @@
+# T-14, concept B2 (stepwise paternoster turning from front to back, full-width trays); spike/mechanism bd4196a; 2026-12-25; b2.py in the spike-model image (sensitivity: depth 468 and 572 mm, height 616 and 752 mm)
+# section 520 x 684 mm, width 564 mm; volumes as shares of the reference 0.2006 m3
+rows,gap_mm,trays,place_mm,item_height_mm,min_clearance_mm,max_steps,usable_volume
+2,10,3,245x327,288,10.0,3,47.5%
+2,25,3,222x304,266,25.0,3,37.0%
+3,10,5,245x215,176,10.0,8,48.3%
+3,25,5,222x195,156,25.0,8,36.2%
+4,10,7,245x158,120,10.0,14,46.0%
+4,25,7,222x140,101,25.0,14,32.8%
+# section 468 x 684 mm, width 564 mm; volumes as shares of the reference 0.2006 m3
+rows,gap_mm,trays,place_mm,item_height_mm,min_clearance_mm,max_steps,usable_volume
+2,10,3,219x327,288,10.0,3,42.1%
+2,25,3,196x304,266,25.0,3,32.3%
+3,10,5,219x215,176,10.0,8,42.8%
+3,25,5,196x195,156,25.0,8,31.6%
+4,10,7,219x158,120,10.0,14,40.7%
+4,25,7,196x140,101,25.0,14,28.6%
+# section 572 x 684 mm, width 564 mm; volumes as shares of the reference 0.2006 m3
+rows,gap_mm,trays,place_mm,item_height_mm,min_clearance_mm,max_steps,usable_volume
+2,10,3,271x327,288,10.0,3,53.0%
+2,25,3,248x304,266,25.0,3,41.7%
+3,10,5,271x215,176,10.0,8,53.8%
+3,25,5,248x195,156,25.0,8,40.8%
+4,10,7,271x158,120,10.0,14,51.3%
+4,25,7,248x140,101,25.0,14,37.0%
+# section 520 x 616 mm, width 564 mm; volumes as shares of the reference 0.2006 m3
+rows,gap_mm,trays,place_mm,item_height_mm,min_clearance_mm,max_steps,usable_volume
+2,10,3,245x293,254,10.0,3,41.9%
+2,25,3,222x270,232,25.0,3,32.3%
+3,10,5,245x192,153,10.0,8,42.1%
+3,25,5,222x172,133,25.0,8,30.9%
+4,10,7,245x142,102,10.0,14,39.5%
+4,25,7,222x123,84,25.0,14,27.3%
+# section 520 x 752 mm, width 564 mm; volumes as shares of the reference 0.2006 m3
+rows,gap_mm,trays,place_mm,item_height_mm,min_clearance_mm,max_steps,usable_volume
+2,10,3,245x361,322,10.0,3,53.1%
+2,25,3,222x338,300,25.0,3,41.8%
+3,10,5,245x237,198,10.0,8,54.5%
+3,25,5,222x217,178,25.0,8,41.4%
+4,10,7,245x176,136,10.0,14,52.5%
+4,25,7,222x157,118,25.0,14,38.3%

@@ -1,0 +1,24 @@
+# T-06 to T-08, candidate (a) openscad/openscad@sha256:cefe05250dab26e8669984e044eae7bbd401dd89abafc60c4111a59d4b90f15e; spike/toolchain d84de5b; 2026-12-25; run_image.sh
+== version
+OpenSCAD version 2026.12.21
+== T-06 render (manifold)
+exit 0, seconds .421007950
+   Status:     NoError
+   Genus:      20
+   Facets:       2924
+dxf exit 0
+== T-07 hardwarnings
+warn.scad exit 1
+clean.scad exit 0
+== T-08 png without xvfb
+exit 0
+   Vertices:     1424
+   Facets:       2924
+== T-08 png with xvfb-run
+exit 127
+
+Run 'docker run --help' for more information
+== checks
+stl out/tray.stl: watertight=True bounds=[[0.0, 0.0, 0.0], [249.0, 227.0, 120.0]]
+dxf out/outline.dxf: size=249.000 x 227.000
+png out/tray-noxvfb.png: (800, 600) differing_from_background=35.6%

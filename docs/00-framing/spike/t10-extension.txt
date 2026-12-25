@@ -1,0 +1,14 @@
+# T-10, language server bundled in Leathong.openscad-language-support 2.0.1 (server/openscad-lsp-linux, OpenSCAD-LSP 2.0.1, static binary), driven over --stdio by lsp_probe.py; spike/toolchain d84de5b; 2026-12-25
+== planted.scad
+server: None 
+capabilities: ['completionProvider', 'definitionProvider', 'documentFormattingProvider', 'documentSymbolProvider', 'hoverProvider', 'renameProvider', 'textDocumentSync']
+diagnostics: none published
+completion items: 83 ['unused_value', 'children(index)', 'echo(msg)', 'import(file, center=false, dpi=96, convexity=1)', 'cube(size, center=false)', 'cylinder(h, r, center=false)', 'polyhedron(points, faces, convexity=1)', 'sphere(r)']
+formatting: 1 edits
+== syntax_error.scad
+server: None 
+capabilities: ['completionProvider', 'definitionProvider', 'documentFormattingProvider', 'documentSymbolProvider', 'hoverProvider', 'renameProvider', 'textDocumentSync']
+diagnostics: none published
+completion items: 82 ['children(index)', 'echo(msg)', 'import(file, center=false, dpi=96, convexity=1)', 'cube(size, center=false)', 'cylinder(h, r, center=false)', 'polyhedron(points, faces, convexity=1)', 'sphere(r)', 'circle(r)']
+formatting: 1 edits
+== Antyos.openscad 1.3.2 package.json: contributes commands, configuration, grammars, keybindings, languages, menus, snippets; no language server in the package
