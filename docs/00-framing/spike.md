@@ -8,7 +8,7 @@ never merged; raw measurements are in [`spike/`](spike/README.md).
 ## Summary
 
 Trials run on 2026-12-25 on [`spike/toolchain`](https://github.com/Nortalle/carousel/tree/spike-toolchain-final/spike)
-(`d84de5b`) and [`spike/mechanism`](https://github.com/Nortalle/carousel/tree/spike-mechanism-final/spike) (`dc881c8`; T-15 outputs at `eb70a25`).
+(`d84de5b`) and [`spike/mechanism`](https://github.com/Nortalle/carousel/tree/spike-mechanism-final/spike) (`7ce2b7e`; T-15 outputs at `eb70a25`, T-16 at `dc881c8`, T-17 best layouts at `87d0fa8`).
 
 | Trial | Verdict | In one line |
 | ----- | ------- | ----------- |
@@ -28,6 +28,7 @@ Trials run on 2026-12-25 on [`spike/toolchain`](https://github.com/Nortalle/caro
 | T-14 | Confirmed for the 2 × 2 geometry, refuted for 50 % | A stepwise front-to-back paternoster (B2) with 3 full-width trays 245 mm deep: 47.5 % with 10 mm gaps, 37.0 % with 25 mm gaps; each step lifts a loaded tray |
 | T-15 | Confirmed for more trays, refuted for 50 % | In a taller cabinet the continuous paternoster takes more trays (6 at 1934 mm usable height, 13 if each holds 151 mm of items, beyond the 5 pitches of K-01), but its usable volume stays at 23–34 % of that cabinet |
 | T-16 | Refuted for 50 %, best continuous layout | Hanging each tray from pins at the top of its side walls instead of a hanger above it raises the continuous paternoster to 28–29 % with 10 mm gaps and 22–23 % with 25 mm gaps (3 trays of 209–221 mm items), if an anti-tilt guide keeps the trays level; lower trays give more trays but less volume (8 trays of 61 mm: 16 %) |
+| T-17 | Refuted for 50 %, best continuous layout with level trays | A rounded-rectangle loop with one chain a side, each tray hung at diagonally opposite corners (back on one side, front on the other), so the two loops are identical and offset by the tray depth, keeps trays from tipping by construction and takes them 230 mm deep instead of 200: 32.5 % with 10 mm gaps (3 trays of 211 mm items), 25.8 % with 25 mm gaps (2 trays); rocking about the diagonal needs guided chains and stiff attachments, or four pins (29.8 % / 23.5 %); 5 and 7 trays give 26.0 % and 22.6 % |
 
 What the spike proposes:
 
@@ -134,6 +135,7 @@ depth, which T-01 to T-03 did not model (concept B of the
 | T-14 | A stepwise paternoster turning from front to back (B2: the A2 grid stood on its side, 2 columns front and back × k rows, one empty place, full-width trays) moves every tray to the front without collision and reaches 50 % usable volume | [R-01](risks.md#register), [R-02](risks.md#register), [Q-01](scope.md#open-questions) | Model in the depth-height section reusing the A2 code; each place holds a 9 mm tray bottom, the item space and 30 mm for the lifting carrier; 20 mm of guide on each side; `spike/mechanism` | Same as T-02 and T-03: clearance at every 1 mm sample, any tray at the front in at most 5 steps, usable volume ≥ 50 %, for 10 and 25 mm gaps | 2 h |
 | T-15 | In a taller cabinet, the continuous paternoster (B) holds more trays and its usable volume rises towards 50 % | [R-02](risks.md#register), [Q-01](scope.md#open-questions) | The T-13 model and clearance checks for usable heights of 684, 934, 1334 and 1934 mm, 10 mm gaps; two searches: the layout with the highest usable volume, and the one with the most trays of 151 mm item height (190 mm envelope); up to 24 trays, so the limit of 5 pitches is reported, not applied; search grid coarser than T-13 (tray height and straight run in 20 mm steps, tray depth 150–250 mm); volume as a share of each cabinet's own inner volume; `spike/mechanism` | More trays than T-13 as the height grows, and usable volume ≥ 50 % at some height | 1 h |
 | T-16 | A continuous paternoster (B) whose trays hang from side pivots, on the chain axis at the top of the side walls, reaches 50 % usable volume | [R-01](risks.md#register), [R-02](risks.md#register), [Q-01](scope.md#open-questions) | The T-13 model and checks with the 30 mm hanger allowance removed (the envelope is the tray, the pin carried on a lug outside the side wall), and a case with 12 mm of material kept above a pin through the wall; best layouts for 10 and 25 mm gaps, and the most trays for tray envelopes of 70 to 210 mm (10 mm gaps, the T-15 search); `spike/mechanism` | Same as T-13 | 1 h |
+| T-17 | A continuous paternoster (B) on a rounded-rectangle loop (corner radius 30–130 mm, loop width 160–360 mm, so stadiums wider than 260 mm are not searched), each tray carried by two loops offset horizontally, so it only translates and stays level, reaches 50 % usable volume | [R-01](risks.md#register), [R-02](risks.md#register), [Q-01](scope.md#open-questions) | Model in the depth-height section: loop width, loop height and corner radius searched with the tray depth and height; envelope as T-16 (pins on lugs outside the side walls); 20 mm of chain a side (one loop a side, diagonal attachment) and 40 mm (two loops a side); checks as T-13 with a cheap pre-check on 48 positions; then the best layouts for 5 and 7 trays; `spike/mechanism` | Same as T-13 | 2 h |
 
 T-14 was added on the same day after the spike report's review pointed out
 that T-13 covered only a continuous paternoster. The pass criteria of T-13
@@ -150,6 +152,15 @@ so it is descriptive only.
 T-16 was added on the same day after the maintainer said they prefer side
 pivots to a hanger above the tray. Its row was written after its run; its
 criterion is that of T-13, fixed before.
+
+T-17 was added on the same day after the maintainer proposed a rounded
+square loop with four pivots per tray, two on each side, each following its
+own loop; its row was written after its run, with T-13's criterion. The
+maintainer then pointed out that a building paternoster hangs each cabin on
+two chains at diagonally opposite corners (seen from above), from the photos
+of a lift consultancy's page (https://www.vecoteas.fr/paternoster.html,
+checked 2026-12-25; its text only says the cabins hang from two chains
+driven by toothed sprockets): one loop a side is then enough.
 
 The decision rule for Q-01 applies to T-13 and T-14 as to T-01 and T-02.
 
@@ -328,6 +339,67 @@ from two pins at the top of its side walls, on the axis of the side chains
     where the trays sweep at the turns (T-13), so their synchronisation is a
     design problem for Step 2.
 
+### T-17, paternoster on a rounded-rectangle loop, trays carried by two offset loops (B)
+
+`pat_rr.py` searches loops shaped as rectangles with rounded corners; the
+stadium of T-13 is the case where the corner radius is half the loop width
+([t17-rounded-rectangle.csv](spike/t17-rounded-rectangle.csv)). Each tray
+is carried by two identical loops offset horizontally by the tray depth, so
+it translates as a parallelogram and cannot tip forward or back whatever its
+load: this is the anti-tilt guide T-16 called for, with one limit for the
+diagonal attachment (see below).
+
+- One loop a side (20 mm of chain a side), each tray hung at diagonally
+  opposite corners, the back corner on one side and the front corner on the
+  other: loop 270 × 440 mm, corner radius 40 mm, 3 trays 230 mm deep with
+  211 mm of items: 32.5 % with 10 mm gaps; with 25 mm gaps, 2 trays 220 mm
+  deep with 281 mm of items: 25.8 %. Margin to 50 %: −17.5 points.
+- Two loops a side (40 mm), the maintainer's first idea of four pivots,
+  needs two chain planes a side, since two identical offset loops cross:
+  29.8 % and 23.5 %. The diagonal attachment saves that width.
+- Rocking with the diagonal attachment: the two loops stop the tray from
+  tipping forward or back, but not from rocking about the diagonal line
+  through its two pins. An off-centre load is then carried as a bending
+  moment at the pins, M = m·g·e / sin α with sin α ≈ 0.39: about 26 N·m for
+  10 kg in an unhung front quarter, about 5 N·m for a 1 kg jar at an unhung
+  corner. A roller chain barely resists it, so the diagonal case needs the
+  chains guided over the whole loop and stiff attachments, or a guide on
+  the tray. The four-pin case needs none of this. The source does not say
+  whether building paternoster cabins also run on guide rails.
+- Number of trays ([t17-tray-count.csv](spike/t17-tray-count.csv)), one
+  loop a side:
+
+  | Trays | 10 mm gaps                          | 25 mm gaps            |
+  | ----- | ----------------------------------- | --------------------- |
+  | 3     | 230 mm deep, 211 mm items, 32.5 %   | 2 trays only, 25.8 %  |
+  | 5     | 160 mm deep, 151 mm items, 26.0 %   | 131 mm items, 19.7 %  |
+  | 7     | 150 mm deep, 101 mm items, 22.6 %   | 71 mm items, 14.9 %   |
+
+  With 5 and 7 trays the best loops have the largest corner radius searched
+  (130 mm) and the volumes equal those of T-16's stadium, so the rounded
+  rectangle helps only with few deep trays; these layouts sit on the grid
+  limits (corner radius 130 mm, tray depth 150 mm).
+- The best 3-tray loops have small corner radii (30–40 mm, the 25 mm case
+  on the grid limit of 30 mm): trays 230 mm deep
+  instead of 200 mm in T-16, because the top and bottom runs are straight
+  and the turns no longer take a full tray depth in height.
+- Compared with T-16 (29.2 %, but an anti-tilt guide still to add), T-17
+  gives 3 points more, or the same with four pins.
+- No 10 % sensitivity run; by T-13's scaling, about ±3 points, far from
+  the 50 % threshold.
+- Not modelled: corners of 30–40 mm radius take sprockets of about 23–31
+  teeth for an 8 mm pitch chain, a common size, but each loop needs four of
+  them, and a tensioner;
+  the horizontal top and bottom runs carry about 59 N per pin across the
+  chain and need support rails; in the 30–40 mm turns the trays meet about
+  0.1–0.14 g sideways at 0.2 m/s, applied suddenly, about 4 times the
+  stadium; the two loops must be driven in step: in the 10 mm layout a
+  shaft up to about 18 mm can cross the full width at the loop centre,
+  about 40 mm above the bottom run, where no tray comes closer than 19 mm,
+  but not in the 25 mm layout, so their synchronisation stays a Step 2
+  problem; the 48-position pre-check only discards
+  layouts that fail there, the full check decides.
+
 ### T-06 to T-08, OpenSCAD candidates
 
 | Candidate | Version | T-06 render, STL, DXF | T-07 exit codes | T-08 PNG | Evidence |
@@ -394,14 +466,18 @@ Docker Hub's tag retention for the snapshot images is **unconfirmed**
      is needed;
   3. drawers (C): about 76 % on paper, bought runners, but no access without
      clearance in front;
-  4. continuous paternoster (B) with side pivots (T-16): about 23 % with
-     25 mm gaps or 29 % with 10 mm gaps, 3 trays of 221 mm items or more
-     trays of lower height; a continuous motion, but it needs an anti-tilt
-     guide and K-02 lowered to about 22 %;
+  4. continuous paternoster (B) on a rounded-rectangle loop, trays carried
+     by two offset loops (T-17): hung at diagonally opposite corners on one
+     chain a side, 25.8 % with 25 mm gaps or 32.5 % with 10 mm gaps, if
+     chains guided over the whole loop fit in 20 mm a side; or with four
+     pins on two chains a side, 23.5 % or 29.8 %; 2 or 3 trays 220–230 mm
+     deep (5 trays: 26 %, 7 trays: 22.6 %, 10 mm gaps), kept from tipping by
+     construction; a continuous motion, two chains to keep in step, and K-02
+     lowered to about 23–25 %;
   5. not proposed: the continuous carousel (A1, at most 31 %, only as a
      turntable).
   Options 1 and 2 need [K-02](README.md#success-criteria) lowered to about
-  40 %, option 4 to about 22 %, decided with Q-01. Jamming and handle force rest on models only until
+  40 %, option 4 to about 23–25 %, decided with Q-01. Jamming and handle force rest on models only until
   T-04 and T-05 are done.
 - **Q-08:** [ADR-0018](../decisions/0018-install-openscad-2026-11-from-the-release-appimage.md)
   and [ADR-0019](../decisions/0019-gate-models-on-openscad-warnings-without-sca2d.md),
@@ -416,9 +492,10 @@ Made in [risks.md](risks.md#register), [scope.md](scope.md#open-questions)
 and [concept-study.md](concept-study.md) in the same commit:
 
 - [R-01](risks.md#register): rewritten; collision geometry passes in the
-  models (T-01, T-02, T-13, T-14, T-16; for B only with level trays); likelihood stays high until the loaded
+  models (T-01, T-02, T-13, T-14, T-16, T-17; for B only with level trays,
+  which T-17's offset loops provide, with guided chains or four pins); likelihood stays high until the loaded
   mock-up (T-04).
-- [R-02](risks.md#register): realised in the models (T-03, T-13 to T-16);
+- [R-02](risks.md#register): realised in the models (T-03, T-13 to T-17);
   closed when Q-01 is answered.
 - [R-04](risks.md#register): rewritten and re-rated from high/medium to
   medium/low, since RC1 passes every toolchain trial (ADR-0018).
@@ -433,8 +510,8 @@ and [concept-study.md](concept-study.md) in the same commit:
 - [R-18](risks.md#register): handed to Step 2 (plan).
 - New [R-23](risks.md#register): the AppImage depends on unpinned Debian
   libraries.
-- Concept study: A1 usable volume 24–31 %, A2 39–47 %, B 20–25 % and B2
-  37–48 %, from T-03, T-13 and T-14; the paper estimates are marked as
+- Concept study: A1 usable volume 24–31 %, A2 39–47 %, B 20–33 %
+  continuous (T-13, T-16, T-17) and B2 37–48 %, from T-03 and T-13 to T-17; the paper estimates are marked as
   replaced; T-15 (taller cabinets) changes no figure for the reference
   cabinet.
 - [Q-01](scope.md#open-questions): its proposal points to the choice above.

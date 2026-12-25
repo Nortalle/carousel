@@ -127,7 +127,9 @@ A2 and B:
   back, reaches 20–25 %, because the tray turns at the top and the bottom
   take most of the height; a taller cabinet holds more trays but stays
   under 34 % even at 1934 mm usable height (T-15); hanging the trays from
-  side pivots instead of a hanger above raises it to 23–29 % (T-16);
+  side pivots instead of a hanger above raises it to 23–29 % (T-16); a
+  rounded-rectangle loop with trays carried by two offset loops keeps them
+  from tipping and takes them 230 mm deep, for 23.5–32.5 % (T-17);
 - B2, the same front-to-back layout moved in steps with one empty place (the
   A2 grid stood on its side), reaches 37 % with 25 mm gaps and 47.5 % with
   10 mm gaps, but each step lifts a loaded tray.
@@ -146,7 +148,7 @@ measures the real value ([R-03](risks.md#register)).
 
 | Criterion              | A1 continuous carousel                 | A2 stepwise carousel                          | B paternoster                         | C drawers                              | D pull-out                          |
 | ---------------------- | -------------------------------------- | --------------------------------------------- | ------------------------------------- | -------------------------------------- | ----------------------------------- |
-| Usable volume          | 24–31 % (spike)                        | 39–47 % (spike)                               | 20–29 % continuous, 37–48 % stepwise (spike) | about 76 %                             | about 65 %                          |
+| Usable volume          | 24–31 % (spike)                        | 39–47 % (spike)                               | 20–33 % continuous, 37–48 % stepwise (spike) | about 76 %                             | about 65 %                          |
 | Access at the front    | One tray at a time comes to the front | One tray at a time comes to the front          | One tray at a time, at one height     | Whole drawer pulled out, seen from above | Whole frame pulled out, seen from the side |
 | Clearance in front     | None beyond the open front             | None beyond the open front                     | None beyond the open front            | About 500 mm to pull a drawer out       | About 500 mm                         |
 | Handle effort          | 3.4–17 N per level, plus tray-turn losses | One or two trays per step: lower than A1    | Lifts trays: unbalanced loads can make it hard | One drawer on ball runners: low | Whole content on runners: low to medium |
