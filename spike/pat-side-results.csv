@@ -12,3 +12,9 @@ envelope_mm,item_height_mm,trays,R_mm,L_mm,tray_depth_mm,max_pitches,usable_volu
 130,121,6,170,180,160,3,25.0%
 160,151,5,170,160,160,2,26.0%
 210,201,4,170,100,160,2,27.7%
+# PIN_ALLOWANCE=12 (pin inside the tray width, 12 mm of material above it)
+gap_mm,trays,R_mm,L_mm,tray_depth_mm,envelope_height_mm,item_height_mm,min_distance_mm,max_pitches,usable_volume
+# gap 10: 279426 layouts within the quick bounds
+10,3,150,130,200,230,209,10.0,1,27.6%
+# gap 25: 126798 layouts within the quick bounds
+25,3,150,100,170,230,209,25.0,1,21.7%

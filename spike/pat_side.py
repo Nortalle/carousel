@@ -16,7 +16,9 @@ sys.path.insert(0, os.path.dirname(__file__))  # run with python -I
 import pat  # noqa: E402
 import pat_tall  # noqa: E402
 
-pat.HANGER = 0
+# PIN_ALLOWANCE: material kept above the pivot inside the tray width, mm
+# (0 when the pin is carried on a lug outside the side wall).
+pat.HANGER = int(os.environ.get("PIN_ALLOWANCE", "0"))
 
 if __name__ == "__main__":
     if len(sys.argv) == 1:
