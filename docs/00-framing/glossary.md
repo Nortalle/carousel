@@ -1,0 +1,53 @@
+# Glossary
+
+Part of the [framing](README.md). Later documents use these terms and avoid
+the synonyms listed in the notes.
+
+| Term              | Definition                                                                                                   | Notes                                                                       |
+| ----------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| Basket            | The container carried by the frame of a pull-out (concept D of the [concept study](concept-study.md))        | Not used for this design's trays                                            |
+| Bill of materials | The list of every made part and bought item of one unit, with quantities, and alternatives for bought items | Abbreviated BOM; avoid "parts list"                                         |
+| Bought item       | A part bought ready-made: screw, insert, bearing, belt, chain, runner, sheet                                 | ID `H-xx`; avoid "hardware" alone, which also means the whole object        |
+| Carcass           | The box of the kitchen base cabinet: sides, bottom, back and top rails, without the front                   | Avoid "cabinet body"; "frame" only in product names such as IKEA's METOD frame |
+| Carousel          | A mechanism whose trays travel around a loop lying flat in the carcass, continuously or in steps            | Horizontal carousel in the brief; working name of the project               |
+| Closing gap | A gap between two parts that narrows while the mechanism moves, where a finger could be crushed | See [K-05](README.md#success-criteria) |
+| Column            | One of the two straight rows of places of a carousel                                                         |                                                                             |
+| Concept           | One candidate mechanism of the [concept study](concept-study.md)                                             |                                                                             |
+| Cross move        | In a stepwise carousel, the sideways move of a tray from one column to the other at an end of the loop       | See tray turn                                                               |
+| Cut file          | A DXF or SVG file with the outline of one sheet part, for the CNC router or the laser cutter                 |                                                                             |
+| Design load       | The mass a tray must carry in normal use, set in the [framing](README.md#reference-fablab)                   | Avoid "capacity"                                                            |
+| Drawer-type front | A front panel that is not hinged and leaves the whole opening free when open                                 | See front                                                                   |
+| Fablab            | A workshop open to the public with digital fabrication machines (CNC router, laser cutter, 3D printer)       | Reference fablab: the machine set the design assumes                        |
+| Frame             | The moving structure of a pull-out that carries its baskets                                                  | Not the carcass                                                             |
+| Front             | The visible panel that closes the cabinet opening                                                            |                                                                             |
+| Front opening     | The free area of the carcass behind the open front, where items are loaded and unloaded                      | Avoid "door opening"                                                        |
+| Full extension    | A runner that lets a drawer or pull-out come out by its whole depth                                          |                                                                             |
+| Guide             | A fixed part that keeps a moving tray or part on its path                                                    |                                                                             |
+| Handle            | The part the user moves by hand to drive the mechanism                                                       | Crank or grip, settled in Step 2                                            |
+| Hanger | The part of a paternoster from which a tray hangs and pivots to stay level | |
+| Household         | The user who stores and takes items                                                                          | Avoid "end user", "customer"                                                |
+| Kerf              | The width of material a cut removes, set by the router bit diameter or the laser beam                        |                                                                             |
+| Level             | One horizontal layer of trays in the carcass                                                                 | Avoid "floor", "tier"                                                       |
+| Loop              | The closed path along which trays travel in a carousel or a paternoster                                      |                                                                             |
+| Made part         | A part the maker produces from the published files: cut from a sheet or 3D printed                           | ID `P-xx`                                                                   |
+| Maker             | The person who builds the unit in a fablab                                                                   |                                                                             |
+| Mock-up           | A quick physical model (cardboard, offcuts, printed parts) built to test one question                        | Avoid "prototype" for it                                                    |
+| Paternoster       | A mechanism whose trays travel around a loop in a vertical plane, staying level                              | Vertical paternoster in the brief                                           |
+| Place             | A position a tray can occupy on a level of a carousel; a stepwise carousel has one empty place               |                                                                             |
+| Prototype         | A full unit built from the design files, used for the manual protocol                                        | See mock-up                                                                 |
+| Pull-out          | A frame on runners that comes out of the carcass with its baskets (concept D)                                |                                                                             |
+| Real thickness    | The measured thickness of a sheet, as opposed to its nominal thickness                                       |                                                                             |
+| Reference cabinet | The cabinet whose dimensions the [framing](README.md#target-cabinet) gives as defaults                       |                                                                             |
+| Release           | A published, numbered version of the design files and documentation                                          | Version numbering: [Q-07](scope.md#open-questions)                          |
+| Repairer          | The person who replaces a worn part or adapts the unit later                                                 |                                                                             |
+| Runner            | A bought linear guide on which a drawer or pull-out moves in and out                                         | Avoid "slide" as a noun                                                     |
+| Sheet part        | A made part cut from a stock sheet                                                                           |                                                                             |
+| Spike | The feasibility study after the framing: throwaway models, mock-ups and trials that test the riskiest assumptions | See `CLAUDE.md` |
+| Shelf             | A board of a commercial unit (for example a corner carousel); not used for this design                       |                                                                             |
+| Stock sheet | A sheet of material as sold, before cutting (for example 2440 × 1220 mm birch plywood) | Avoid "board" for it |
+| Tensioner | A part that keeps a belt or chain taut and lets it be adjusted or replaced | |
+| Tray              | A removable container on which items are stored and which the mechanism moves                                | Avoid "bin"; see basket and shelf                                           |
+| Tray turn         | The part of a loop where a tray changes direction, at each end of a carousel or a paternoster                | Avoid "curve", "U-turn"                                                     |
+| Unit              | The whole storage system installed in one carcass, without the carcass and front                             | Avoid "module", "device"                                                    |
+| Usable volume     | The sum of the inner volumes of all trays, up to the height items can have on each level                    | Compared with the carcass inner volume ([K-02](README.md#success-criteria)) |
+| Wear part         | A part expected to wear out before the rest of the unit: belt, chain, roller, bearing, runner                |                                                                             |

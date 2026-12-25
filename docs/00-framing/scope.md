@@ -1,0 +1,113 @@
+# Scope
+
+Part of the [framing](README.md). Goals (`G-xx`), success criteria (`K-xx`)
+and constraints (`C-xx`) are in the [framing README](README.md); risks
+(`R-xx`) in [risks.md](risks.md).
+
+## In scope
+
+| ID    | Capability                                                                                                    | Goals            |
+| ----- | ------------------------------------------------------------------------------------------------------------- | ---------------- |
+| IN-01 | Store items on trays carried by a hand-driven mechanism inside a base cabinet (mechanism chosen by [Q-01](#open-questions)) | [G-01](README.md#goals), [G-02](README.md#goals) |
+| IN-02 | Bring any tray to the front opening by hand                                                                   | [G-01](README.md#goals), [G-03](README.md#goals)       |
+| IN-03 | Hold a tray at the front opening without drifting while it is loaded or unloaded                              | [G-01](README.md#goals), [G-03](README.md#goals)       |
+| IN-04 | Open and close the drawer-type front                                                                          | [G-01](README.md#goals)             |
+| IN-05 | Load and unload a tray at the front opening                                                                   | [G-01](README.md#goals)             |
+| IN-06 | Remove a tray without tools to clean it, and put it back                                                      | [G-03](README.md#goals)             |
+| IN-07 | Build the unit from the published files: one cut file per sheet part, print files, a bill of materials with at least one alternative per bought item, and illustrated step-by-step assembly instructions in the style of Instructables | [G-04](README.md#goals), [G-07](README.md#goals), [G-08](README.md#goals) |
+| IN-08 | Install the unit in an empty standard carcass, fixed with screws only                                         | [G-04](README.md#goals), [G-05](README.md#goals)       |
+| IN-09 | Adapt the unit to another cabinet of the range, and to the real thickness of the sheets, by changing parameters | [G-06](README.md#goals)           |
+| IN-10 | Replace each wear part on its own, following repair instructions                                              | [G-05](README.md#goals)             |
+| IN-11 | Take the unit fully apart, for moving or at the end of its life, with the materials separable                 | [G-05](README.md#goals), [G-07](README.md#goals)       |
+| IN-12 | Check the model automatically in CI: build without warnings, lint, parameter asserts, no collision between moving parts at N positions, fit in the cabinet, closed meshes, one cut file per sheet part, generated bill of materials, rendered images and animation | [G-04](README.md#goals), [G-06](README.md#goals), [G-07](README.md#goals) |
+| IN-13 | Test a prototype manually with a written protocol: friction, jamming, load, repair                            | [G-03](README.md#goals), [G-05](README.md#goals)       |
+| IN-14 | Publish the project site: animation, 3D view, files of each release to download                               | [G-07](README.md#goals)             |
+| IN-15 | Publish the documentation of each release as DIN SPEC 3105-1 section 5 requires, and an Open Know-How manifest | [G-07](README.md#goals)            |
+
+## Out of scope
+
+| ID     | Item                                                                         | Reason                                                                                          |
+| ------ | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| OUT-01 | Configurator in the browser (cabinet dimensions typed in, model rendered with openscad-wasm) | Planned for later by the maintainer; the first releases publish fixed sizes        |
+| OUT-02 | Motor, electronics or sensors | The unit is driven by hand ([D-07](#decisions), [C-11](README.md#constraints)) |
+| OUT-03 | Corner cabinets (L-shaped or blind corners)                                  | Different geometry; commercial corner carousels already exist ([concept study](concept-study.md)) |
+| OUT-04 | Wall units and tall cabinets                                                 | The brief is a base cabinet                                                                     |
+| OUT-05 | Cabinets with a sink, a trap or pipes                                        | Excluded by the maintainer ([D-01](#decisions))                                                  |
+| OUT-06 | A drawer or storage in the plinth                                            | Excluded by the maintainer ([D-01](#decisions))                                                  |
+| OUT-07 | Building the carcass itself                                                  | The unit goes into an existing or bought standard carcass                                       |
+| OUT-08 | Hinged doors                                                                 | The front is drawer-type ([D-02](#decisions))                                                    |
+| OUT-09 | Laboratory testing against EN 14749 or EN 15338                              | No test lab; the manual protocol ([IN-13](#in-scope)) borrows their test ideas instead           |
+| OUT-10 | Storing unpackaged food directly on the trays                                | No food-contact certification of materials; items are stored packaged or in containers          |
+| OUT-11 | Imperial fasteners | Fasteners are metric only ([D-07](#decisions)); imperial sheet sizes fit through parameters anyway |
+| OUT-12 | Community-based assessment under DIN SPEC 3105-2                             | Needs external reviewers appointed by an assessment body; reconsider after the first release   |
+| OUT-13 | Publishing the instructions on instructables.com                             | The site hosts them ([IN-07](#in-scope)); a mirror can be added later                            |
+| OUT-14 | Copying the layout of the Ploopy repositories                                | They are an example of an open-hardware repository under CERN-OHL-S-2.0; the layout follows the project-conventions skill |
+
+## Assumptions
+
+| ID    | Assumption                                                                                          | If false                                                                    |
+| ----- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| AS-01 | The carcass is empty, with flat inner sides and a bottom that can carry the unit and its load | The unit needs its own base standing on the carcass bottom |
+| AS-02 | The maker has access to a CNC router, a laser cutter and a 3D printer of the [reference fablab](README.md#reference-fablab) class | Parts are split to fit smaller machines; [K-11](README.md#success-criteria) is revised |
+| AS-03 | Stored items are kitchen goods no taller than a tray level allows, at most the design load per tray | The design load and [K-04](README.md#success-criteria) are revised           |
+| AS-04 | Birch plywood of 12 and 18 mm nominal thickness can be bought, and the maker measures its real thickness before cutting | Another sheet material is used through the thickness parameter |
+| AS-05 | Each bought item is sold by several suppliers in Europe                                             | The bill of materials loses its alternatives; the item is redesigned        |
+| AS-06 | The user operates the unit standing or crouching in front of the open cabinet; children may also reach it | Handle position and force limits are revised; safe gaps use children's dimensions where they differ ([R-13](risks.md#register)) |
+
+## Decisions
+
+| ID   | Decision                                                                                                    | Date       | Recorded in                                                                 |
+| ---- | ----------------------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------- |
+| D-01 | The target is a standard base cabinet, every dimension a parameter, starting from a 600 mm wide cabinet, with no plinth, sink trap or pipe | 2026-12-25 | [C-06](README.md#constraints), [Target cabinet](README.md#target-cabinet) |
+| D-02 | The front is drawer-type rather than a hinged door                                                          | 2026-12-25 | [C-06](README.md#constraints), [OUT-08](#out-of-scope)                       |
+| D-03 | The skeleton devcontainer installs no OpenSCAD; the spike chooses the version and how it is installed       | 2026-12-25 | [ADR-0010](../decisions/0010-model-the-design-in-openscad.md)                |
+| D-04 | Scenarios are written in Gherkin                                                                            | 2026-12-25 | [ADR-0013](../decisions/0013-write-scenarios-in-gherkin.md)                  |
+| D-05 | The repository is public on GitHub, as `Nortalle/carousel`                                                  | 2026-12-25 | [ADR-0012](../decisions/0012-host-the-repository-on-github.md)               |
+| D-06 | Removed: a process instruction, not a decision about the object                                             | —          | —                                                                           |
+| D-07 | The unit is driven by hand whatever the concept, and its fasteners are metric only (answer to Q-10) | 2026-12-25 | [C-04](README.md#constraints), [C-11](README.md#constraints) |
+
+## Open questions
+
+| ID   | Question and proposal                                                                                                                                                         | Owner      | Answer by           | Blocks Step 1 |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------- | ------------- |
+| Q-01 | Which mechanism: horizontal carousel, vertical paternoster, full-extension drawers or a pull-out? Proposal: keep the horizontal carousel, test its tray turn, usable volume and handle force in the spike, and fall back to drawers if the spike refutes it ([concept study](concept-study.md)). The choice is then recorded in an ADR | Maintainer | End of the spike | Yes |
+| Q-02 | Final project name. Proposal: keep "Carousel" if Q-01 keeps the carousel, otherwise rename before Step 1                                                                     | Maintainer | End of the spike    | No            |
+| Q-03 | How does a drawer-type front work with the chosen mechanism? Proposal: the front is fixed to a short carrier on runners that holds no tray, or it lifts off; settle it in Step 2 | Maintainer | Before Step 2 | No |
+| Q-04 | Are the estimated values right: design load 10 kg per tray and 60 kg in total, 20 N handle force, 25 mm minimum closing gap, 50 % usable volume, 2 stock sheets, 300 EUR? Proposal: keep them until the spike measures | Maintainer | End of the spike | No |
+| Q-05 | Which fablab is the reference: machines, working areas, router bits, stock sheets? Proposal: the Fab Foundation inventory values in the [README](README.md#reference-fablab) until the maintainer names one | Maintainer | Before Step 2 | No |
+| Q-06 | Apply for OSHWA certification at the first release? Proposal: yes; the chosen licences are on OSHWA's recommended lists ([ADR-0014](../decisions/0014-license-the-hardware-design-under-cern-ohl-s-2-0.md)) | Maintainer | Before the first release | No |
+| Q-07 | What does a version number mean for a hardware design? Proposal: major when built parts stop being interchangeable with the previous release, minor for new compatible parts or options, patch for fixes that change no built part | Maintainer | Before the first release | No |
+| Q-08 | Which OpenSCAD version and installation, which preview, how to render without a display, and is sca2d usable? Proposal: test them in the spike ([R-04](risks.md) to [R-09](risks.md)) | Maintainer | End of the spike | No |
+| Q-09 | Belt or chain for the drive (if the mechanism needs one)? Proposal: decide in Step 2 with an ADR, after the spike's mock-up                                                   | Maintainer | Before Step 2       | No            |
+| Q-10 | Answered on 2026-12-25: see [D-07](#decisions) | — | — | — |
+| Q-11 | Which technology-specific documentation criteria (TsDC) of DIN SPEC 3105-1 apply? Proposal: the published TsDC for mechanical parts made by CNC routing, laser cutting and 3D printing, chosen when the documentation is planned in Step 3 | Maintainer | Before the first release | No |
+
+## References used as examples
+
+The maintainer listed these references; each is placed here.
+
+| Reference                    | Placement                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| DIN SPEC 3105-1              | In scope: [IN-15](#in-scope), checked by [K-13](README.md#success-criteria)                       |
+| DIN SPEC 3105-2              | Out of scope: [OUT-12](#out-of-scope)                                                             |
+| OSHWA certification          | Open question [Q-06](#open-questions)                                                             |
+| Open Know-How                | In scope: [IN-15](#in-scope) (an `okh.toml` manifest, OKH-LOSH format)                            |
+| Ploopy repositories          | Out of scope: [OUT-14](#out-of-scope)                                                             |
+| Instructables                | Style of the assembly instructions: [IN-07](#in-scope); publishing there is [OUT-13](#out-of-scope) |
+
+## Items proposed in `CLAUDE.md`
+
+| Proposed item                                   | Placement                                                                              |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Metric fasteners, few sizes, few tools | [K-08](README.md#success-criteria), [C-04](README.md#constraints), [D-07](#decisions) |
+| No glue                                         | [K-09](README.md#success-criteria)                                                      |
+| Off-the-shelf bearings and belts                | [C-04](README.md#constraints), [AS-05](#assumptions), [Q-09](#open-questions)           |
+| Hand drive | [C-11](README.md#constraints), [D-07](#decisions), [OUT-02](#out-of-scope) |
+| Real sheet thickness as a parameter             | [IN-09](#in-scope), [AS-04](#assumptions)                                               |
+| Wear parts replaceable on their own             | [IN-10](#in-scope), [K-07](README.md#success-criteria)                                  |
+| Bill of materials with alternatives             | [IN-07](#in-scope)                                                                      |
+| References (DIN SPEC, OSHWA, OKH, Ploopy, Instructables) | [References used as examples](#references-used-as-examples)                    |
+| Automated checks                                | [IN-12](#in-scope); sca2d in [Q-08](#open-questions)                                    |
+| Manual protocol                                 | [IN-13](#in-scope)                                                                      |
+| Site, then openscad-wasm configurator           | [IN-14](#in-scope), [OUT-01](#out-of-scope)                                             |
+| Documentation and scripts licences              | [ADR-0015](../decisions/0015-license-the-documentation-under-cc-by-sa-4-0.md), [ADR-0016](../decisions/0016-license-the-scripts-under-gpl-3-0-or-later.md) |

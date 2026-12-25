@@ -3,7 +3,8 @@
 All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+and the meaning of a version number for this hardware design is still an open
+question (Q-07 in `docs/00-framing/scope.md`).
 
 ## [Unreleased]
 
@@ -16,3 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `project-conventions` skill (producer guide and reviewer checklist) and its
   reviewer reports.
 - `framing` and `architecture-and-adr` skills, and their reviewer report.
+- Step 0 framing: vision, goals, success criteria, constraints, target
+  cabinet, reference fablab, scope, concept study, glossary and risk
+  register, with their reviewer reports.
+- ADRs 0001 to 0017, recording every choice made before Step 0 and the
+  proposed licences for documentation and scripts.
