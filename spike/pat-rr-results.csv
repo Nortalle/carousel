@@ -1,0 +1,12 @@
+# section 520 x 684 mm, width 564 mm, chains 40 mm a side
+gap_mm,trays,loop_width_mm,loop_height_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,max_pitches,usable_volume
+# gap 10: 3402135 layouts within the quick bounds
+10,3,270,440,40,230,211,10.0,1,29.8%
+# gap 25: 1529978 layouts within the quick bounds
+25,2,250,340,30,220,281,25.0,1,23.5%
+# section 520 x 684 mm, width 564 mm, chains 20 mm a side
+gap_mm,trays,loop_width_mm,loop_height_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,max_pitches,usable_volume
+# gap 10: 3402135 layouts within the quick bounds
+10,3,270,440,40,230,211,10.0,1,32.5%
+# gap 25: 1529978 layouts within the quick bounds
+25,2,250,340,30,220,281,25.0,1,25.8%

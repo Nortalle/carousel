@@ -1,4 +1,4 @@
-# Spike: mechanism (T-01 to T-03, T-13 to T-16)
+# Spike: mechanism (T-01 to T-03, T-13 to T-17)
 
 Throwaway models of the feasibility spike, never merged. Results are reported
 in `docs/00-framing/spike.md` on `main`.
@@ -10,6 +10,7 @@ in `docs/00-framing/spike.md` on `main`.
 - `b2.py`: stepwise paternoster turning from front to back (B2), T-14; reuses `a2.py`.
 - `pat_tall.py`: continuous paternoster in taller cabinets, T-15; reuses `pat.py`.
 - `pat_side.py`: continuous paternoster with side pivots, T-16; reuses `pat.py` and `pat_tall.py`.
+- `pat_rr.py`: continuous paternoster on a rounded-rectangle loop with four pivots per tray, T-17.
 - `Dockerfile.model`: the pinned image both run in.
-- `a1-results.csv`, `a2-results.csv`, `pat-results.csv`, `b2-results.csv`, `pat-tall-results.csv`, `pat-side-results.csv`: outputs, with the 10 % sensitivity
+- `a1-results.csv`, `a2-results.csv`, `pat-results.csv`, `b2-results.csv`, `pat-tall-results.csv`, `pat-side-results.csv`, `pat-rr-results.csv`: outputs, with the 10 % sensitivity
   cases (depth 468 and 572 mm, item height 252 and 308 mm).
