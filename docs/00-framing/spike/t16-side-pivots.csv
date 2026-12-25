@@ -1,0 +1,21 @@
+# T-16, concept B (continuous paternoster) with side pivots; spike/mechanism dc881c8; 2026-12-25; pat_side.py in the spike-model image; reference cabinet 564 x 520 x 684 mm; first runs with no allowance above the pivot (pin on a lug outside the side wall), last run with PIN_ALLOWANCE=12
+# section 520 x 684 mm, width 564 mm
+gap_mm,trays,R_mm,L_mm,tray_depth_mm,envelope_height_mm,item_height_mm,min_distance_mm,max_pitches,usable_volume
+# gap 10: 279426 layouts within the quick bounds
+10,3,150,130,200,230,221,10.0,1,29.2%
+# gap 25: 126798 layouts within the quick bounds
+25,3,150,100,170,230,221,25.0,1,22.9%
+# tray heights, 684 mm usable height, 10 mm gaps, most trays then highest volume
+envelope_mm,item_height_mm,trays,R_mm,L_mm,tray_depth_mm,max_pitches,usable_volume
+70,61,8,175,240,150,4,15.6%
+90,81,7,170,220,160,3,19.5%
+110,101,7,175,200,150,3,22.6%
+130,121,6,170,180,160,3,25.0%
+160,151,5,170,160,160,2,26.0%
+210,201,4,170,100,160,2,27.7%
+# PIN_ALLOWANCE=12 (pin inside the tray width, 12 mm of material above it)
+gap_mm,trays,R_mm,L_mm,tray_depth_mm,envelope_height_mm,item_height_mm,min_distance_mm,max_pitches,usable_volume
+# gap 10: 279426 layouts within the quick bounds
+10,3,150,130,200,230,209,10.0,1,27.6%
+# gap 25: 126798 layouts within the quick bounds
+25,3,150,100,170,230,209,25.0,1,21.7%

@@ -8,7 +8,7 @@ never merged; raw measurements are in [`spike/`](spike/README.md).
 ## Summary
 
 Trials run on 2026-12-25 on [`spike/toolchain`](https://github.com/Nortalle/carousel/tree/spike-toolchain-final/spike)
-(`d84de5b`) and [`spike/mechanism`](https://github.com/Nortalle/carousel/tree/spike-mechanism-final/spike) (`91be824`; T-15 outputs at `eb70a25`).
+(`d84de5b`) and [`spike/mechanism`](https://github.com/Nortalle/carousel/tree/spike-mechanism-final/spike) (`dc881c8`; T-15 outputs at `eb70a25`).
 
 | Trial | Verdict | In one line |
 | ----- | ------- | ----------- |
@@ -27,6 +27,7 @@ Trials run on 2026-12-25 on [`spike/toolchain`](https://github.com/Nortalle/caro
 | T-13 | Refuted (the geometry passes, the volume does not) | A continuous front-to-back paternoster fits at the highest volume 3 full-width trays 170–200 mm deep (4 if they hold only 151 mm of items): 25 % with 10 mm gaps, 20 % with 25 mm gaps |
 | T-14 | Confirmed for the 2 × 2 geometry, refuted for 50 % | A stepwise front-to-back paternoster (B2) with 3 full-width trays 245 mm deep: 47.5 % with 10 mm gaps, 37.0 % with 25 mm gaps; each step lifts a loaded tray |
 | T-15 | Confirmed for more trays, refuted for 50 % | In a taller cabinet the continuous paternoster takes more trays (6 at 1934 mm usable height, 13 if each holds 151 mm of items, beyond the 5 pitches of K-01), but its usable volume stays at 23–34 % of that cabinet |
+| T-16 | Refuted for 50 %, best continuous layout | Hanging each tray from pins at the top of its side walls instead of a hanger above it raises the continuous paternoster to 28–29 % with 10 mm gaps and 22–23 % with 25 mm gaps (3 trays of 209–221 mm items), if an anti-tilt guide keeps the trays level; lower trays give more trays but less volume (8 trays of 61 mm: 16 %) |
 
 What the spike proposes:
 
@@ -132,6 +133,7 @@ depth, which T-01 to T-03 did not model (concept B of the
 | T-13 | A paternoster with a front and a back column of full-width trays, staying level, turns at the top and bottom without collision and reaches 50 % usable volume | [R-01](risks.md#register), [R-02](risks.md#register), [Q-01](scope.md#open-questions) | Model in the depth-height plane: trays hang from pivots on a vertical stadium loop; envelope of each tray = tray, item space and a 30 mm hanger allowance; sampled at most 5 mm of travel apart; 20 mm of chain on each side; `spike/mechanism` | For at least one layout: every tray envelope stays in 520 × 684 mm and keeps at least the gap (10 mm, then 25 mm) from the other trays and the carcass at every sample; any tray reaches the front in at most 5 tray pitches (K-01 at 2 s per pitch); usable volume ≥ 50 % | 4 h |
 | T-14 | A stepwise paternoster turning from front to back (B2: the A2 grid stood on its side, 2 columns front and back × k rows, one empty place, full-width trays) moves every tray to the front without collision and reaches 50 % usable volume | [R-01](risks.md#register), [R-02](risks.md#register), [Q-01](scope.md#open-questions) | Model in the depth-height section reusing the A2 code; each place holds a 9 mm tray bottom, the item space and 30 mm for the lifting carrier; 20 mm of guide on each side; `spike/mechanism` | Same as T-02 and T-03: clearance at every 1 mm sample, any tray at the front in at most 5 steps, usable volume ≥ 50 %, for 10 and 25 mm gaps | 2 h |
 | T-15 | In a taller cabinet, the continuous paternoster (B) holds more trays and its usable volume rises towards 50 % | [R-02](risks.md#register), [Q-01](scope.md#open-questions) | The T-13 model and clearance checks for usable heights of 684, 934, 1334 and 1934 mm, 10 mm gaps; two searches: the layout with the highest usable volume, and the one with the most trays of 151 mm item height (190 mm envelope); up to 24 trays, so the limit of 5 pitches is reported, not applied; search grid coarser than T-13 (tray height and straight run in 20 mm steps, tray depth 150–250 mm); volume as a share of each cabinet's own inner volume; `spike/mechanism` | More trays than T-13 as the height grows, and usable volume ≥ 50 % at some height | 1 h |
+| T-16 | A continuous paternoster (B) whose trays hang from side pivots, on the chain axis at the top of the side walls, reaches 50 % usable volume | [R-01](risks.md#register), [R-02](risks.md#register), [Q-01](scope.md#open-questions) | The T-13 model and checks with the 30 mm hanger allowance removed (the envelope is the tray, the pin carried on a lug outside the side wall), and a case with 12 mm of material kept above a pin through the wall; best layouts for 10 and 25 mm gaps, and the most trays for tray envelopes of 70 to 210 mm (10 mm gaps, the T-15 search); `spike/mechanism` | Same as T-13 | 1 h |
 
 T-14 was added on the same day after the spike report's review pointed out
 that T-13 covered only a continuous paternoster. The pass criteria of T-13
@@ -144,6 +146,10 @@ the continuous paternoster is limited by the cabinet's height or by its
 principle. It is outside the reference cabinet, so it informs Q-01 but does
 not change the decision rule. Its pass criterion was written after its run,
 so it is descriptive only.
+
+T-16 was added on the same day after the maintainer said they prefer side
+pivots to a hanger above the tray. Its row was written after its run; its
+criterion is that of T-13, fixed before.
 
 The decision rule for Q-01 applies to T-13 and T-14 as to T-01 and T-02.
 
@@ -278,6 +284,50 @@ gaps:
 - Uncertain: the same allowances as T-13; the coarser grid explains the
   25.1 % at 684 mm against 25.3 % in T-13.
 
+### T-16, continuous paternoster with side pivots (B)
+
+`pat_side.py` drops the 30 mm hanger allowance of T-13: each tray hangs
+from two pins at the top of its side walls, on the axis of the side chains
+([t16-side-pivots.csv](spike/t16-side-pivots.csv)).
+
+- Best layout, pin on a lug outside the side wall (no material above the
+  pivot inside the tray width): 3 trays 200 mm deep with 221 mm of items,
+  R 150 mm, L 130 mm: 29.2 % with 10 mm gaps (T-13: 25.3 %); with 25 mm
+  gaps, trays 170 mm deep: 22.9 % (T-13: 19.8 %). Margin to 50 %: −20.8
+  points.
+- Pin through the 9 mm wall, with 12 mm of material kept above it: same
+  layouts, 209 mm of items, 27.6 % and 21.7 %.
+- No 10 % sensitivity run; by T-13's scaling, about ±3 points, far from
+  the 50 % threshold.
+- Lower trays, 10 mm gaps, most trays that pass:
+
+  | Item height | Trays | Usable volume |
+  | ----------- | ----- | ------------- |
+  | 61 mm       | 8     | 15.6 %        |
+  | 81 mm       | 7     | 19.5 %        |
+  | 101 mm      | 7     | 22.6 %        |
+  | 121 mm      | 6     | 25.0 %        |
+  | 151 mm      | 5     | 26.0 %        |
+  | 201 mm      | 4     | 27.7 %        |
+
+  Each tray costs a fixed height (9 mm bottom and the gap), so low trays
+  lose volume. This table comes from the coarser T-15 search, which does not
+  apply the pitch limit; every row needs at most 4 pitches, within K-01.
+- Not modelled:
+  - the pins carry the 10 kg design load plus about 2 kg of tray, 118 N,
+    about 59 N per pin, on two points of the side walls, which need sizing;
+  - a tray hung on one pin axis is level only when its centre of mass is
+    right below that axis; an off-centre load tilts it by atan(e/h), with h
+    about 120 mm: a 1 kg jar at the front edge tilts it about 4° and moves
+    its lower corners about 15 mm, more than the 10 mm gap, and 10 kg in
+    the front half about 17°; hanging from the top edge makes this worse
+    than T-13's hanger; the swing at the turns (about 1.5°) is not modelled
+    either; so an anti-tilt guide (a second pin on a parallel chain, or a
+    guide rail) is needed, and its room is not counted;
+  - the two side chains must turn together, but no cross shaft can pass
+    where the trays sweep at the turns (T-13), so their synchronisation is a
+    design problem for Step 2.
+
 ### T-06 to T-08, OpenSCAD candidates
 
 | Candidate | Version | T-06 render, STL, DXF | T-07 exit codes | T-08 PNG | Evidence |
@@ -344,10 +394,14 @@ Docker Hub's tag retention for the snapshot images is **unconfirmed**
      is needed;
   3. drawers (C): about 76 % on paper, bought runners, but no access without
      clearance in front;
-  4. not proposed: the continuous carousel (A1, at most 31 %, only as a
-     turntable) and the continuous paternoster (B, at most 25 %).
+  4. continuous paternoster (B) with side pivots (T-16): about 23 % with
+     25 mm gaps or 29 % with 10 mm gaps, 3 trays of 221 mm items or more
+     trays of lower height; a continuous motion, but it needs an anti-tilt
+     guide and K-02 lowered to about 22 %;
+  5. not proposed: the continuous carousel (A1, at most 31 %, only as a
+     turntable).
   Options 1 and 2 need [K-02](README.md#success-criteria) lowered to about
-  40 %, decided with Q-01. Jamming and handle force rest on models only until
+  40 %, option 4 to about 22 %, decided with Q-01. Jamming and handle force rest on models only until
   T-04 and T-05 are done.
 - **Q-08:** [ADR-0018](../decisions/0018-install-openscad-2026-11-from-the-release-appimage.md)
   and [ADR-0019](../decisions/0019-gate-models-on-openscad-warnings-without-sca2d.md),
@@ -362,9 +416,9 @@ Made in [risks.md](risks.md#register), [scope.md](scope.md#open-questions)
 and [concept-study.md](concept-study.md) in the same commit:
 
 - [R-01](risks.md#register): rewritten; collision geometry passes in the
-  models (T-01, T-02, T-13, T-14); likelihood stays high until the loaded
+  models (T-01, T-02, T-13, T-14, T-16; for B only with level trays); likelihood stays high until the loaded
   mock-up (T-04).
-- [R-02](risks.md#register): realised in the models (T-03, T-13 to T-15);
+- [R-02](risks.md#register): realised in the models (T-03, T-13 to T-16);
   closed when Q-01 is answered.
 - [R-04](risks.md#register): rewritten and re-rated from high/medium to
   medium/low, since RC1 passes every toolchain trial (ADR-0018).
