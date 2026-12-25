@@ -1,6 +1,7 @@
 ---
 status: proposed
 date: YYYY-MM-DD
+# decision-makers: maintainer   (only when the maintainer decided)
 ---
 
 # Short title of the problem and the chosen solution

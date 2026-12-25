@@ -1,7 +1,8 @@
 # Step 0: Framing
 
 Placeholder. This folder will hold the framing: vision, users, goals, success
-criteria and constraints (`README.md`), scope (`scope.md`), glossary
+criteria, constraints, target cabinet and reference fablab (`README.md`),
+scope (`scope.md`), concept study (`concept-study.md`), glossary
 (`glossary.md`) and risk register (`risks.md`), then the feasibility spike
 report (`spike.md`) and its raw measurements (`spike/`).
 
