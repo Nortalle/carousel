@@ -1,0 +1,8 @@
+{
+  "name": "spike T-11: OpenSCAD RC1 with desktop-lite",
+  "build": { "dockerfile": "Dockerfile" },
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "forwardPorts": [6080]
+}
