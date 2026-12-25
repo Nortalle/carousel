@@ -91,8 +91,9 @@ def volume_share(width, depth, rows, gap, item_h):
 
 def main():
     width, depth, item_h = (float(a) for a in (sys.argv[1:] or (564, 520, ITEM_H)))
-    assert LEVELS * (ITEM_H + MECH_H) <= 684, "levels do not fit the usable height"
-    print(f"# plan {width:.0f} x {depth:.0f} mm, item height {item_h:.0f} mm, {LEVELS} levels")
+    fits = LEVELS * (item_h + MECH_H) <= 684
+    print(f"# plan {width:.0f} x {depth:.0f} mm, item height {item_h:.0f} mm, {LEVELS} levels; "
+          f"levels fit the 684 mm usable height: {'yes' if fits else 'no'}; volumes as shares of the reference 0.2006 m3")
     print("rows,gap_mm,trays_per_level,tray_mm,min_clearance_mm,max_steps,usable_volume")
     for rows, gap in product((2, 3, 4), (10, 25)):
         tw, td, _ = layout(width, depth, rows, gap)
