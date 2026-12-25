@@ -10,7 +10,7 @@ in `docs/00-framing/spike.md` on `main`.
 - `b2.py`: stepwise paternoster turning from front to back (B2), T-14; reuses `a2.py`.
 - `pat_tall.py`: continuous paternoster in taller cabinets, T-15; reuses `pat.py`.
 - `pat_side.py`: continuous paternoster with side pivots, T-16; reuses `pat.py` and `pat_tall.py`.
-- `pat_rr.py`: continuous paternoster on a rounded-rectangle loop with four pivots per tray, T-17.
+- `pat_rr.py`: continuous paternoster on a rounded-rectangle loop, two or four pivots per tray, T-17; `pat_rr_n.py`: the same for a fixed number of trays.
 - `Dockerfile.model`: the pinned image both run in.
-- `a1-results.csv`, `a2-results.csv`, `pat-results.csv`, `b2-results.csv`, `pat-tall-results.csv`, `pat-side-results.csv`, `pat-rr-results.csv`: outputs, with the 10 % sensitivity
+- `a1-results.csv`, `a2-results.csv`, `pat-results.csv`, `b2-results.csv`, `pat-tall-results.csv`, `pat-side-results.csv`, `pat-rr-results.csv`, `pat-rr-n-results.csv`: outputs, with the 10 % sensitivity
   cases (depth 468 and 572 mm, item height 252 and 308 mm).

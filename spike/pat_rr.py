@@ -1,4 +1,4 @@
-"""T-17: continuous paternoster (B) on a rounded-rectangle loop, four pivots.
+"""T-17: continuous paternoster (B) on a rounded-rectangle loop, two or four pivots per tray.
 
 Each tray has two pivots on each side, each on its own chain loop; the two
 loops of a side are identical and offset horizontally, so the tray only

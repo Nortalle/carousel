@@ -1,0 +1,12 @@
+# 5 trays, gap 10: 651420 layouts within the quick bounds
+gap_mm,trays,loop_width_mm,loop_height_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,max_pitches,usable_volume
+10,5,340,500,130,160,151,10.0,2,26.0%
+# 5 trays, gap 25: 307337 layouts within the quick bounds
+gap_mm,trays,loop_width_mm,loop_height_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,max_pitches,usable_volume
+25,5,320,490,130,150,131,25.0,2,19.7%
+# 7 trays, gap 10: 350052 layouts within the quick bounds
+gap_mm,trays,loop_width_mm,loop_height_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,max_pitches,usable_volume
+10,7,350,550,130,150,101,10.0,3,22.6%
+# 7 trays, gap 25: 154242 layouts within the quick bounds
+gap_mm,trays,loop_width_mm,loop_height_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,max_pitches,usable_volume
+25,7,320,550,130,150,71,25.0,3,14.9%
