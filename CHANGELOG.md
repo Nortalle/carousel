@@ -23,3 +23,4 @@ question (Q-07 in `docs/00-framing/scope.md`).
 - ADRs 0001 to 0017, recording every choice made before Step 0 and the
   licences for documentation and scripts.
 - Per-file licence declarations: `REUSE.toml` and `LICENSES/`.
+- `feasibility-spike` skill, and the feasibility spike plan.

@@ -7,6 +7,7 @@ The framing is the contract for every later step. Other files of the framing:
 - [Concept study](concept-study.md): the candidate mechanisms compared
 - [Glossary](glossary.md): the words later documents must use
 - [Risks](risks.md): risk register with sources
+- [Feasibility spike](spike.md): trials of the riskiest assumptions, after the framing
 
 The decisions it relies on are in [`docs/decisions/`](../decisions/README.md).
 
