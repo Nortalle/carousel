@@ -1,0 +1,32 @@
+# section 520 x 684 mm, width 564 mm, chains 20 mm a side, gap 10 mm
+gap_mm,trays,pitch_mm,track_width_mm,column_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,usable_volume
+# 693052 layouts reach the top row
+10,2,530,260,264,20,240,391,10.0,42.1%
+# section 520 x 684 mm, width 564 mm, chains 20 mm a side, gap 25 mm
+gap_mm,trays,pitch_mm,track_width_mm,column_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,usable_volume
+# 456841 layouts reach the top row
+25,2,490,250,234,20,220,391,25.0,35.9%
+# section 520 x 684 mm, width 564 mm, chains 40 mm a side, gap 10 mm
+gap_mm,trays,pitch_mm,track_width_mm,column_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,usable_volume
+# 693052 layouts reach the top row
+10,2,530,260,264,20,240,391,10.0,38.6%
+# section 520 x 684 mm, width 564 mm, chains 40 mm a side, gap 25 mm
+gap_mm,trays,pitch_mm,track_width_mm,column_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,usable_volume
+# 456841 layouts reach the top row
+25,2,490,250,234,20,220,391,25.0,32.8%
+# section 520 x 684 mm, width 564 mm, chains 20 mm a side, gap 10 mm, access front, trays [2, 3, 4, 5, 6, 7, 8]
+gap_mm,trays,pitch_mm,track_width_mm,column_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,usable_volume
+# 340555 layouts reach the top row
+10,2,460,290,389,130,210,266,10.0,24.7%
+# section 520 x 684 mm, width 564 mm, chains 20 mm a side, gap 25 mm, access front, trays [2, 3, 4, 5, 6, 7, 8]
+gap_mm,trays,pitch_mm,track_width_mm,column_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,usable_volume
+# 218220 layouts reach the top row
+25,2,460,270,389,130,200,236,25.0,19.5%
+# section 520 x 684 mm, width 564 mm, chains 20 mm a side, gap 10 mm, access row, trays [3]
+gap_mm,trays,pitch_mm,track_width_mm,column_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,usable_volume
+# 147985 layouts reach the top row
+10,3,395,310,474,20,190,181,10.0,22.6%
+# section 520 x 684 mm, width 564 mm, chains 20 mm a side, gap 10 mm, access row, trays [4]
+gap_mm,trays,pitch_mm,track_width_mm,column_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,usable_volume
+# 57489 layouts reach the top row
+10,4,280,350,524,60,150,131,10.0,16.8%
