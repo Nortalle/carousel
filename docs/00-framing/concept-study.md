@@ -125,7 +125,8 @@ A2 and B:
 - A2 reaches 39 % with 25 mm gaps and 47 % with 10 mm gaps (2 × 2 grid);
 - B as a continuous paternoster, with full-width trays turning from front to
   back, reaches 20–25 %, because the tray turns at the top and the bottom
-  take most of the height;
+  take most of the height; a taller cabinet holds more trays but stays
+  under 34 % even at 1934 mm usable height (T-15);
 - B2, the same front-to-back layout moved in steps with one empty place (the
   A2 grid stood on its side), reaches 37 % with 25 mm gaps and 47.5 % with
   10 mm gaps, but each step lifts a loaded tray.

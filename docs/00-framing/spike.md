@@ -8,7 +8,7 @@ never merged; raw measurements are in [`spike/`](spike/README.md).
 ## Summary
 
 Trials run on 2026-12-25 on [`spike/toolchain`](https://github.com/Nortalle/carousel/tree/spike-toolchain-final/spike)
-(`d84de5b`) and [`spike/mechanism`](https://github.com/Nortalle/carousel/tree/spike-mechanism-final/spike) (`bd4196a`).
+(`d84de5b`) and [`spike/mechanism`](https://github.com/Nortalle/carousel/tree/spike-mechanism-final/spike) (`91be824`; T-15 outputs at `eb70a25`).
 
 | Trial | Verdict | In one line |
 | ----- | ------- | ----------- |
@@ -24,8 +24,9 @@ Trials run on 2026-12-25 on [`spike/toolchain`](https://github.com/Nortalle/caro
 | T-10 | Refuted as stated, pending maintainer check | The bundled language server gives completion and formatting but no diagnostics; `Antyos.openscad` has no language server |
 | T-11 | Inconclusive, pending maintainer check | The OpenSCAD GUI opens through noVNC, but its 3D view stays black here |
 | T-12 | Refuted as stated | Both routes build cleanly, but the system libraries come from Debian without version pins |
-| T-13 | Refuted (the geometry passes, the volume does not) | A continuous front-to-back paternoster fits only 3 full-width trays 170–200 mm deep: 25 % with 10 mm gaps, 20 % with 25 mm gaps |
+| T-13 | Refuted (the geometry passes, the volume does not) | A continuous front-to-back paternoster fits at the highest volume 3 full-width trays 170–200 mm deep (4 if they hold only 151 mm of items): 25 % with 10 mm gaps, 20 % with 25 mm gaps |
 | T-14 | Confirmed for the 2 × 2 geometry, refuted for 50 % | A stepwise front-to-back paternoster (B2) with 3 full-width trays 245 mm deep: 47.5 % with 10 mm gaps, 37.0 % with 25 mm gaps; each step lifts a loaded tray |
+| T-15 | Confirmed for more trays, refuted for 50 % | In a taller cabinet the continuous paternoster takes more trays (6 at 1934 mm usable height, 13 if each holds 151 mm of items, beyond the 5 pitches of K-01), but its usable volume stays at 23–34 % of that cabinet |
 
 What the spike proposes:
 
@@ -129,14 +130,20 @@ depth, which T-01 to T-03 did not model (concept B of the
 | ID   | Hypothesis | Covers | Method and branch | Pass criterion | Time box |
 | ---- | ---------- | ------ | ----------------- | -------------- | -------- |
 | T-13 | A paternoster with a front and a back column of full-width trays, staying level, turns at the top and bottom without collision and reaches 50 % usable volume | [R-01](risks.md#register), [R-02](risks.md#register), [Q-01](scope.md#open-questions) | Model in the depth-height plane: trays hang from pivots on a vertical stadium loop; envelope of each tray = tray, item space and a 30 mm hanger allowance; sampled at most 5 mm of travel apart; 20 mm of chain on each side; `spike/mechanism` | For at least one layout: every tray envelope stays in 520 × 684 mm and keeps at least the gap (10 mm, then 25 mm) from the other trays and the carcass at every sample; any tray reaches the front in at most 5 tray pitches (K-01 at 2 s per pitch); usable volume ≥ 50 % | 4 h |
-
 | T-14 | A stepwise paternoster turning from front to back (B2: the A2 grid stood on its side, 2 columns front and back × k rows, one empty place, full-width trays) moves every tray to the front without collision and reaches 50 % usable volume | [R-01](risks.md#register), [R-02](risks.md#register), [Q-01](scope.md#open-questions) | Model in the depth-height section reusing the A2 code; each place holds a 9 mm tray bottom, the item space and 30 mm for the lifting carrier; 20 mm of guide on each side; `spike/mechanism` | Same as T-02 and T-03: clearance at every 1 mm sample, any tray at the front in at most 5 steps, usable volume ≥ 50 %, for 10 and 25 mm gaps | 2 h |
+| T-15 | In a taller cabinet, the continuous paternoster (B) holds more trays and its usable volume rises towards 50 % | [R-02](risks.md#register), [Q-01](scope.md#open-questions) | The T-13 model and clearance checks for usable heights of 684, 934, 1334 and 1934 mm, 10 mm gaps; two searches: the layout with the highest usable volume, and the one with the most trays of 151 mm item height (190 mm envelope); up to 24 trays, so the limit of 5 pitches is reported, not applied; search grid coarser than T-13 (tray height and straight run in 20 mm steps, tray depth 150–250 mm); volume as a share of each cabinet's own inner volume; `spike/mechanism` | More trays than T-13 as the height grows, and usable volume ≥ 50 % at some height | 1 h |
 
 T-14 was added on the same day after the spike report's review pointed out
 that T-13 covered only a continuous paternoster. The pass criteria of T-13
 and T-14 were written after T-01 to T-03 had run but before their own runs;
 their thresholds are those of the success criteria. For T-13, "at most 5
 pitches" holds by construction (at most 10 trays, turning either way).
+
+T-15 was added on the same day at the maintainer's request, to see whether
+the continuous paternoster is limited by the cabinet's height or by its
+principle. It is outside the reference cabinet, so it informs Q-01 but does
+not change the decision rule. Its pass criterion was written after its run,
+so it is descriptive only.
 
 The decision rule for Q-01 applies to T-13 and T-14 as to T-01 and T-02.
 
@@ -217,7 +224,8 @@ the best ones at at least 360 positions per loop, at most 5 mm apart
   columns, so the trays below it must be lower than its bottom; with
   trays about 240 mm deep (a little under half the depth), four trays
   collide at the turns. The turns and one tray height take most of the
-  684 mm, leaving room for about 3 trays.
+  684 mm, leaving room for about 3 trays of about 200 mm of items, or 4
+  of 151 mm (T-15).
 - Geometry passes (no collision, any tray at the front in 1 pitch); usable
   volume is half the target. Margin: −24.7 points with 10 mm gaps.
 - Uncertain: hangers modelled as a 30 mm allowance; chains as 20 mm a side.
@@ -243,6 +251,32 @@ section ([t14-stepwise-paternoster.csv](spike/t14-stepwise-paternoster.csv)).
   118 N. At most 20 N at the handle ([K-03](README.md#success-criteria))
   needs a reduction of at least 6:1 or a counterweight, which lengthens the
   time to bring a tray to the front ([K-01](README.md#success-criteria)).
+
+### T-15, continuous paternoster in taller cabinets (B)
+
+`pat_tall.py` reuses the T-13 model
+([t15-paternoster-height.csv](spike/t15-paternoster-height.csv)), with 10 mm
+gaps:
+
+| Usable height | Highest volume: trays, item height, volume | Most trays of 151 mm items: trays, volume |
+| ------------- | ------------------------------------------ | ------------------------------------------- |
+| 684 mm        | 3, 201 mm, 25.1 %                          | 4, 23.7 %                                   |
+| 934 mm        | 3, 301 mm, 27.6 %                          | 6, 22.8 %                                   |
+| 1334 mm       | 4, 341 mm, 30.8 %                          | 9, 24.0 %                                   |
+| 1934 mm       | 6, 341 mm, 33.7 %                          | 13, 23.9 % (6 pitches, beyond K-01)        |
+
+- The number of trays is a trade-off with their height: 684 mm already
+  takes 4 trays of 151 mm, or 3 of about 200 mm. Each 100–150 mm of extra
+  height adds about one tray, so the tray count is limited by the cabinet's
+  height, not by the principle.
+- The usable volume does not reach 50 %: trays stay 160–210 mm deep so the
+  two columns can pass at the turns, the turns keep their height, and the
+  chains take 40 mm of width. It rises slowly, by about 0.5 point per
+  100 mm; the margin to 50 % is −16.3 points at 1934 mm.
+- With 13 trays, a tray can be 6 pitches away, beyond the 5 of K-01; the
+  9 trays at 1334 mm need at most 4.
+- Uncertain: the same allowances as T-13; the coarser grid explains the
+  25.1 % at 684 mm against 25.3 % in T-13.
 
 ### T-06 to T-08, OpenSCAD candidates
 
@@ -330,7 +364,7 @@ and [concept-study.md](concept-study.md) in the same commit:
 - [R-01](risks.md#register): rewritten; collision geometry passes in the
   models (T-01, T-02, T-13, T-14); likelihood stays high until the loaded
   mock-up (T-04).
-- [R-02](risks.md#register): realised in the models (T-03, T-13, T-14);
+- [R-02](risks.md#register): realised in the models (T-03, T-13 to T-15);
   closed when Q-01 is answered.
 - [R-04](risks.md#register): rewritten and re-rated from high/medium to
   medium/low, since RC1 passes every toolchain trial (ADR-0018).
@@ -347,7 +381,8 @@ and [concept-study.md](concept-study.md) in the same commit:
   libraries.
 - Concept study: A1 usable volume 24–31 %, A2 39–47 %, B 20–25 % and B2
   37–48 %, from T-03, T-13 and T-14; the paper estimates are marked as
-  replaced.
+  replaced; T-15 (taller cabinets) changes no figure for the reference
+  cabinet.
 - [Q-01](scope.md#open-questions): its proposal points to the choice above.
 - [Q-04](scope.md#open-questions): split: the usable-volume target (K-02) is
   settled with Q-01 at the end of the spike; the other values are re-dated
