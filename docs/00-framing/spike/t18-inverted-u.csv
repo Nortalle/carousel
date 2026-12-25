@@ -1,0 +1,33 @@
+# T-18, concept B on an inverted-U track (sliding train, two offset tracks); spike/mechanism 068dcbb; 2026-12-26; pat_u.py in the spike-model image; blocks: top-row access with 20 and 40 mm of chain a side (gaps 10, 25; run at 6856f4a), front access with the strict front place (20 mm, gaps 10, 25), top-row access with 3 and with 4 trays imposed (20 mm, gap 10; run at 6856f4a)
+# section 520 x 684 mm, width 564 mm, chains 20 mm a side, gap 10 mm
+gap_mm,trays,pitch_mm,track_width_mm,column_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,usable_volume
+# 693052 layouts reach the top row
+10,2,530,260,264,20,240,391,10.0,42.1%
+# section 520 x 684 mm, width 564 mm, chains 20 mm a side, gap 25 mm
+gap_mm,trays,pitch_mm,track_width_mm,column_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,usable_volume
+# 456841 layouts reach the top row
+25,2,490,250,234,20,220,391,25.0,35.9%
+# section 520 x 684 mm, width 564 mm, chains 40 mm a side, gap 10 mm
+gap_mm,trays,pitch_mm,track_width_mm,column_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,usable_volume
+# 693052 layouts reach the top row
+10,2,530,260,264,20,240,391,10.0,38.6%
+# section 520 x 684 mm, width 564 mm, chains 40 mm a side, gap 25 mm
+gap_mm,trays,pitch_mm,track_width_mm,column_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,usable_volume
+# 456841 layouts reach the top row
+25,2,490,250,234,20,220,391,25.0,32.8%
+# section 520 x 684 mm, width 564 mm, chains 20 mm a side, gap 10 mm, access front, trays [2, 3, 4, 5, 6, 7, 8]
+gap_mm,trays,pitch_mm,track_width_mm,column_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,usable_volume
+# 203297 layouts reach the top row
+10,2,455,270,444,30,230,211,10.0,21.7%
+# section 520 x 684 mm, width 564 mm, chains 20 mm a side, gap 25 mm, access front, trays [2, 3, 4, 5, 6, 7, 8]
+gap_mm,trays,pitch_mm,track_width_mm,column_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,usable_volume
+# 131292 layouts reach the top row
+25,2,440,260,429,30,210,196,25.0,17.1%
+# section 520 x 684 mm, width 564 mm, chains 20 mm a side, gap 10 mm, access row, trays [3]
+gap_mm,trays,pitch_mm,track_width_mm,column_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,usable_volume
+# 147985 layouts reach the top row
+10,3,395,310,474,20,190,181,10.0,22.6%
+# section 520 x 684 mm, width 564 mm, chains 20 mm a side, gap 10 mm, access row, trays [4]
+gap_mm,trays,pitch_mm,track_width_mm,column_mm,corner_radius_mm,tray_depth_mm,item_height_mm,min_distance_mm,usable_volume
+# 57489 layouts reach the top row
+10,4,280,350,524,60,150,131,10.0,16.8%

@@ -8,7 +8,7 @@ never merged; raw measurements are in [`spike/`](spike/README.md).
 ## Summary
 
 Trials run on 2026-12-25 on [`spike/toolchain`](https://github.com/Nortalle/carousel/tree/spike-toolchain-final/spike)
-(`d84de5b`) and [`spike/mechanism`](https://github.com/Nortalle/carousel/tree/spike-mechanism-final/spike) (`7ce2b7e`; T-15 outputs at `eb70a25`, T-16 at `dc881c8`, T-17 best layouts at `87d0fa8`).
+(`d84de5b`) and [`spike/mechanism`](https://github.com/Nortalle/carousel/tree/spike-mechanism-final/spike) (`068dcbb`; T-18 top-row runs at `6856f4a`, T-15 outputs at `eb70a25`, T-16 at `dc881c8`, T-17 best layouts at `87d0fa8`, T-17 tray counts at `7ce2b7e`).
 
 | Trial | Verdict | In one line |
 | ----- | ------- | ----------- |
@@ -29,6 +29,7 @@ Trials run on 2026-12-25 on [`spike/toolchain`](https://github.com/Nortalle/caro
 | T-15 | Confirmed for more trays, refuted for 50 % | In a taller cabinet the continuous paternoster takes more trays (6 at 1934 mm usable height, 13 if each holds 151 mm of items, beyond the 5 pitches of K-01), but its usable volume stays at 23–34 % of that cabinet |
 | T-16 | Refuted for 50 %, best continuous layout | Hanging each tray from pins at the top of its side walls instead of a hanger above it raises the continuous paternoster to 28–29 % with 10 mm gaps and 22–23 % with 25 mm gaps (3 trays of 209–221 mm items), if an anti-tilt guide keeps the trays level; lower trays give more trays but less volume (8 trays of 61 mm: 16 %) |
 | T-17 | Refuted for 50 %, best continuous layout with level trays | A rounded-rectangle loop with one chain a side, each tray hung at diagonally opposite corners (back on one side, front on the other), so the two loops are identical and offset by the tray depth, keeps trays from tipping by construction and takes them 230 mm deep instead of 200: 32.5 % with 10 mm gaps (3 trays of 211 mm items), 25.8 % with 25 mm gaps (2 trays); rocking about the diagonal needs guided chains and stiff attachments, or four pins (29.8 % / 23.5 %); 5 and 7 trays give 26.0 % and 22.6 % |
+| T-18 | Refuted | An inverted-U track (no bottom run, the trays slide as a train) does better only if the back top place counts as accessible, and then the best layout is two fixed 391 mm bins with no motion (42 %); with access at the front, 21.7 %; with 4 trays, 16.8 % |
 
 What the spike proposes:
 
@@ -136,6 +137,7 @@ depth, which T-01 to T-03 did not model (concept B of the
 | T-15 | In a taller cabinet, the continuous paternoster (B) holds more trays and its usable volume rises towards 50 % | [R-02](risks.md#register), [Q-01](scope.md#open-questions) | The T-13 model and clearance checks for usable heights of 684, 934, 1334 and 1934 mm, 10 mm gaps; two searches: the layout with the highest usable volume, and the one with the most trays of 151 mm item height (190 mm envelope); up to 24 trays, so the limit of 5 pitches is reported, not applied; search grid coarser than T-13 (tray height and straight run in 20 mm steps, tray depth 150–250 mm); volume as a share of each cabinet's own inner volume; `spike/mechanism` | More trays than T-13 as the height grows, and usable volume ≥ 50 % at some height | 1 h |
 | T-16 | A continuous paternoster (B) whose trays hang from side pivots, on the chain axis at the top of the side walls, reaches 50 % usable volume | [R-01](risks.md#register), [R-02](risks.md#register), [Q-01](scope.md#open-questions) | The T-13 model and checks with the 30 mm hanger allowance removed (the envelope is the tray, the pin carried on a lug outside the side wall), and a case with 12 mm of material kept above a pin through the wall; best layouts for 10 and 25 mm gaps, and the most trays for tray envelopes of 70 to 210 mm (10 mm gaps, the T-15 search); `spike/mechanism` | Same as T-13 | 1 h |
 | T-17 | A continuous paternoster (B) on a rounded-rectangle loop (corner radius 30–130 mm, loop width 160–360 mm, so stadiums wider than 260 mm are not searched), each tray carried by two loops offset horizontally, so it only translates and stays level, reaches 50 % usable volume | [R-01](risks.md#register), [R-02](risks.md#register), [Q-01](scope.md#open-questions) | Model in the depth-height section: loop width, loop height and corner radius searched with the tray depth and height; envelope as T-16 (pins on lugs outside the side walls); 20 mm of chain a side (one loop a side, diagonal attachment) and 40 mm (two loops a side); checks as T-13 with a cheap pre-check on 48 positions; then the best layouts for 5 and 7 trays; `spike/mechanism` | Same as T-13 | 2 h |
+| T-18 | A paternoster on an inverted-U track (up at the back, across the top with rounded corners, down at the front, no bottom run), whose trays slide as a train at a fixed pitch, holds more trays than the loop if each tray only has to reach the top row (front or back top place), and reaches 50 % usable volume | [R-02](risks.md#register), [Q-01](scope.md#open-questions) | Model in the depth-height section: track width and column length as large as fit; grid: 2–8 trays, tray depth 150–250 mm in 10 mm steps, envelope height 60–400 mm in 5 mm steps, corner radius 20, 30, 40, 60, 90 or 130 mm, pitch in 5 mm steps; every tray must reach a point of the track at most 25 mm below the top run (top row), or, second rule, within 25 mm of both the front column and the top run (front place); train positions at most 5 mm apart; 20 and 40 mm of chain a side; then 3 and 4 trays imposed; `spike/mechanism` | Same clearance as T-13; more trays than T-17 with usable volume ≥ 50 % | 2 h |
 
 T-14 was added on the same day after the spike report's review pointed out
 that T-13 covered only a continuous paternoster. The pass criteria of T-13
@@ -161,6 +163,11 @@ two chains at diagonally opposite corners (seen from above), from the photos
 of a lift consultancy's page (https://www.vecoteas.fr/paternoster.html,
 checked 2026-12-25; its text only says the cabins hang from two chains
 driven by toothed sprockets): one loop a side is then enough.
+
+T-18 was added on 2026-12-26 after the maintainer proposed an inverted U
+with a full front column and a tray at the top of the back column, the two
+top places being accessible; its row and pass criterion were written after its
+run, so it is descriptive only; the clearance is that of T-13.
 
 The decision rule for Q-01 applies to T-13 and T-14 as to T-01 and T-02.
 
@@ -400,6 +407,50 @@ diagonal attachment (see below).
   problem; the 48-position pre-check only discards
   layouts that fail there, the full check decides.
 
+### T-18, paternoster on an inverted-U track (B)
+
+`pat_u.py` models a track that goes up at the back, across the top and down
+at the front, with no bottom run; the trays form a train at a fixed pitch
+that slides back and forth, carried by two offset tracks as in T-17
+([t18-inverted-u.csv](spike/t18-inverted-u.csv)).
+
+| Access rule (10 mm gaps, 20 mm of chain a side) | Best layout | Usable volume |
+| ----------------------------------------------- | ----------- | ------------- |
+| Top row, any number of trays                    | 2 trays 240 mm deep, 391 mm items | 42.1 % |
+| Top row, 3 trays imposed                        | 190 mm deep, 181 mm items | 22.6 % |
+| Top row, 4 trays imposed                        | 150 mm deep, 131 mm items | 16.8 % |
+| Front place only                                | 2 trays 230 mm deep, 211 mm items | 21.7 % |
+
+With 25 mm gaps: 35.9 % (top row) and 17.1 % (front); with 40 mm of chain a
+side, top row: 38.6 % with 10 mm gaps and 32.8 % with 25 mm gaps. Margin to
+50 %: −7.9 points for the top row (two fixed bins), −28.3 points for the
+front place. No 10 % sensitivity run; by T-13's scaling, about ±3 points.
+The best top-row layouts sit at the smallest corner radius searched, 20 mm.
+
+- With the top-row rule, the best layout has 2 tall trays that are both in
+  the top row already: they never need to move, so it is two fixed bins,
+  not a mechanism, and the back bin is 240 mm behind the front one under
+  the worktop, out of reach without a pull-out.
+- With 3 or 4 trays, the corner binds: while one tray turns onto the top
+  run and the next is still in the column, they are apart neither in depth
+  nor in height, so the pitch must be about the tray depth plus the
+  envelope height plus two gaps, less (2 − π/2) times the corner radius:
+  284 mm predicted for 150 × 140 mm trays at a 60 mm radius, 280 mm in the
+  layout found. That is about twice what a column needs, so a full front
+  column at one pitch cannot also turn the corner, and the maintainer's
+  arrangement (a full front column and one tray at the back top) is not
+  possible at a fixed pitch: at 280 mm the front column holds at most 2
+  trays. 4 trays 240 mm deep with 205 mm of items touch at every pitch that
+  lets all of them reach the top row.
+- With access at the front only, every tray must pass the front place, so
+  the whole train must fit in the front column and the corner when the last
+  tray is there: 2 trays are best (21.7 %), below T-17 (32.5 %).
+- Not modelled: the tray-to-access motion is back and forth, not
+  continuous; a variable pitch (trays not on one chain, for example
+  columns that lift and a separate transfer at the top) could suit columns
+  and corner, but is another mechanism, close to the stepwise paternoster
+  B2 of T-14.
+
 ### T-06 to T-08, OpenSCAD candidates
 
 | Candidate | Version | T-06 render, STL, DXF | T-07 exit codes | T-08 PNG | Evidence |
@@ -495,7 +546,7 @@ and [concept-study.md](concept-study.md) in the same commit:
   models (T-01, T-02, T-13, T-14, T-16, T-17; for B only with level trays,
   which T-17's offset loops provide, with guided chains or four pins); likelihood stays high until the loaded
   mock-up (T-04).
-- [R-02](risks.md#register): realised in the models (T-03, T-13 to T-17);
+- [R-02](risks.md#register): realised in the models (T-03, T-13 to T-18);
   closed when Q-01 is answered.
 - [R-04](risks.md#register): rewritten and re-rated from high/medium to
   medium/low, since RC1 passes every toolchain trial (ADR-0018).

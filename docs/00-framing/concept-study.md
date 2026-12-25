@@ -129,7 +129,10 @@ A2 and B:
   under 34 % even at 1934 mm usable height (T-15); hanging the trays from
   side pivots instead of a hanger above raises it to 23–29 % (T-16); a
   rounded-rectangle loop with trays carried by two offset loops keeps them
-  from tipping and takes them 230 mm deep, for 23.5–32.5 % (T-17);
+  from tipping and takes them 230 mm deep, for 23.5–32.5 % (T-17); an
+  inverted-U track with a sliding train does no better as a mechanism: its
+  best top-row layout is two fixed bins (42 %), the back one out of reach,
+  and with front access 21.7 % (T-18);
 - B2, the same front-to-back layout moved in steps with one empty place (the
   A2 grid stood on its side), reaches 37 % with 25 mm gaps and 47.5 % with
   10 mm gaps, but each step lifts a loaded tray.
