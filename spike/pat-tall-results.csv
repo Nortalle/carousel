@@ -1,0 +1,9 @@
+height_mm,case,trays,R_mm,L_mm,tray_depth_mm,item_height_mm,max_pitches,usable_volume_own
+684,max volume,3,155,100,190,201,1,25.1%
+684,max trays,4,160,140,180,151,2,23.7%
+934,max volume,3,155,260,190,301,1,27.6%
+934,max trays,6,170,380,160,151,3,22.8%
+1334,max volume,4,150,620,200,341,2,30.8%
+1334,max trays,9,170,780,160,151,4,24.0%
+1934,max volume,6,145,1240,210,341,3,33.7%
+1934,max trays,13,170,1380,160,151,6,23.9%
