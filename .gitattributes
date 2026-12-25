@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.scad text eol=lf
+*.png binary
+*.jpg binary
+*.stl binary
+*.3mf binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary

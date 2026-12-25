@@ -1,0 +1,7 @@
+# Generated files: STL, 3MF, DXF, SVG cut files, renders, animations, bill of materials
+build/
+*.log
+.env
+.env.*
+.DS_Store
+.claude/settings.local.json

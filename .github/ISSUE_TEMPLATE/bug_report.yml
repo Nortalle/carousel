@@ -1,0 +1,32 @@
+name: Bug report
+description: A part does not fit, the mechanism jams, or a file or document is wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected instead. Photos help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Load the trays with ...
+        2. Turn the handle ...
+    validations:
+      required: true
+  - type: textarea
+    id: build
+    attributes:
+      label: Your build
+      description: Design version or commit, cabinet inner dimensions in millimetres, board material and real thickness, how parts were made (CNC router, laser, 3D printer).
+    validations:
+      required: true
+  - type: input
+    id: ids
+    attributes:
+      label: Related scenario, part or hardware IDs
+      placeholder: SC-xx, P-xx, H-xx
