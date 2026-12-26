@@ -10,6 +10,7 @@ question (Q-07 in `docs/00-framing/scope.md`).
 
 ### Changed
 - ADR-0029 and D-16 (part answer to Q-04): side strips of 84 mm, trays of about 346 mm, items of about 126 mm with no carrier room, a 15 mm tray front wall, K-02 lowered to 24 % on a fixed base; the plan-view model checks K-02 (SC-11) and the strip; risk R-29 and scenario SC-52 (items in a moving tray); the architecture-and-adr skill covers ADRs decided by Claude under the maintainer's delegation.
+- `.gitignore` ignores core dumps (`core`, `core.<pid>`).
 - Stiffness requirements of the top transfer supports (support sag, tab give) in the tilt checks; tilt allowance and lug lead-in 4 mm, items of 125.7 mm; review 02-openscad-modeling-transfer-supports-r3 and its producer's corrections.
 
 ### Added
