@@ -65,7 +65,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | D-05 | The repository is public on GitHub, as `Nortalle/carousel`                                                  | 2026-12-25 | [ADR-0012](../decisions/0012-host-the-repository-on-github.md)               |
 | D-06 | Removed: a process instruction, not a decision about the object                                             | —          | —                                                                           |
 | D-07 | The unit is driven by hand whatever the concept, and its fasteners are metric only (answer to Q-10) | 2026-12-25 | [C-04](README.md#constraints), [C-11](README.md#constraints) |
-| D-08 | The mechanism is a stepwise paternoster with counter-moving columns and transfers at the top and the bottom (B3) (answer to Q-01); the number of places a column and the closing gap are settled with Q-04; to confirm by the maintainer after T-19's review counted room for the column carriers (38–39 % instead of 45–51 % with 10 mm gaps) | 2026-12-26 | [ADR-0020](../decisions/0020-use-counter-moving-columns-with-top-and-bottom-transfers.md), [spike](spike.md#results) |
+| D-08 | The mechanism is a stepwise paternoster with counter-moving columns and transfers at the top and the bottom (B3) (answer to Q-01); the number of places a column and the closing gap are settled with Q-04; to confirm by the maintainer after T-19's review counted room for the column carriers (38–39 % instead of 45–51 % with 10 mm gaps); the maintainer then ruled out A2, B2 and drawers, leaving B3 or the continuous paternoster (T-17) | 2026-12-26 | [ADR-0020](../decisions/0020-use-counter-moving-columns-with-top-and-bottom-transfers.md), [spike](spike.md#results) |
 
 ## Open questions
 
