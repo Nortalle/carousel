@@ -1,6 +1,7 @@
 ---
-status: proposed
-date: 2026-12-25
+status: accepted
+date: 2026-12-26
+decision-makers: maintainer
 ---
 
 # Install OpenSCAD 2026.11 from the release AppImage

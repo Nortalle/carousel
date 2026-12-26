@@ -32,3 +32,6 @@ question (Q-07 in `docs/00-framing/scope.md`).
   accepted), confirmed after the T-19 review counted carrier room, with 4
   places a column (6 trays).
 - Answer to Q-02: the project keeps the name "Carousel" (D-09).
+- 25 mm closing gaps and a 28 % usable-volume target (D-10, K-02).
+- ADR-0018 (OpenSCAD 2026.11-RC1 AppImage) and ADR-0019 (warnings as the
+  model gate) accepted (D-11).

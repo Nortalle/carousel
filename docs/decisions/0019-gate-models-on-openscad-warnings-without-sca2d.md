@@ -1,6 +1,7 @@
 ---
-status: proposed
-date: 2026-12-25
+status: accepted
+date: 2026-12-26
+decision-makers: maintainer
 ---
 
 # Gate models on OpenSCAD warnings, without sca2d
