@@ -128,12 +128,9 @@ rail_posts = let (r = rails[0][1], rail_bottom = r[0][1],
 support_span = [front_column_x + fork_play, back_column_x - fork_play + tray_depth];   // depth swept by a transferring tray
 runner_rail = [[support_span[0], place_bottom(0) - runner_rail_drop - runner_rail_height],
                [support_span[1] - support_span[0], runner_rail_height]];
-// Runner and tab of a tray, relative to its front-left corner; the stems
-// join the runner to the front lug, and the runner to the tab through the
-// back lug.
+// Runner and tab of a tray, relative to its front-left corner: the bottom
+// and top edges of the side frame (below).
 tray_runner = [[0, 0], [tray_depth, runner_thickness]];
-tray_stems = [[[lugs[0][0] - stem_width / 2, runner_thickness], [stem_width, lugs[0][1] - runner_thickness]],
-              [[lugs[1][0] - stem_width / 2, runner_thickness], [stem_width, tray_height - 2 * runner_thickness]]];
 
 // --- Transfer loops (F2-A, ADR-0025): horizontal loops carrying forks of
 // two dogs that straddle the lug, so the loop drives the tray in both
@@ -189,5 +186,21 @@ assert(transfer_straight >= stroke + 2 * fork_half, "F2: the straight strand is 
 // The tab runs along the full-height top of the side wall; the lip
 // covers it over the whole top place.
 tray_tab = [[side_full_x, tray_height - runner_thickness], [tray_depth - side_full_x, runner_thickness]];
+// ADR-0026: the tray's side wall slopes from the low front wall up to its
+// full height at side_full_x.
+function side_wall_height(x) = x >= side_full_x ? tray_height
+  : front_wall_height + (tray_height - front_wall_height) * max(0, x - tray_wall) / (side_full_x - tray_wall);
+// ADR-0031: the side frame is one plywood plate (P-05) with the tray side's
+// outline, its bottom edge the runner, its top edge behind the slope the
+// tab. Each lug passes through a window whose top edge sits in the lug's
+// groove; around a window the plate keeps frame_edge_min of plywood, which
+// may lift it a little above the sloping side wall, never above the tray.
+tray_frame_outline = [[0, 0], [tray_depth, 0], [tray_depth, tray_height], [side_full_x, tray_height],
+                      [tray_wall, side_wall_height(tray_wall)], [0, front_wall_height]];
+frame_windows = [for (lg = lugs) [[lg[0] - lug_length / 2 - frame_window_side, lg[1] - lug_groove_depth - frame_window_play],
+                                  [lug_length + 2 * frame_window_side, lug_thickness + frame_window_play]]];
+frame_bosses = [for (w = frame_windows) [w[0] - [frame_edge_min, frame_edge_min], w[1] + 2 * [frame_edge_min, frame_edge_min]]];
+// Between its runner and its tab, the plate stays inside this band.
+tray_frame_body = [[0, runner_thickness], [tray_depth, tray_height - 2 * runner_thickness]];
 hold_down = [[support_span[0] + side_full_x, place_bottom(places_per_column - 1) + tray_height + hold_down_gap],
              [support_span[1] - support_span[0] - side_full_x, hold_down_height]];

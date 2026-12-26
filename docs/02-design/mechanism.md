@@ -280,7 +280,7 @@ checks, with the estimates of `cad/lib/parameters.scad`:
 
 - Transfer supports ([ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md)),
   all in the guarded side strips, outboard of the guard sheet, on a side
-  frame that hangs from the lugs by stems: at the bottom a runner along the
+  frame held on the lugs (one plywood plate since [ADR-0031](../decisions/0031-make-the-lugs-side-frames-and-transfer-rails-from-stock-steel-and-plywood.md)): at the bottom a runner along the
   tray bottom runs on a runner rail under the whole bottom place (1 mm below
   the resting height, more than the pin error, so the pins carry at rest); at the top a rail
   under the back lug, and a lip 1 mm over a tab along the full-height top
@@ -380,5 +380,10 @@ guards do not fit in the strip.
    and the crank's 250 mm sweep, clear of the open flap
    ([ADR-0024](../decisions/0024-open-the-top-place-with-a-transparent-drop-down-flap.md)), with the handle lock ([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md)) and within
    [K-16](../00-framing/README.md#success-criteria).
-3. Parts (`P-xx`), bought items (`H-xx`) and the bill of materials, starting
-   with the lug, the stem bracket and the rails, with their load checks.
+3. How a tray is held, cleaned and kept from tipping: [tray-support.md](tray-support.md),
+   [ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md) (proposed, for the maintainer).
+4. Parts (`P-xx`), bought items (`H-xx`) and the bill of materials: slice 1
+   (lugs, side frames, frame brackets, top lug rail, runner rail) is in
+   [parts.md](parts.md) ([ADR-0031](../decisions/0031-make-the-lugs-side-frames-and-transfer-rails-from-stock-steel-and-plywood.md)); next, the standoffs and the shaft
+   plate, the lip and its hangers (with the lip play of [R-31](../00-framing/risks.md#register)), the pin
+   brackets and the guard sheets.

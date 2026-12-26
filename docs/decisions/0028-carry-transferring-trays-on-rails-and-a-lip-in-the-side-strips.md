@@ -30,6 +30,8 @@ On 2026-12-26 the maintainer chose fixed supports ("Oui, les rails", then "Oui, 
 
 ## Decision outcome
 
+> Note (2026-12-26): [ADR-0031](0031-make-the-lugs-side-frames-and-transfer-rails-from-stock-steel-and-plywood.md) (proposed, on hold) would make the side frame one 6.5 mm plywood plate held on the lugs by a groove and a frame bracket, in place of a runner, stems and a tab; the function and the supports would be unchanged.
+
 Chosen option: "Supports in the side strips", because it is the only option whose fixed parts no column tray crosses and whose closing gaps all lie behind the strip guards. Each tray side carries a side frame in a runner layer of the strip, outboard of the guard sheet: a runner along the tray bottom and a tab along the full-height top of the side wall, joined to the lugs by stems, so that only the lugs pass the guard slots. At the bottom, the runner runs on a runner rail under the whole bottom place, where no tray ever goes. At the top, the back lug runs on a rail that stops 5 mm short of that lug's vertical path in each column, and the tab runs 1 mm under a lip over the whole top place, where no tray ever goes. Rails and lip carry UHMW-PE strips (stock sheet) to slide on.
 
 ### Consequences

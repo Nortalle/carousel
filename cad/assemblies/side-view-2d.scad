@@ -7,7 +7,8 @@
 //
 // Traces to: SC-01, SC-02, SC-07, SC-08, SC-09, SC-46; F1, F2, F5, F6 of
 // docs/02-design/mechanism.md; ADR-0020, ADR-0021, ADR-0023, ADR-0024,
-// ADR-0025, ADR-0026, ADR-0027, ADR-0028, ADR-0029, ADR-0030; D-12, D-15, D-16; K-05, K-16, K-19;
+// ADR-0025, ADR-0026, ADR-0027, ADR-0028, ADR-0029, ADR-0030, ADR-0031 (side
+// frame plate); D-12, D-15, D-16; K-05, K-16, K-19;
 // R-01, R-13, R-25, R-29.
 //
 // Estimates used (see cad/lib/parameters.scad): back allowance, plinth,
@@ -122,7 +123,10 @@ module trays(c, t) {
     layer(2.5, k) translate(p) tray_walls();
     layer(2.6, colour_item) translate(p + [tray_wall + line_width, tray_wall + line_width])
       square([tray_depth - 2 * tray_wall - 2 * line_width, item_height]);
-    for (r = concat([tray_runner, tray_tab], tray_stems)) layer(4.2, colour_runner) translate(p + r[0]) square(r[1]);
+    layer(4.2, colour_runner) translate(p) difference() {
+      intersection() { union() { polygon(tray_frame_outline); for (b = frame_bosses) translate(b[0]) square(b[1]); } square([tray_depth, tray_height]); }
+      for (w = frame_windows) translate(w[0]) square(w[1]);
+    }
     for (lg = lugs) layer(4, colour_lug) translate(p + [lg[0] - lug_length / 2, lg[1]]) square([lug_length, lug_thickness]);
   }
 }
@@ -168,7 +172,7 @@ module guards() {
 module legend() {
   items = [[colour_tray[0], "trays 1-6, side wall pale (palest: item space)"], [colour_chain, "column loops, two per column and side (F1-A2)"],
            [colour_pin, "support pins"], [colour_lug, "tray lugs"], [colour_transfer, "transfer loops (F2-A)"],
-           [colour_dog, "forks of two dogs"], [colour_rail, "transfer supports: top lug rail and its standoffs, runner rail, lip"], [colour_runner, "side frame: runner, stems, tab (strip layer)"], [colour_guard, "sprocket guards (ADR-0023)"], [colour_flap, "transparent flap"]];
+           [colour_dog, "forks of two dogs"], [colour_rail, "transfer supports: top lug rail and its standoffs, runner rail, lip"], [colour_runner, "side frame plate: runner, tab (strip layer, ADR-0031)"], [colour_guard, "sprocket guards (ADR-0023)"], [colour_flap, "transparent flap"]];
   x0 = carcass_depth + front_thickness + legend_dx;
   for (j = [0 : len(items) - 1]) {
     layer(7, items[j][0]) translate([x0, top_y - j * legend_row]) square([legend_swatch, legend_swatch]);
@@ -414,9 +418,9 @@ assert(min_tab_gap - worst_pin_error >= hold_down_margin_min,
 echo("CHECK", "lip play over the worst pin height error, so a rising tray cannot jam (ADR-0028, R-01)", min_tab_gap - worst_pin_error,
      ">=", hold_down_margin_min, "ok");
 lug_layer = min([for (t = samples) for (i = occupied_slots) let (p = slot_position(i, t))
-  for (r = concat([for (lg = lugs) lug_rect(i, t, lg)], [for (st = tray_stems) placed(st, p)])) min(rects_gap(r, runner_rail), rects_gap(r, hold_down))]);
+  for (r = concat([for (lg = lugs) lug_rect(i, t, lg)], [placed(tray_frame_body, p)])) min(rects_gap(r, runner_rail), rects_gap(r, hold_down))]);
 assert(lug_layer >= part_clearance - 0.01, str("ADR-0028: a lug passes ", lug_layer, " mm from the runner rail or the lip"));
-echo("CHECK", "lugs and stems clear the runner rail and the lip (ADR-0028)", lug_layer, ">=", part_clearance, "ok");
+echo("CHECK", "lugs and the side frame between its runner and tab clear the runner rail and the lip (ADR-0028, ADR-0031)", lug_layer, ">=", part_clearance, "ok");
 
 // ADR-0028, top transfer tilt. With its centre of mass ahead of the back
 // lug, the moving tray tips forward about that lug until its tab bears on
@@ -484,8 +488,6 @@ assert(min(lug_transfer) >= part_clearance - 0.01, str("F2: a lug passes ", min(
 echo("CHECK", "lugs clear the transfer chains, sprockets and shaft brackets (F2, ADR-0026)", min(lug_transfer), ">=", part_clearance, "ok");
 
 // ADR-0026: each lug stands on the tray side wall, below its sloping edge.
-function side_wall_height(x) = x >= side_full_x ? tray_height
-  : front_wall_height + (tray_height - front_wall_height) * max(0, x - tray_wall) / (side_full_x - tray_wall);
 lug_wall_margin = min([for (lg = lugs) side_wall_height(lg[0] - lug_length / 2) - (lg[1] + lug_thickness)]);
 assert(lug_wall_margin >= 0, "ADR-0026: a lug stands above the tray side wall");
 echo("CHECK", "lugs stand on the tray side walls (ADR-0026)", lug_wall_margin, ">=", 0, "ok");

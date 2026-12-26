@@ -94,6 +94,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | Q-09 | Answered on 2026-12-26: see [ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md), 08B roller chain for the column and transfer loops | Maintainer | Step 2 | No |
 | Q-10 | Answered on 2026-12-25: see [D-07](#decisions) | — | — | — |
 | Q-11 | Which technology-specific documentation criteria (TsDC) of DIN SPEC 3105-1 apply? Proposal: the published TsDC for mechanical parts made by CNC routing, laser cutting and 3D printing, chosen when the documentation is planned in Step 3 | Maintainer | Before the first release | No |
+| Q-12 | How does a user clean a tray, given that its lugs pass through its walls and the guard, so that it cannot come out without tools ([K-06](README.md#success-criteria), [IN-06](#in-scope))? Proposal: the tray stays in the unit; the user pulls out a food-contact silicone mat cut to size, washes it, and wipes the tray in place; K-02 at about 24.5 % ([ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md), proposed). Alternatives: a rimmed polypropylene liner, a whole bin (K-02 at 22.0 to 22.4 %), or cleaning in place with nothing removable; study: [tray-support.md](../02-design/tray-support.md) | Maintainer | Before the parts of Step 2 go on | No |
 
 ## References used as examples
 

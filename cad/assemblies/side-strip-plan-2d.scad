@@ -10,7 +10,8 @@
 // Traces to: SC-08 (closing gaps), SC-11 (usable volume, K-02, checked); F1, F2 of
 // docs/02-design/mechanism.md; ADR-0020, ADR-0023, ADR-0025, ADR-0026,
 // ADR-0027, ADR-0028 (transfer supports: top lug rail, runner layer),
-// ADR-0029 (framing strip of 84 mm, K-02 at 24 %); K-05; Q-04,
+// ADR-0029 (framing strip of 84 mm, K-02 at 24 %), ADR-0031 (A2 stack from
+// parameters.scad, runner layer of side frame and brackets); K-05; Q-04,
 // Q-09; R-01, R-22. Sources: S-74, S-76 (drive widths), S-78 to S-80 (chain parts).
 //
 // Estimates used (see cad/lib/parameters.scad): shaft plate, width
@@ -84,16 +85,15 @@ function shaft_hits_column(p, option) =
 function shafts_blocked(option) = [for (p = transfer_sprockets(option)) shaft_hits_column(p, option)];
 function needs_bracket(option) = max([for (b = shafts_blocked(option)) b ? 1 : 0]) == 1;
 
-function stack(option) = concat(
+// A2 is the stack of parameters.scad (ADR-0031), turned to start from the
+// carcass side, without the gap; option A keeps its own.
+function stack(option) = option == "A2" ? [for (i = [len(a2_layers_from_tray) - 1 : -1 : 1]) a2_layers_from_tray[i]]
+  : concat(
   [["shaft plate", shaft_plate, "fixed"], ["column loop", column_w, "chain"], ["", width_clearance, "clear"],
    ["pins under lugs", pin_bearing, "pins"], ["", width_clearance, "clear"],
    ["transfer loop and forks", transfer_w, "transfer"]],
-  // A2 (ADR-0028): the top lug rail shares the bracket layer; the runner
-  // layer carries the tray runners and tabs, the runner rail and the lip.
-  option == "A2" ? [["", width_clearance, "clear"], ["shaft brackets and top lug rail", max(bracket_width, rail_width), "rail"],
-                    ["", width_clearance, "clear"], ["tray runners and tabs, runner rail, lip", runner_width, "runner"]]
-  : needs_bracket(option) ? [["", width_clearance, "clear"], ["transfer shaft brackets", bracket_width, "fixed"]] : [],
-  option == "A" ? [["", width_clearance, "clear"], ["vertical guides", guide_width, "guide"]] : [],
+  needs_bracket(option) ? [["", width_clearance, "clear"], ["transfer shaft brackets", bracket_width, "fixed"]] : [],
+  [["", width_clearance, "clear"], ["vertical guides", guide_width, "guide"]],
   // ADR-0023: sheet guards over the inner layers, in their own width layer,
   // slotted along the lug paths.
   [["", width_clearance, "clear"], ["guards (slotted for lugs)", guard_thickness, "guard"]]);
