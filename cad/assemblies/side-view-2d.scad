@@ -1,6 +1,6 @@
 // Side view (depth x height) of the stepwise paternoster in the reference
 // cabinet: carcass, fixed front and flap, trays with a low front wall,
-// column loops with support pins and tray lugs (F1-A), transfer loops with
+// column loops with support pins and two lugs per tray side (F1-A2), transfer loops with
 // forks of two dogs (F2-A), and guard envelopes. 2D kinematic model:
 // everything moves with the cycle and the phase. Checks run on every
 // render and print CHECK / INFO lines; a failed check stops with ERROR.
@@ -11,10 +11,12 @@
 //
 // Estimates used (see cad/lib/parameters.scad): back allowance, plinth,
 // front thickness and clearance, worktop, chain, pin, lug, dog and
-// transfer sprocket sizes, part clearance, front wall, hand allowance.
-// Not modelled here: the second loop and lug per side of F1-A2
-// (ADR-0026), which the next version adds; the width layers are in
-// side-strip-plan-2d.scad.
+// transfer sprocket sizes, lug positions, pin overhang direction and
+// offset, support error limit, shaft bracket depth, part clearance, front
+// wall, hand allowance.
+// Two lugs per side and their four column loops (F1-A2, ADR-0026); pins
+// on one-attachment brackets, every other one overhanging (ADR-0027). The
+// width layers are in side-strip-plan-2d.scad.
 //
 // Render (devcontainer image), one frame:
 //   openscad --hardwarnings -D 'cycle=0' -D 'phase=0.75' \
@@ -24,9 +26,11 @@
 // All frames and the viewer: scripts/render-side-view.sh
 // Checks only: openscad --hardwarnings -o build/side-view-2d.echo cad/assemblies/side-view-2d.scad
 // OpenSCAD exits 0 on a failed assert: look for "ERROR:" in the output.
-// Breaking runs: -D 'gap=20' (K-05), -D 'lug_height=40' (bottom transfer
-// loop), -D 'part_clearance=0' (forks touch the lugs), -D 'front_wall_height=120'
-// (front access). The K-19 reach holds by construction: the tray depth is
+// Breaking runs: -D 'pin_support_error_max=0.5' (overhanging pins, ADR-0027),
+// -D 'pin_offset=8.9' (pin left on the attachment face, ADR-0027),
+// -D 'gap=20' (K-05), -D 'a2_lug_low=45' (bottom transfer loop),
+// -D 'a2_lug_rise=17' (lugs against the other loop's pins),
+// -D 'front_wall_height=120' (front access). The K-19 reach holds by construction: the tray depth is
 // derived from it in parameters.scad, so its check guards that derivation.
 
 include <../lib/kinematics.scad>   // includes parameters.scad
@@ -36,6 +40,7 @@ cycle = 0;          // cycle shown, 0 to 5
 phase = 0;          // phase shown, 0 to 1
 flap_angle = 0;     // 0 closed, 180 open hanging down
 show_legend = true;
+run_checks = true;  // false samples the motion coarsely (animation frames); the checks then prove nothing
 
 // --- Presentation constants ---
 line_width = 2;
@@ -102,15 +107,17 @@ module trays(c, t) {
     layer(2.5, k) translate(p) tray_walls();
     layer(2.6, colour_item) translate(p + [tray_wall + line_width, tray_wall + line_width])
       square([tray_depth - 2 * tray_wall - 2 * line_width, item_height]);
-    layer(4, colour_lug) translate(p + [lug_x - lug_length / 2, lug_height]) square([lug_length, lug_thickness]);
+    for (lg = lugs) layer(4, colour_lug) translate(p + [lg[0] - lug_length / 2, lg[1]]) square([lug_length, lug_thickness]);
   }
 }
 
 module column_loops(t) {
   r = sprocket_radius;
-  layer(3, colour_chain) ring_stadium([front_loop_cx, loop_bottom_y], [front_loop_cx, loop_top_y], r, line_width * 2);
-  layer(3, colour_chain) ring_stadium([back_loop_cx, loop_bottom_y], [back_loop_cx, loop_top_y], r, line_width * 2);
-  for (p = concat(front_pins(t), back_pins(t))) layer(5, colour_pin) translate(p) circle(pin_radius, $fn = 24);
+  for (lg = lugs) {
+    for (cx = [front_loop_cx(lg), back_loop_cx(lg)])
+      layer(3, colour_chain) ring_stadium([cx, loop_bottom_y(lg)], [cx, loop_top_y(lg)], r, line_width * 2);
+    for (p = concat(front_pins(t, lg, cycle), back_pins(t, lg, cycle))) layer(5, colour_pin) translate(p) circle(pin_radius, $fn = 24);
+  }
 }
 
 transfer_loops_cs = [[bottom_transfer_c, 1], [top_transfer_c, -1]];
@@ -128,8 +135,7 @@ module transfer_loops(t) {
 }
 
 // Guard envelopes around every sprocket (ADR-0023), drawn translucent.
-column_sprockets = [[front_loop_cx, loop_bottom_y], [front_loop_cx, loop_top_y],
-                    [back_loop_cx, loop_bottom_y], [back_loop_cx, loop_top_y]];
+column_sprockets = [for (lg = lugs) for (cx = [front_loop_cx(lg), back_loop_cx(lg)]) for (y = [loop_bottom_y(lg), loop_top_y(lg)]) [cx, y]];
 transfer_sprockets = [for (lp = transfer_loops_cs) for (e = [-1, 1]) lp[0] + [e * transfer_straight / 2, 0]];
 column_guard_r = sprocket_radius + chain_half_width + part_clearance + guard_thickness;
 transfer_guard_r = transfer_radius + dog_height + part_clearance + guard_thickness;
@@ -139,7 +145,7 @@ module guards() {
 }
 
 module legend() {
-  items = [[colour_tray[0], "trays 1-6, side wall pale (palest: item space)"], [colour_chain, "column loops (F1, one per side shown)"],
+  items = [[colour_tray[0], "trays 1-6, side wall pale (palest: item space)"], [colour_chain, "column loops, two per column and side (F1-A2)"],
            [colour_pin, "support pins"], [colour_lug, "tray lugs"], [colour_transfer, "transfer loops (F2-A)"],
            [colour_dog, "forks of two dogs"], [colour_guard, "sprocket guards (ADR-0023)"], [colour_flap, "transparent flap"]];
   x0 = carcass_depth + front_thickness + legend_dx;
@@ -158,7 +164,7 @@ function rects_gap(a, b) =   // a, b = [[x, y], [w, h]]
   sqrt(dx * dx + dy * dy);
 function overlap_1d(a0, a1, b0, b1) = min(a1, b1) - max(a0, b0);
 
-sample_count = ceil(max(pitch, stroke)) * 2;   // at most 1 mm of travel between samples in each phase
+sample_count = run_checks ? ceil(max(pitch, stroke)) * 2 : 2;   // at most 1 mm of travel between samples in each phase
 samples = [for (j = [0 : sample_count]) j / sample_count];
 transfer_samples = [for (j = [0 : sample_count]) 0.5 + j / sample_count / 2];
 moving_slots = [1, len(initial_state) - 2];      // slots whose trays transfer: front 1 (bottom), back 2 (top)
@@ -184,22 +190,26 @@ echo("CHECK", "every tray reaches the front top place in six cycles (SC-01)", fr
 
 // F1: column loops.
 chain_outer = sprocket_radius + chain_half_width;
-column_loop_low = loop_bottom_y - chain_outer;
-column_loop_high = loop_top_y + chain_outer;
+column_loop_low = min([for (lg = lugs) loop_bottom_y(lg)]) - chain_outer;
+column_loop_high = max([for (lg = lugs) loop_top_y(lg)]) + chain_outer;
 assert(column_loop_low >= bottom_y && column_loop_high <= top_y, "F1: a column loop leaves the usable height");
 echo("CHECK", "column loops within the usable height (F1)", [column_loop_low - bottom_y, top_y - column_loop_high], ">=", 0, "ok");
-column_loop_front = front_loop_cx - chain_outer;
-column_loop_back = back_loop_cx + chain_outer;
+column_loop_front = min([for (lg = lugs) front_loop_cx(lg)]) - chain_outer;
+column_loop_back = max([for (lg = lugs) back_loop_cx(lg)]) + chain_outer;
 assert(column_loop_front >= usable_front_x && column_loop_back <= usable_back_x, "F1: a column loop leaves the usable depth");
 echo("CHECK", "column loops within the usable depth (F1)", [column_loop_front - usable_front_x, usable_back_x - column_loop_back], ">=", 0, "ok");
 
 // F1 loop plane: each loop lies on the far side of its loaded strand, so a
-// lug moving between the two loaded strands never crosses a loop.
-lug_path = [for (t = transfer_samples) for (i = moving_slots) slot_position(i, t)[0] + lug_x];
-assert(front_loop_cx + sprocket_radius <= front_strand_x + 0.01 && back_loop_cx - sprocket_radius >= back_strand_x - 0.01
-       && min(lug_path) >= front_strand_x - 0.01 && max(lug_path) <= back_strand_x + 0.01,
-       "F1: a lug path crosses a column loop");
-echo("CHECK", "lug paths stay between the loaded strands (F1)", [min(lug_path), max(lug_path)], "within", [front_strand_x, back_strand_x], "ok");
+// lug moving between the two loaded strands of its own loops never crosses
+// them. It does cross the loops of the other lug in the side view: they
+// lie in the column-loop width layer, outboard of the lugs (plan view).
+for (lg = lugs) let (path = [for (t = transfer_samples) for (i = moving_slots) slot_position(i, t)[0] + lg[0]]) {
+  assert(front_loop_cx(lg) + sprocket_radius <= front_strand_x(lg) + 0.01 && back_loop_cx(lg) - sprocket_radius >= back_strand_x(lg) - 0.01
+         && min(path) >= front_strand_x(lg) - fork_play - 0.01 && max(path) <= back_strand_x(lg) + fork_play + 0.01,
+         "F1: a lug path crosses its own column loop");
+  echo("CHECK", str("lug at ", lg[0], " mm: path stays between its loaded strands (F1)"), [min(path), max(path)],
+       "within", [front_strand_x(lg), back_strand_x(lg)], "+- fork play", "ok");
+}
 
 // F2: transfer loops.
 transfer_reach = transfer_radius + dog_height + chain_half_width;
@@ -208,8 +218,8 @@ top_transfer_high = top_transfer_c[1] + transfer_reach;
 assert(bottom_transfer_low >= bottom_y, str("F2: the bottom transfer loop goes ", bottom_y - bottom_transfer_low, " mm below the usable bottom"));
 assert(top_transfer_high <= top_y, str("F2: the top transfer loop goes ", top_transfer_high - top_y, " mm above the usable top"));
 echo("CHECK", "transfer loops within the usable height (F2)", [bottom_transfer_low - bottom_y, top_y - top_transfer_high], ">=", 0, "ok");
-echo("INFO", "lug heights that fit both transfer loops",
-     lug_height + (bottom_y - bottom_transfer_low), "to", lug_height + (top_y - top_transfer_high), "now", lug_height);
+echo("INFO", "lug 0 (bottom transfer) may sit as low as", lugs[0][1] + (bottom_y - bottom_transfer_low), "now", lugs[0][1],
+     "; lug 1 (top transfer) as high as", lugs[1][1] + (top_y - top_transfer_high), "now", lugs[1][1]);
 transfer_half = transfer_straight / 2 + transfer_reach;
 transfer_front = min(bottom_transfer_c[0], top_transfer_c[0]) - transfer_half;
 transfer_back = max(bottom_transfer_c[0], top_transfer_c[0]) + transfer_half;
@@ -227,20 +237,21 @@ function dog_box(d) =
   [[x0, y0], [x1 - x0, y1 - y0]];
 function all_dog_boxes(t) = [for (lp = transfer_loops_cs) for (k = [0 : transfer_forks_per_loop - 1]) for (j = [0, 1])
   dog_box(transfer_dog(lp[0], lp[1], k, j, t))];
-function lug_rect(i, t) = let (p = slot_position(i, t)) [p + [lug_x - lug_length / 2, lug_height], [lug_length, lug_thickness]];
+function lug_rect(i, t, lg) = let (p = slot_position(i, t)) [p + [lg[0] - lug_length / 2, lg[1]], [lug_length, lug_thickness]];
 
 // F2, D-12, SC-02: during a transfer the moving lug stays between the two
 // dogs of its fork (play of two fork_play in all), and both dogs overlap
 // the lug in height: the loop drives the tray both ways.
-function engagement(i, lp, t) =
-  let (l = lug_rect(i, t),
+function engagement(i, lp, t, lg) =
+  let (l = lug_rect(i, t, lg),
        a = dog_box(transfer_dog(lp[0], lp[1], 0, 0, t)), b = dog_box(transfer_dog(lp[0], lp[1], 0, 1, t)),
        lo = a[0][0] < b[0][0] ? a : b, hi = a[0][0] < b[0][0] ? b : a)
   [l[0][0] - (lo[0][0] + lo[1][0]), hi[0][0] - (l[0][0] + l[1][0]),
    min(overlap_1d(l[0][1], l[0][1] + l[1][1], a[0][1], a[0][1] + a[1][1]),
        overlap_1d(l[0][1], l[0][1] + l[1][1], b[0][1], b[0][1] + b[1][1]))];
-engagements = [for (t = transfer_samples) for (m = [[moving_slots[0], transfer_loops_cs[0]], [moving_slots[1], transfer_loops_cs[1]]])
-  engagement(m[0], m[1], t)];
+engagements = [for (t = transfer_samples)
+  for (m = [[moving_slots[0], transfer_loops_cs[0], lugs[0]], [moving_slots[1], transfer_loops_cs[1], lugs[1]]])
+  engagement(m[0], m[1], t, m[2])];
 min_side = min([for (e = engagements) min(e[0], e[1])]);
 max_side = max([for (e = engagements) max(e[0], e[1])]);
 min_overlap = min([for (e = engagements) e[2]]);
@@ -258,8 +269,8 @@ echo("INFO", "lost motion at the start of each transfer", 2 * fork_play,
 function fork_dogs(t) = [for (lp = transfer_loops_cs) for (k = [0 : transfer_forks_per_loop - 1])
   [fork_centre(lp[0], lp[1], k, t)[0], [for (j = [0, 1]) dog_box(transfer_dog(lp[0], lp[1], k, j, t))]]];
 function in_fork(fc, l) = abs(l[0][0] + l[1][0] / 2 - fc[0]) <= fork_play + 0.01;
-dog_lug_gaps = [for (t = samples) for (f = fork_dogs(t)) for (d = f[1]) for (i = occupied_slots)
-  let (l = lug_rect(i, t)) [in_fork(f[0], l), rects_gap(d, l),
+dog_lug_gaps = [for (t = samples) for (f = fork_dogs(t)) for (d = f[1]) for (i = occupied_slots) for (lg = lugs)
+  let (l = lug_rect(i, t, lg)) [in_fork(f[0], l), rects_gap(d, l),
    overlap_1d(d[0][0], d[0][0] + d[1][0], l[0][0], l[0][0] + l[1][0]),
    overlap_1d(d[0][1], d[0][1] + d[1][1], l[0][1], l[0][1] + l[1][1])]];
 max_dog_lug_overlap = max([for (g = dog_lug_gaps) min(g[2], g[3])]);
@@ -269,16 +280,58 @@ assert(min_dog_other_lug >= part_clearance - 0.01, str("F2: a dog passes ", min_
 echo("CHECK", "dogs never overlap a lug, and clear the other lugs (F2)", [max_dog_lug_overlap, min_dog_other_lug],
      "overlap <=", 0, "clearance >=", part_clearance, "ok");
 echo("INFO", "a lug enters and leaves its fork sliding along a dog face: lead-in chamfers on the dogs");
+echo("INFO", "OPEN: during a transfer the lugs leave their pins; nothing carries the tray over the stroke yet (rails or fork ledges, to choose)");
 
-// F1/F2: a lug sliding across meets no support pin except the one it leaves
-// and the one it lands on (pins rest in phase 2). It guards against a
-// change of the lug position or the loop layout.
-rest_pins = concat(front_pins(0.5), back_pins(0.5));
-resting_pins = [for (x = [front_strand_x, back_strand_x]) for (k = [0, places_per_column - 1]) [x, support_y(k) - pin_radius]];
+// F1, ADR-0026, ADR-0027: lugs and pins over the whole cycle. A pin of a
+// lug's own loops lying under the lug (touching its length) supports it: its
+// height error is the pin top less the lug bottom (an overhanging pin
+// leaves the pitch path on a sprocket). A pin of its own loops at that
+// level just beside the lug (within the running clearance) is one it
+// leaves or is about to land on, so it counts the same way: a high one
+// would stop the lug sliding on. Every other pin, of either loop,
+// keeps the running clearance from every lug (the height offset of the
+// two lugs lets each pass the other loop's pins).
 function pin_rect(p) = [p - [pin_radius, pin_radius], [2 * pin_radius, 2 * pin_radius]];
-min_lug_pin = min([for (t = transfer_samples) for (i = moving_slots)
-  for (p = rest_pins) if (min([for (q = resting_pins) norm(p - q)]) > 1) rects_gap(lug_rect(i, t), pin_rect(p))]);
-echo("INFO", "lug to support pin clearance during transfers (F1, F2); no breaking run found with this layout", min_lug_pin);
+function all_pins(t, lg, c) = concat(front_pins(t, lg, c), back_pins(t, lg, c));
+// Every pin passes every slot once in pins_per_loop cycles.
+lug_pin = [for (c = [0 : run_checks ? pins_per_loop - 1 : 0]) for (t = samples) for (i = occupied_slots) for (lg = lugs) for (pl = lugs) for (p = all_pins(t, pl, c))
+  let (l = lug_rect(i, t, lg), err = p[1] + pin_radius - l[0][1],
+       level = pl == lg && abs(err) <= pin_support_error_max + pin_level_band
+               && abs(p[0] - (l[0][0] + lug_length / 2)) <= lug_length / 2 + pin_radius + part_clearance)  // under the lug, or about to be
+  level ? [0, err] : [1, rects_gap(l, pin_rect(p))]];
+support_errors = [for (g = lug_pin) if (g[0] == 0) g[1]];
+min_lug_pin = min([for (g = lug_pin) if (g[0] == 1) g[1]]);
+assert(max([for (e = support_errors) abs(e)]) <= pin_support_error_max + 0.01,
+       str("ADR-0027: a pin supports its lug ", max([for (e = support_errors) abs(e)]), " mm off"));
+echo("CHECK", "support pins under the lugs, height error (ADR-0027 overhanging pins)", [min(support_errors), max(support_errors)],
+     "within +-", pin_support_error_max, "ok");
+assert(min_lug_pin >= part_clearance - 0.01, str("F1: a lug passes ", min_lug_pin, " mm from a pin"));
+echo("CHECK", "every other pin clears every lug over the whole cycle (F1, ADR-0026)", min_lug_pin, ">=", part_clearance, "ok");
+
+// F2, ADR-0026: lugs reach through the transfer-loop width layer, so no lug
+// meets a transfer chain or sprocket, nor the brackets under the bottom
+// transfer shafts (plan view: those shafts sit inside the column loops).
+transfer_band = [for (lp = transfer_loops_cs)
+  [[lp[0][0] - transfer_straight / 2, lp[0][1] - transfer_radius - chain_half_width], [transfer_straight, 2 * (transfer_radius + chain_half_width)]]];
+function disc_rect_gap(c, r, l) = let (dx = max(l[0][0] - c[0], c[0] - (l[0][0] + l[1][0]), 0),
+                                      dy = max(l[0][1] - c[1], c[1] - (l[0][1] + l[1][1]), 0)) sqrt(dx * dx + dy * dy) - r;
+bracket_rects = [for (e = [-1, 1]) let (c = bottom_transfer_c + [e * transfer_straight / 2, 0])
+  [[c[0] - bracket_depth / 2, bottom_y], [bracket_depth, c[1] - bottom_y]]];
+lug_transfer = [for (t = samples) for (i = occupied_slots) for (lg = lugs) let (l = lug_rect(i, t, lg))
+  min(concat([for (b = transfer_band) rects_gap(b, l)], [for (c = transfer_sprockets) disc_rect_gap(c, transfer_radius + chain_half_width, l)],
+             [for (b = bracket_rects) rects_gap(b, l)]))];
+// The dog height is derived from the running clearance, so with the
+// derived values this gap is the running clearance itself; the check
+// guards a change of the transfer loop positions or of the dog height.
+assert(min(lug_transfer) >= part_clearance - 0.01, str("F2: a lug passes ", min(lug_transfer), " mm from a transfer chain, sprocket or bracket"));
+echo("CHECK", "lugs clear the transfer chains, sprockets and shaft brackets (F2, ADR-0026)", min(lug_transfer), ">=", part_clearance, "ok");
+
+// ADR-0026: each lug stands on the tray side wall, below its sloping edge.
+function side_wall_height(x) = x >= side_full_x ? tray_height
+  : front_wall_height + (tray_height - front_wall_height) * max(0, x - tray_wall) / (side_full_x - tray_wall);
+lug_wall_margin = min([for (lg = lugs) side_wall_height(lg[0] - lug_length / 2) - (lg[1] + lug_thickness)]);
+assert(lug_wall_margin >= 0, "ADR-0026: a lug stands above the tray side wall");
+echo("CHECK", "lugs stand on the tray side walls (ADR-0026)", lug_wall_margin, ">=", 0, "ok");
 
 // K-16, K-19, R-25, SC-07: the tray at the front top place.
 front_top_floor = place_bottom(places_per_column - 1) + tray_wall;
@@ -311,7 +364,7 @@ echo("INFO", "tray depth", tray_depth, "gap between columns", column_gap, "back 
 echo("INFO", "transfer sprockets", transfer_sprocket_teeth, "teeth, pitch diameter", transfer_sprocket_diameter, "; transfer loop", transfer_forks_per_loop * transfer_links_per_stroke, "links");
 echo("INFO", "item height", item_height, "item height if the drive stays in the side strips", item_height + carrier_allowance);
 echo("INFO", "column loops of", pins_per_loop * links_per_pitch, "links: odd, closed with a catalogue offset link (ADR-0027)");
-echo("INFO", "chain attachments (K2, 8.9 mm, S-78) and the pin and dog brackets are not modelled: pins and dogs are drawn on the pitch line; an overhanging pin leaves the pitch path by about 3 mm on a sprocket (to check with the two-lug view)");
+echo("INFO", "pin positions follow their one-attachment brackets (ADR-0027); the bracket and attachment outlines (K2, 8.9 mm, S-78) are drawn in Step 2 part design");
 echo("INFO", "pitch", pitch, "=", links_per_pitch, "links of 08B; sprocket", sprocket_teeth, "teeth, pitch diameter", sprocket_diameter, "(ADR-0026)");
 echo("INFO", "open flap stands out from the front face by", front_thickness);
 // Crossings in the side view: pairs that only separate width layers keep apart.
@@ -333,7 +386,7 @@ echo("INFO", "nips and their guards (ADR-0023): 4 column sprockets and 4 transfe
      "overlap the lug paths: they cover the sprockets from the outer side, in their own width layer");
 echo("INFO", "a tray pushed by hand at the front top place could drive the top transfer loop back:",
      "the handle lock of ADR-0023 must also hold the transfers while the flap is open");
-echo("INFO", "this view shows one column loop and one lug per side; the second loop and lug of A2 (ADR-0026) are not modelled yet");
+
 
 // --- Drawing ---
 layer(0, colour_carcass) carcass();

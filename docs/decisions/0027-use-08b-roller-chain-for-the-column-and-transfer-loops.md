@@ -8,7 +8,7 @@ decision-makers: maintainer
 
 ## Context and problem statement
 
-The column loops of [ADR-0026](0026-step-the-columns-with-two-offset-loops-per-side.md) and the transfer loops of [ADR-0025](0025-transfer-trays-with-fork-dog-loops.md) carry pins and forks at fixed spacings: one place (about 165 mm) and one stroke (about 250 mm). [Q-09](../00-framing/scope.md#open-questions) asks for belt or chain. On 2026-12-27 the maintainer chose 08B chain for the columns, then for the transfers, and ruled out special orders: every part must be a stock catalogue item or made in the fablab.
+The column loops of [ADR-0026](0026-step-the-columns-with-two-offset-loops-per-side.md) and the transfer loops of [ADR-0025](0025-transfer-trays-with-fork-dog-loops.md) carry pins and forks at fixed spacings: one place (about 165 mm) and one stroke (about 250 mm). [Q-09](../00-framing/scope.md#open-questions) asks for belt or chain. On 2026-12-27 the maintainer chose 08B chain for the columns, then for the transfers, and ruled out special orders: every part must be a stock catalogue item or made in the fablab. After review, the maintainer validated one-attachment brackets, the fork spacing on attachments and cutting the chain in the fablab (2026-12-27).
 
 ## Decision drivers
 
@@ -31,7 +31,7 @@ Chosen option: "08B roller chain", because it is repaired link by link with stoc
 - Column loops: one place is 13 links (165.1 mm); a loop of 7 pins has 91 links and turns on 13-tooth sprockets (53.07 mm pitch diameter).
 - Transfer loops: one stroke is 20 links (254 mm, which widens the gap between the columns from 25 to 32 mm); a loop of 3 forks has 60 links on 10-tooth sprockets (41.10 mm).
 - Chain with a bent K2 attachment on every outer link, plain steel (S-78), in 5 m units cut to length in the fablab (a made-to-length order would be a special order); attachments on every link, extended-pin or hollow-pin chains were set aside as special orders or not found in a European catalogue.
-- Each pin sits on a fablab-made bracket bolted to one attachment only (its two holes), so the chain still bends at every joint. Because 13 is odd, a pin falls alternately over an attachment and one pitch beyond it: the bracket has two pin holes, so one design serves both; the overhanging pin leaves the pitch path by about 3 mm on a sprocket (estimate, checked in the side view).
+- Each pin sits on a fablab-made bracket bolted to one attachment only (its two holes), so the chain still bends at every joint. Because 13 is odd, a pin falls alternately over an attachment and one pitch beyond it: the bracket has two pin holes, so one design serves both; the overhanging pin leaves the pitch path by about 2.2 mm on a sprocket, which gives a lug at most 0.73 mm of height error (side-view model). The bracket puts the pin centre on the line of its link's joints: left on the K2 attachment face, 8.9 mm off that line, a pin would be 3 to 5 mm off its height at a sprocket tangent.
 - Each dog of a fork sits on its own attachment, so the two dogs are 4 pitches (50.8 mm) apart and the lug is 36.8 mm long, keeping 2 mm of play on each side.
 - A 91-link loop is odd, so it closes with a catalogue offset link (S-79); the 60-link transfer loops close with a connecting link (also made with a K2 attachment). Neither falls under a bracket.
 

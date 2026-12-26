@@ -4,7 +4,10 @@
 // backwards; y from the floor, upwards.
 // One cycle: phase 1 (t in [0, 0.5)) steps the columns by one pitch, front
 // down and back up; phase 2 (t in [0.5, 1)) runs both transfers (ADR-0021).
-// Traces to: F1, F2 of docs/02-design/mechanism.md, ADR-0020, ADR-0021.
+// Column loops follow a lug lg = [x from the tray front, lug bottom above
+// the tray bottom] (ADR-0026: two lugs per side, `lugs` in parameters.scad).
+// Traces to: F1, F2 of docs/02-design/mechanism.md, ADR-0020, ADR-0021,
+// ADR-0025, ADR-0026, ADR-0027.
 include <parameters.scad>
 
 // --- Phase ---
@@ -36,56 +39,76 @@ function slot_position(i, t) =
 // Occupied slots at the start of every cycle.
 occupied_slots = [1, 2, 3, 4, 5, 6];
 
-// --- Column loops (F1-A) ---
-function support_y(i) = place_bottom(i) + lug_height;
-loop_bottom_y = support_y(0) - pin_radius;           // chain line at the bottom tangent
-loop_top_y = support_y(places_per_column - 1) - pin_radius;
-front_strand_x = front_column_x + lug_x;              // loaded strand of the front loop
-back_strand_x = back_column_x + lug_x;                // loaded strand of the back loop
-front_loop_cx = front_strand_x - sprocket_radius;     // the front loop lies in front of its loaded strand
-back_loop_cx = back_strand_x + sprocket_radius;       // the back loop lies behind its loaded strand
+// --- Column loops (F1-A2): one loop per lug and column ---
+function support_y(i, lg) = place_bottom(i) + lg[1];            // pin top under the lug at place i
+function loop_bottom_y(lg) = support_y(0, lg) - pin_radius;     // pin centre line at the bottom tangent
+function loop_top_y(lg) = support_y(places_per_column - 1, lg) - pin_radius;
+function front_strand_x(lg) = front_column_x + lg[0];           // loaded strand of the front loop
+function back_strand_x(lg) = back_column_x + lg[0];             // loaded strand of the back loop
+function front_loop_cx(lg) = front_strand_x(lg) - sprocket_radius;  // the front loop lies in front of its loaded strand
+function back_loop_cx(lg) = back_strand_x(lg) + sprocket_radius;    // the back loop lies behind its loaded strand
 
 // Point at chain distance s on the front loop; s = 0 at the rear top
 // tangent, moving down the loaded (rear) strand.
 // The chain wraps half of each sprocket: its length there is the links on
 // the half polygon, laid on the pitch circle by angle (no jump per turn).
-function front_loop_point(s0) =
+function front_loop_point(s0, lg) =
   let (L = loop_straight, a = (loop_length - 2 * loop_straight) / 2, s = s0 - floor(s0 / loop_length) * loop_length,
-       r = sprocket_radius, c = front_loop_cx)
-  s < L ? [c + r, loop_top_y - s]
-  : s < L + a ? let (q = -(s - L) / a * 180) [c + r * cos(q), loop_bottom_y + r * sin(q)]
-  : s < 2 * L + a ? [c - r, loop_bottom_y + (s - L - a)]
-  : let (q = 180 - (s - 2 * L - a) / a * 180) [c + r * cos(q), loop_top_y + r * sin(q)];
+       r = sprocket_radius, c = front_loop_cx(lg), y0 = loop_bottom_y(lg), y1 = loop_top_y(lg))
+  s < L ? [c + r, y1 - s]
+  : s < L + a ? let (q = -(s - L) / a * 180) [c + r * cos(q), y0 + r * sin(q)]
+  : s < 2 * L + a ? [c - r, y0 + (s - L - a)]
+  : let (q = 180 - (s - 2 * L - a) / a * 180) [c + r * cos(q), y1 + r * sin(q)];
 
 // Point at chain distance s on the back loop; s = 0 at the front bottom
 // tangent, moving up the loaded (front) strand.
-function back_loop_point(s0) =
+function back_loop_point(s0, lg) =
   let (L = loop_straight, a = (loop_length - 2 * loop_straight) / 2, s = s0 - floor(s0 / loop_length) * loop_length,
-       r = sprocket_radius, c = back_loop_cx)
-  s < L ? [c - r, loop_bottom_y + s]
-  : s < L + a ? let (q = 180 - (s - L) / a * 180) [c + r * cos(q), loop_top_y + r * sin(q)]
-  : s < 2 * L + a ? [c + r, loop_top_y - (s - L - a)]
-  : let (q = -(s - 2 * L - a) / a * 180) [c + r * cos(q), loop_bottom_y + r * sin(q)];
+       r = sprocket_radius, c = back_loop_cx(lg), y0 = loop_bottom_y(lg), y1 = loop_top_y(lg))
+  s < L ? [c - r, y0 + s]
+  : s < L + a ? let (q = 180 - (s - L) / a * 180) [c + r * cos(q), y1 + r * sin(q)]
+  : s < 2 * L + a ? [c + r, y1 - (s - L - a)]
+  : let (q = -(s - 2 * L - a) / a * 180) [c + r * cos(q), y0 + r * sin(q)];
 
-function front_pins(t) = [for (k = [0 : pins_per_loop - 1]) front_loop_point((k + column_progress(t)) * pitch)];
-function back_pins(t) = [for (k = [0 : pins_per_loop - 1]) back_loop_point((k + column_progress(t)) * pitch)];
+// Pin k sits at chain distance k pitches, at the centre of a link. Pins on
+// an outer link sit over its attachment; the others overhang the next outer
+// link by one pitch (ADR-0027). Either way the pin is rigid with the
+// attachment's link: the link's joints give its centre M and direction u,
+// and the pin lies along u from M, pin_offset off the link's line.
+function pin_on(f, s, overhang) =
+  let (d = overhang ? pin_overhang_dir * chain_pitch : 0,
+       m0 = s + d,                                              // centre of the attachment's link
+       a = f(m0 - chain_pitch / 2), b = f(m0 + chain_pitch / 2),
+       m = (a + b) / 2, u = (b - a) / norm(b - a))
+    m - d * u + pin_offset * [-u[1], u[0]];
+// The loop advances one pin per cycle: in cycle c the pin at slot k of the
+// loop is pin number k - c, which sets whether it overhangs (the pattern
+// repeats every pins_per_loop cycles).
+function pin_overhangs(id) = (id * links_per_pitch) % 2 == 1;
+function pin_id(k, c) = ((k - c) % pins_per_loop + pins_per_loop) % pins_per_loop;
+function front_pins(t, lg, c = 0) = [for (k = [0 : pins_per_loop - 1])
+  pin_on(function (s) front_loop_point(s, lg), (k + column_progress(t)) * pitch, pin_overhangs(pin_id(k, c)))];
+function back_pins(t, lg, c = 0) = [for (k = [0 : pins_per_loop - 1])
+  pin_on(function (s) back_loop_point(s, lg), (k + column_progress(t)) * pitch, pin_overhangs(pin_id(k, c)))];
 
 // --- Transfer loops (F2-A, ADR-0025): horizontal loops carrying forks of
 // two dogs that straddle the lug, so the loop drives the tray in both
 // directions (D-12). One fork per cycle, forks spaced one stroke apart; a
 // loop moves only in phase 2. The bottom loop runs its upper strand
-// backwards under the lug; the top loop is the same loop turned by 180
-// degrees above the lug. In phase 1 a lug comes down (bottom) or up (top)
+// backwards under lug 0; the top loop is the same loop turned by 180
+// degrees above lug 1. In phase 1 a lug comes down (bottom) or up (top)
 // into the waiting fork, and leaves the other fork the other way. ---
 transfer_forks_per_loop = 3;
 transfer_loop_length = transfer_forks_per_loop * stroke;
 transfer_radius = transfer_sprocket_diameter / 2;
 transfer_wrap = transfer_sprocket_teeth * chain_pitch / 2;     // chain on a half sprocket (polygon)
 transfer_straight = (transfer_loop_length - 2 * transfer_wrap) / 2;
-bottom_transfer_c = [front_strand_x + stroke / 2,
-                     support_y(0) + lug_thickness - dog_height - transfer_radius];
-top_transfer_c = [back_strand_x - stroke / 2,
-                  support_y(places_per_column - 1) + dog_height + transfer_radius];
+function bottom_transfer_c_for(lg) = [front_strand_x(lg) + stroke / 2,
+                                      support_y(0, lg) + lug_thickness - dog_height - transfer_radius];
+function top_transfer_c_for(lg) = [back_strand_x(lg) - stroke / 2,
+                                   support_y(places_per_column - 1, lg) + dog_height + transfer_radius];
+bottom_transfer_c = bottom_transfer_c_for(lugs[0]);
+top_transfer_c = top_transfer_c_for(lugs[1]);
 
 // Local frame: centre at the origin, upper strand at +radius moving +x.
 // Returns [point, outward normal].

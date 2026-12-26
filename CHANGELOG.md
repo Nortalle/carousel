@@ -9,6 +9,7 @@ question (Q-07 in `docs/00-framing/scope.md`).
 ## [Unreleased]
 
 ### Added
+- Side-view model with two lugs per tray side and four column loops per side (F1-A2), pins on one-attachment brackets followed over seven cycles, and checks of lugs against pins, transfer loops and shaft brackets; review 02-openscad-modeling-two-lug-side-view.
 
 - Repository skeleton: folder layout, community files, CERN-OHL-S-2.0
   licence, devcontainer, GitHub templates, a CI job that builds the

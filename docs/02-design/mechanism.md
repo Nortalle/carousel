@@ -176,7 +176,7 @@ estimates.
   [Q-04](../00-framing/scope.md#open-questions). Toothed belts would have
   saved 8 mm per drive layer (48 to 56 mm for A2, earlier runs); the
   maintainer chose chain for repairability (ADR-0027).
-- In A2 the two loops of one column are 118 mm apart in depth, so they never
+- In A2 the two loops of one column are 106 mm apart in depth, so they never
   overlap in the side view and share one width layer; A2 needs no guide
   layer, so it is narrower than A. Its front lug sits 54 mm above the tray
   bottom and drives the bottom transfer, its back lug 23 mm higher (77 mm)
@@ -196,9 +196,9 @@ estimates.
   a European catalogue). The lugs reach 68 mm (A2) to 78 mm (A) across the gap
   and the inner layers: their bending is checked with the tray design. Guards
   over the inner layers need slots along the lug paths.
-- Not yet checked: the second lug of A2 moving past the transfer sprockets
-  and shafts (the side view shows one lug), and the strip as a CHECK once Q-04
-  sets its width.
+- Checked in the side view (2026-12-27): both lugs moving past the pins,
+  the transfer sprockets and the shaft brackets. Not yet checked: the strip
+  as a CHECK once Q-04 sets its width.
 
 ## F2: transfers
 
@@ -229,16 +229,30 @@ checks, with the estimates of `cad/lib/parameters.scad`:
 - K-05: trays keep 25 mm from each other and from the carcass and front over
   the whole cycle; SC-01: every tray reaches the front top place once in six
   cycles.
-- F1: the column loops fit the usable height and depth, and each lies on the
-  far side of its loaded strand, so a lug moving across never crosses a loop.
-- F2: both transfer loops fit when the lug sits 52 to 79 mm above the tray
-  bottom (65 mm in this one-lug view); each fork holds its lug on both sides. With 2 mm of
-  play on each side of the lug (estimate), a transfer starts with 4 mm of lost
-  motion and trays rest 2 mm off their column reference, the same way round
-  in both directions; a lug enters and leaves its fork sliding along a dog,
-  so the dogs need lead-in chamfers. The tray side walls stand full height
-  from about 19 mm behind the tray front, so the forks of the top loop stay
-  behind them at the front top place (ADR-0023).
+- F1 (ADR-0026): two lugs per tray side, 56 mm behind the tray front at
+  54 mm and 162 mm behind it at 77 mm, each on a pin of its own loop; the
+  four loops per side fit the usable height and depth, and each lug's path
+  stays between the loaded strands of its own loops. The lugs stand on the
+  tray side walls, which reach full height about 79 mm behind the tray front.
+- ADR-0027: pins sit on one-attachment brackets, every other one
+  overhanging its attachment by one pitch. Followed over the seven cycles in
+  which every pin passes every slot, a pin under a lug is at most 0.73 mm off
+  its height (limit 2.5 mm, estimate), in either overhang direction, as long
+  as each bracket puts its pin centre on the line of its link's joints (left
+  on the K2 attachment face, 8.9 mm off, a pin is 3 to 5 mm off); every other
+  pin passes every lug with at least 5.4 mm.
+- F2: the bottom loop drives the front lug, the top loop the back lug; both
+  loops fit the usable height with 1.9 and 1.6 mm to spare (the same margins
+  as the plan view) and the depth with 1.7 mm at the front. Each fork holds
+  its lug on both sides; with 2 mm of play on each side (estimate), a
+  transfer starts with 4 mm of lost motion and trays rest 2 mm off their
+  column reference, the same way round in both directions; a lug enters and
+  leaves its fork sliding along a dog, so the dogs need lead-in chamfers. No
+  lug meets a transfer chain, sprocket or the brackets under the bottom
+  transfer shafts (the dog height is derived so that this gap is the 5 mm
+  running clearance), and the forks of the top
+  loop stay behind the full-height side wall at the front top place
+  (ADR-0023).
 - K-16: the front top tray floor is at about 667 mm. K-19: with a 3 mm front
   clearance and 218 mm trays the reach is 255 mm
   ([D-15](../00-framing/scope.md#decisions), R-25). SC-07: with a 40 mm front
@@ -246,14 +260,22 @@ checks, with the estimates of `cad/lib/parameters.scad`:
 - F5: the flap swings under the worktop with about 2 mm to spare: the hinge
   axis needs care in Step 2.
 
+Open point (review 02-openscad-modeling-two-lug-side-view, T2): during a
+transfer both lugs of a tray leave their pins and travel the 254 mm stroke
+between the two dogs of their forks, with nothing under them. The forks push
+and pull; something must still carry the tray's weight over the stroke:
+fixed slide rails under the lugs between the columns, a ledge on the forks,
+or another support. This needs a choice by the maintainer and a check in
+the side view before F2 is confirmed.
+
 It reports what the side view cannot settle: the transfer loops cross the
 column sprockets, and the forks cross the support pins, so they need separate
 width layers in the side strips (plan view below: they do not fit 20 mm);
 with the whole drive in the strips, the 30 mm per place kept for carriers
 returns to the items (130 mm instead of 100 mm). The pin spacing was 164.75 mm
 (12.97 links of 08B chain); it is now 13 links, 165.1 mm (ADR-0027), which
-takes about 1 mm from each tray. The model shows one lug per side; the second
-lug of A2 comes next.
+takes about 1 mm from each tray. The outlines of the attachments and
+brackets are drawn with the parts in Step 2.
 
 ## F5: front and front tray
 
@@ -299,7 +321,5 @@ guards do not fit in the strip.
 
 ## Next steps
 
-1. The side-view model gets the second loop and lug, the chain attachments
-   and the pin and dog brackets (ADR-0026 and ADR-0027 confirmation).
-2. The maintainer confirms the K-01 value; the framing changes (strip width,
+1. The maintainer confirms the K-01 value; the framing changes (strip width,
    tray width, item height) go through Q-04.

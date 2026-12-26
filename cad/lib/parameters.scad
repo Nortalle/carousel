@@ -42,8 +42,19 @@ links_per_pitch = 13;       // ADR-0027: one place = 13 links, the whole number 
 pins_per_loop = 7;          // 7 x 13 = 91 links: a 13-tooth sprocket at each end
 chain_half_width = 6;       // 08B-1 inner plate height 11.81 mm (S-74), halved and rounded
 pin_radius = 4;             // estimate: support pin
-lug_height = 65;            // estimate: support point above the tray bottom, chosen so both
-                            // transfer loops fit (range printed by side-view-2d.scad)
+// ADR-0027: a pin bracket sits on one K2 attachment (one on every outer
+// link); as 13 links per place is odd, every other pin overhangs its
+// attachment by one pitch, rigid with that link. Direction of the
+// overhang along the chain: +1 the attachment is ahead of the pin, -1
+// behind it (estimate, the model reports the support error of each).
+pin_overhang_dir = 1;
+pin_support_error_max = 2.5; // estimate: height error a pin may give a lug
+// Bracket requirement (ADR-0027): the pin centre lies on the line of its
+// link's joints. The K2 attachment face is 8.9 mm off that line (S-78); a
+// pin left there is about 3 to 5 mm off its height at a sprocket tangent.
+pin_offset = 0;              // pin centre off its link's line, to the left of the chain's travel
+pin_level_band = 1;          // a pin within this of the support error limit counts as at the lug's level
+lug_height = 65;            // option A reference only (plan view): one lug per side
 lug_thickness = 8;          // estimate: lug height
 part_clearance = 5;         // estimate: running clearance between drive parts
 guard_thickness = 2;        // estimate: sheet guard
@@ -73,6 +84,7 @@ width_clearance = 2;        // estimate: running clearance between two layers ac
 pin_bearing = 8;            // estimate: length of support pin under the lug, across the width
 guide_width = 8;            // estimate: vertical guide rail with its follower (option A only)
 bracket_width = 6;          // estimate: bracket from the bottom or top rail carrying a transfer shaft
+bracket_depth = 16;         // estimate: bracket bar along the depth, side view
 shaft_radius = 4;           // estimate: M8 shaft
 // Drive widths across the width, sprockets or pulleys included:
 // 08B-1: pin length 17.0 mm, 20.9 mm at the connecting link (S-74), the
@@ -84,7 +96,7 @@ transfer_drive = 0;         // index into drive_widths for the transfer loops (m
 // Option A2: two loops per side, lugs at two depths and two heights. The
 // front lug is the lower one and drives the bottom transfer; the back lug
 // is the upper one and drives the top transfer.
-a2_lug_front_x = 50;        // estimate (ADR-0026): front lug from the tray front
+a2_lug_front_x = 56;        // estimate (ADR-0026): front lug from the tray front
 a2_lug_low = 54;            // estimate: lower (front) lug above the tray bottom
 a2_lug_rise = 23;           // estimate: upper (back) lug above the lower one (diagonal hold)
 
@@ -110,7 +122,7 @@ loop_straight = (places_per_column - 1) * pitch;
 sprocket_teeth = (loop_length - 2 * loop_straight) / chain_pitch;   // links wrapped on the two half sprockets
 sprocket_diameter = chain_pitch / sin(180 / sprocket_teeth);        // pitch diameter
 sprocket_radius = sprocket_diameter / 2;
-lug_x = tray_depth / 2;     // support point measured from the tray front
+lug_x = tray_depth / 2;     // option A reference only (plan view)
 fork_half = fork_dog_spacing / 2;  // fork centre to each dog centre
 
 // Origins: x from the outer face of the closed front, backwards;
@@ -138,6 +150,10 @@ worktop_bottom_y = plinth_height + carcass_height;
 
 inner_width = carcass_width - 2 * board_thickness;
 a2_lug_back_x = tray_depth - a2_lug_front_x;
+// The lugs of one tray side, [x from the tray front, height of the lug
+// bottom above the tray bottom] (ADR-0026): lug 0 drives the bottom
+// transfer, lug 1 the top transfer; each rests on a pin of its own loop.
+lugs = [[a2_lug_front_x, a2_lug_low], [a2_lug_back_x, a2_lug_low + a2_lug_rise]];
 
 assert(gap >= 25, "K-05: the closing gap must be at least 25 mm");
 assert(pitch > gap + tray_wall, "the pitch leaves no room for a tray");
@@ -153,5 +169,5 @@ assert(front_clearance >= front_clearance_min, "front clearance below the assemb
 assert(back_gap >= gap, "K-05: back gap below 25 mm");
 assert(column_gap >= gap, "K-05: the stroke leaves less than the closing gap between the columns");
 assert(front_wall_height > tray_wall && front_wall_height < tray_height, "front wall height out of range");
-assert(lug_height >= sprocket_radius + chain_half_width + pin_radius - gap,
-       "the bottom sprocket would leave the usable height");
+assert(min([for (l = lugs) l[1]]) >= sprocket_radius + chain_half_width + pin_radius - gap,
+       "a bottom sprocket would leave the usable height");

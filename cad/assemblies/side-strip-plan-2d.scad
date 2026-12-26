@@ -50,17 +50,17 @@ module layer(z, c) { color(c) translate([0, 0, z * layer_step]) linear_extrude(l
 column_w = drive_widths[column_drive][1];
 transfer_w = drive_widths[transfer_drive][1];
 
-// Side-view geometry per option, shifted from the one-lug layout of
-// kinematics.scad: column loops follow the lugs; each transfer loop sits at
-// the lug it drives (option A: the one lug; A2: bottom loop at the lower
-// front lug, top loop at the upper back lug).
-function lug_depths(option) = option == "A" ? [lug_x] : [a2_lug_front_x, a2_lug_back_x];
-function column_loop_xs(option) = [for (l = lug_depths(option))
-  each [front_loop_cx + (l - lug_x), back_loop_cx + (l - lug_x)]];
-function driven(option) = option == "A" ? [[lug_x, lug_height], [lug_x, lug_height]]
-  : [[a2_lug_front_x, a2_lug_low], [a2_lug_back_x, a2_lug_low + a2_lug_rise]];
+// Side-view geometry per option, from kinematics.scad: column loops follow
+// the lugs; each transfer loop sits at the lug it drives (option A: the one
+// lug; A2: bottom loop at the lower front lug, top loop at the upper back lug).
+function option_lugs(option) = option == "A" ? [[lug_x, lug_height]] : lugs;
+function lug_depths(option) = [for (lg = option_lugs(option)) lg[0]];
+function column_loops_of(option) = [for (lg = option_lugs(option))   // [centre x, bottom y, top y]
+  each [[front_loop_cx(lg), loop_bottom_y(lg), loop_top_y(lg)], [back_loop_cx(lg), loop_bottom_y(lg), loop_top_y(lg)]]];
+function column_loop_xs(option) = [for (c = column_loops_of(option)) c[0]];
+function driven(option) = option == "A" ? [[lug_x, lug_height], [lug_x, lug_height]] : lugs;
 function transfer_sprockets(option) = let (d = driven(option))
-  [for (k = [0, 1]) let (c = (k == 0 ? bottom_transfer_c : top_transfer_c) + [d[k][0] - lug_x, d[k][1] - lug_height])
+  [for (k = [0, 1]) let (c = k == 0 ? bottom_transfer_c_for(d[0]) : top_transfer_c_for(d[1]))
    for (e = [-1, 1]) c + [e * transfer_straight / 2, 0]];
 
 // Transfer shafts: a transfer sprocket whose shaft would cross a column
@@ -69,8 +69,8 @@ function transfer_sprockets(option) = let (d = driven(option))
 // transfer layer.
 function stadium_distance(p, cx, y0, y1) = norm(p - [cx, min(max(p[1], y0), y1)]);  // to the loop's centre line
 function shaft_hits_column(p, option) =
-  max([for (cx = column_loop_xs(option))
-       let (yc = min(max(p[1], loop_bottom_y), loop_top_y), d = stadium_distance(p, cx, loop_bottom_y, loop_top_y))
+  max([for (cl = column_loops_of(option))
+       let (cx = cl[0], yc = min(max(p[1], cl[1]), cl[2]), d = stadium_distance(p, cx, cl[1], cl[2]))
        ((p[1] != yc && d < sprocket_radius + chain_half_width + shaft_radius)
         || abs(d - sprocket_radius) < chain_half_width + pin_radius + shaft_radius) ? 1 : 0]) == 1;
 function shafts_blocked(option) = [for (p = transfer_sprockets(option)) shaft_hits_column(p, option)];
@@ -109,8 +109,8 @@ echo("CHECK", "A2: height offset between the two lugs clears the other loop's pi
 // A2: each lug lies in the height range where the transfer loop that
 // drives it fits (the range of side-view-2d.scad: the bottom loop needs the
 // driven lug at least lug_low_limit up, the top loop at most lug_high_limit).
-lug_low_limit = lug_height - (bottom_transfer_c[1] - transfer_radius - dog_height - chain_half_width - bottom_y);
-lug_high_limit = lug_height + (top_y - (top_transfer_c[1] + transfer_radius + dog_height + chain_half_width));
+lug_low_limit = lugs[0][1] - (bottom_transfer_c[1] - transfer_radius - dog_height - chain_half_width - bottom_y);
+lug_high_limit = lugs[1][1] + (top_y - (top_transfer_c[1] + transfer_radius + dog_height + chain_half_width));
 a2_lug_high = a2_lug_low + a2_lug_rise;
 assert(a2_lug_low >= lug_low_limit && a2_lug_high <= lug_high_limit,
        str("A2: a lug leaves the range of its transfer loop (", a2_lug_low, ", ", a2_lug_high, " within ", lug_low_limit, " to ", lug_high_limit, ")"));
@@ -151,8 +151,7 @@ echo("INFO", "lugs reach across the gap and the inner layers to the pins:",
      gap + strip_needed("A") - shaft_plate - column_w - width_clearance, "mm (A),",
      gap + strip_needed("A2") - shaft_plate - column_w - width_clearance, "mm (A2): bending to check with the tray design");
 echo("INFO", "the lug paths cross the inner layers: guards there need slots along the lug paths (ADR-0023)");
-echo("INFO", "A2: the side-view model shows one lug; the second lug is checked here at rest and in height only:",
-     "its motion against the transfer pulleys and shafts needs the side view with two lugs");
+echo("INFO", "A2: the motion of both lugs against the pins, transfer loops and shaft brackets is checked in side-view-2d.scad");
 
 // --- Drawing: two panels, A above A2 ---
 function band_y(s, i) = i == 0 ? 0 : band_y(s, i - 1) + s[i - 1][1];
@@ -162,7 +161,7 @@ module band_parts(kind, y, w, option) {
     for (x = column_loop_xs(option)) layer(1, colour_chain) translate([x - sprocket_radius - chain_half_width, y]) square([2 * (sprocket_radius + chain_half_width), w]);
   }
   if (kind == "pins") {
-    for (x = [for (l = lug_depths(option)) each [front_strand_x + l - lug_x, back_strand_x + l - lug_x]]) layer(4.5, colour_pin) translate([x - pin_radius, y - width_clearance]) square([2 * pin_radius, w + width_clearance]);
+    for (x = [for (lg = option_lugs(option)) each [front_strand_x(lg), back_strand_x(lg)]]) layer(4.5, colour_pin) translate([x - pin_radius, y - width_clearance]) square([2 * pin_radius, w + width_clearance]);
   }
   if (kind == "transfer")
     for (p = [0, 2]) let (ts = transfer_sprockets(option))
@@ -190,7 +189,8 @@ module panel(option) {
   for (x0 = [front_column_x + fork_play, back_column_x - fork_play]) {
     layer(2, colour_tray) translate([x0, total + gap]) square([tray_depth, tray_wall]);
     for (l = lugs) layer(4, colour_lug)
-      translate([x0 + l - lug_length / 2, shaft_plate + column_w]) square([lug_length, total + gap - shaft_plate - column_w]);
+      translate([x0 + l - lug_length / 2, shaft_plate + column_w + width_clearance])
+        square([lug_length, total + gap - shaft_plate - column_w - width_clearance]);
   }
   layer(5, "black") translate([usable_front_x, total + gap + tray_wall + label_size])
     text(str("option ", option, ": strip ", total, " mm (framing ", strip_framing, "), tray width ", tray_width(option)), size = label_size * 1.3);

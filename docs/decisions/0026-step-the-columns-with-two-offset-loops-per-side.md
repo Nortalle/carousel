@@ -26,18 +26,18 @@ Each column of [ADR-0020](0020-use-counter-moving-columns-with-top-and-bottom-tr
 
 ## Decision outcome
 
-Chosen option: "A2: two offset loops per side, the tray held at two lugs", because two support points per side keep the tray level by construction, with no guide to open at the transfer places, and it is narrower than A, which needs a guide layer. Each tray has two lugs per side (positions are estimates): the front lug 50 mm behind the tray front and 54 mm above its bottom, which the bottom transfer drives; the back lug 50 mm before the tray back and 23 mm higher, which the top transfer drives ([ADR-0025](0025-transfer-trays-with-fork-dog-loops.md)). Each lug rests on a pin of its own loop. The two loops of a column are 118 mm apart in depth, so they share one width layer.
+Chosen option: "A2: two offset loops per side, the tray held at two lugs", because two support points per side keep the tray level by construction, with no guide to open at the transfer places, and it is narrower than A, which needs a guide layer. Each tray has two lugs per side (positions are estimates): the front lug 56 mm behind the tray front and 54 mm above its bottom, which the bottom transfer drives; the back lug 56 mm before the tray back and 23 mm higher, which the top transfer drives ([ADR-0025](0025-transfer-trays-with-fork-dog-loops.md)). Each lug rests on a pin of its own loop. The two loops of a column are 106 mm apart in depth, so they share one width layer.
 
 ### Consequences
 
 - Good, because the tray stays level with no guides, so nothing has to open or catch at the transfer places
 - Bad, because each side strip needs about 72 mm with 08B chains (ADR-0027), not the 20 mm of the framing: the tray width drops from 474 to about 370 mm, 23 % less volume for the same item height; items of about 130 mm instead of 100 mm would win it back. These framing figures change through [Q-04](../00-framing/scope.md#open-questions)
 - Bad, because 8 loops and 16 sprockets must stay in step, left and right
-- Bad, because the lug positions leave margins of only 1.6 to 2 mm in height, all from estimates (plan-view model)
+- Bad, because the lug positions leave margins of only 1.6 to 2 mm in height and 1.7 mm in depth for the bottom transfer loop, all from estimates (side-view and plan-view models)
 
 ### Confirmation
 
-The side-view model gets the second loop and lug and checks them against the transfer sprockets, dogs and shafts over the whole cycle; the plan-view model checks the strip once Q-04 sets its width; the mock-up of a column pair checks that left and right stay level (SC-05). If the side view shows a lug meeting a transfer part, this record is superseded.
+The side-view model with two lugs per side (2026-12-27) passes all its checks: each lug clears the other loops' pins, the transfer chains, sprockets and shaft brackets over the whole cycle, and an overhanging pin under a lug is at most 0.73 mm off. Still to confirm: what carries a tray during a transfer, when its lugs have left their pins (mechanism.md, open point); the plan-view model checks the strip once Q-04 sets its width; the mock-up of a column pair checks that left and right stay level (SC-05). If the side view shows a lug meeting a transfer part, this record is superseded.
 
 ## Pros and cons of the options
 

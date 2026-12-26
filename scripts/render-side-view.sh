@@ -33,7 +33,7 @@ while [ "$c" -lt "$cycles" ]; do
     phase=$(awk "BEGIN { printf \"%.4f\", $f / $frames_per_cycle }")
     name=$(printf "frame-%03d.png" "$n")
     # shellcheck disable=SC2086
-    openscad --hardwarnings -D "cycle=$c" -D "phase=$phase" -o "$out/$name" $view "$model"
+    openscad --hardwarnings -D "run_checks=false" -D "cycle=$c" -D "phase=$phase" -o "$out/$name" $view "$model"
     list="$list\"$name\","
     n=$((n + 1))
     f=$((f + 1))
@@ -45,7 +45,7 @@ flaps=""
 for a in 0 30 60 90 120 150 180; do
   name="flap-$a.png"
   # shellcheck disable=SC2086
-  openscad --hardwarnings -D "flap_angle=$a" -D "phase=0" -o "$out/$name" $view "$model"
+  openscad --hardwarnings -D "run_checks=false" -D "flap_angle=$a" -D "phase=0" -o "$out/$name" $view "$model"
   flaps="$flaps\"$name\","
 done
 
