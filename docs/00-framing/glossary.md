@@ -18,15 +18,19 @@ the synonyms listed in the notes.
 | Cut file          | A DXF or SVG file with the outline of one sheet part, for the CNC router or the laser cutter                 |                                                                             |
 | Cycle             | One step of the fixed sequence of a stepwise paternoster: the columns step, then both transfers move; it moves every tray one place round the circuit |  |
 | Design load       | The mass a tray must carry in normal use, set in the [framing](README.md#reference-fablab)                   | Avoid "capacity"                                                            |
-| Drawer-type front | A front panel that is not hinged and leaves the whole opening free when open                                 | See front                                                                   |
+| Drawer-type front | A front panel that is not hinged and leaves the whole opening free when open; no longer used ([D-14](scope.md#decisions))                                 | See front                                                                   |
 | Drive             | The parts that carry the user's motion at the handle to the columns and transfers, and sequence them | Settled in Step 2 ([Q-09](scope.md#open-questions)) |
 | Fablab            | A workshop open to the public with digital fabrication machines (CNC router, laser cutter, 3D printer)       | Reference fablab: the machine set the design assumes                        |
+| Fixed front | The part of the front below the flap; it does not open in use and comes off with tools for repair ([D-14](scope.md#decisions)) | |
+| Flap              | The transparent part of the front, at the top place, that hinges down to open the front opening ([D-14](scope.md#decisions)) | |
 | Frame             | The moving structure of a pull-out that carries its baskets                                                  | Not the carcass                                                             |
 | Front             | The visible panel that closes the cabinet opening                                                            |                                                                             |
 | Front opening     | The free area of the carcass behind the open front, where items are loaded and unloaded                      | Avoid "door opening"                                                        |
 | Full extension    | A runner that lets a drawer or pull-out come out by its whole depth                                          |                                                                             |
+| Guard | A fixed cover over a chain, belt or sprocket that keeps fingers out ([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md)) | |
 | Guide             | A fixed part that keeps a moving tray or part on its path                                                    |                                                                             |
 | Handle            | The part the user moves by hand to drive the mechanism                                                       | Crank or grip, settled in Step 2                                            |
+| Handle lock | The latch, moved by the flap, that stops the handle turning while the cabinet is open ([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md)) | |
 | Hanger | The part of a paternoster from which a tray hangs and pivots to stay level | |
 | Household         | The user who stores and takes items                                                                          | Avoid "end user", "customer"                                                |
 | Kerf              | The width of material a cut removes, set by the router bit diameter or the laser beam                        |                                                                             |
@@ -50,6 +54,7 @@ the synonyms listed in the notes.
 | Sheet part        | A made part cut from a stock sheet                                                                           |                                                                             |
 | Spike | The feasibility study after the framing: throwaway models, mock-ups and trials that test the riskiest assumptions | See `CLAUDE.md` |
 | Shelf             | A board of a commercial unit (for example a corner carousel); not used for this design                       |                                                                             |
+| Stay | A hinge or arm that limits and brakes the swing of the flap | |
 | Stock sheet | A sheet of material as sold, before cutting (for example 2440 × 1220 mm birch plywood) | Avoid "board" for it |
 | Tensioner | A part that keeps a belt or chain taut and lets it be adjusted or replaced | |
 | Transfer          | The parts that move one tray across between the front and back columns, at the top or at the bottom (a loop with dogs, or a carriage; settled in Step 2) |  |

@@ -36,7 +36,7 @@ Every figure is an estimate for the reference cabinet
 | F2 | Transfer one tray front to back at the bottom and one back to front at the top, at the same time | SC-01, SC-08, SC-09, SC-14, K-05, R-01 |
 | F3 | Sequence F1 and F2 from one handle, each locked while the other moves, in both directions, with a rest position at the end of each cycle | SC-01, SC-02, SC-03, K-01, D-12 |
 | F4 | Turn the handle with at most 20 N and hold every position, whatever the loads | SC-03, SC-04, SC-05, SC-06, K-01, K-03, K-18, R-24 |
-| F5 | Open the drawer-type front and bring the front tray within reach | SC-07, SC-15, SC-46, SC-48, SC-50, K-16, K-17, K-18, K-19, IN-04, Q-03, R-25 |
+| F5 | Open the front and bring the front tray within reach | SC-07, SC-15, SC-46, SC-48, SC-50, K-16, K-17, K-18, K-19, IN-04, Q-03, R-25 |
 | F6 | Keep fingers out of moving parts | SC-08, SC-39, SC-47, K-05, K-17, R-13 |
 
 ## F3 and F4 together: how many turns of the handle
@@ -168,13 +168,17 @@ friction of about 0.2 (24 N) needs rolling runners.
 | A. Front on short runners pulling the tray about 100 mm | The front and the tray move forward together | Few changes | The front stays in front of the tray, under the worktop: the opening is not free |
 | B. Lift-off or flap front | The front lifts up or off | Simple | R-25 stays open; room above for a flap |
 | C. Front on a carrier holding no tray (the framing's proposal) | The front slides out a little | Standard runners | The front still blocks the opening; R-25 open |
-| **D. The front top tray as a drawer** | At the front top place the tray rests on a frame on full-extension rolling runners, fixed to the front; pulling the front draws the tray fully out, about 280 mm, past the carcass | The tray is in front of the cabinet, open from above: answers Q-03 and R-25; drawer-type front as decided ([D-02](../00-framing/scope.md#decisions)) | The tray leaves the column pins and must come back exactly; an interlock so that the handle cannot turn while the front is open |
-| E. Drop-down front | The front hinges down at its bottom edge | Frees the opening | A hinged front, not drawer-type (D-02); R-25 open |
+| **D. The front top tray as a drawer** | At the front top place the tray rests on a frame on full-extension rolling runners, fixed to the front; pulling the front draws the tray fully out, about 280 mm, past the carcass | The tray is in front of the cabinet, open from above: answers Q-03 and R-25; drawer-type front as [D-02](../00-framing/scope.md#decisions) asked, replaced by D-14 | The tray leaves the column pins and must come back exactly; an interlock so that the handle cannot turn while the front is open |
+| E. Drop-down front | The front hinges down at its bottom edge | Frees the opening | A hinged front, not drawer-type (D-02, replaced by D-14); R-25 open |
 | F. Sliding or tambour front | The front slides sideways or rolls up | Frees the opening | Room beside or above; not a standard drawer front |
+| G. Opening worktop, fixed front | The worktop above the unit lifts on hinges with gas struts; trays are taken from above; the front is a fixed panel | No moving front; the top tray of both columns can be reached | The worktop must be cleared at each use; a worktop is usually one board over several cabinets (cutting, sealed joints, hinges): work on the kitchen, not in the fablab; a heavy lid to hold open; reaching down over a 900 mm edge from a seat exceeds the side reach over an obstruction of at most 865 mm in ADA §308.3.2 ([S-60](../00-framing/risks.md#sources), [K-19](../00-framing/README.md#success-criteria)); the top transfer loops lie under the hand and need guards from above; not drawer-type, so it would replace [D-02](../00-framing/scope.md#decisions) and [C-06](../00-framing/README.md#constraints) |
 
-**Recommendation: D.** Refuted if the runners and their frame do not fit within
-the top place and the 20 mm strips, or if the handover between the column pins
-and the frame jams on the mock-up.
+**Decided: a transparent drop-down flap at the top place, the rest of the
+front fixed** ([ADR-0024](../decisions/0024-open-the-top-place-with-a-transparent-drop-down-flap.md),
+a variant of E). The open flap hangs vertically against the fixed front.
+For the reach of R-25, the 2D model first reduces the clearance behind the
+front; if that is not enough, about 280 mm is accepted. D was the
+recommendation.
 
 ## F6: keeping fingers out
 
@@ -183,15 +187,20 @@ K-05 does not make a sprocket nip safe.
 
 | Option | For | Against |
 | --- | --- | --- |
-| **A. Fixed guards over every loop and sprocket, plus the front interlock (F5)** | Nothing moves while the opening is open; guards cover the rest | Guards take part of the strip |
-| B. Gaps and reach distances only | No extra parts | Nips at sprockets stay reachable with the front open |
+| **A. Fixed guards over every loop and sprocket, plus a handle lock while the cabinet is open (any F5 option)** | Nothing moves while the cabinet is open; guards are the second barrier | Guards take part of the strip |
+| B. Interlock only | Fewer parts | Nips exposed if the latch fails or a guard part is off |
+| C. Fixed guards only | No latch | Parts can move under a hand in the cabinet |
+| D. Gaps and reach distances only | No extra parts | Nips at sprockets stay reachable with the front open |
 
-**Recommendation: A.** Refuted if the guards do not fit in the strip.
+**Decided: A**
+([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md)):
+the handle lock works whatever the opening chosen in F5. Refuted if the
+guards do not fit in the strip.
 
 ## Next steps
 
-1. The maintainer chooses the F1, F2, F5 and F6 options (F3 and F4 are
-   decided) and confirms the K-01 value.
+1. The maintainer chooses the F1 and F2 options (F3 to F6 are decided) and
+   confirms the K-01 value.
 2. One ADR per chosen function; the framing changes go through Q-04.
 3. A 2D kinematic model in OpenSCAD of F1, F2 and F5 (the `openscad-modeling`
    skill is created just before it), with the checks listed above, before any

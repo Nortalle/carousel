@@ -1,15 +1,15 @@
 Feature: Use the front and the trays
   As a user of the kitchen cabinet,
-  I want to open the front and take out a tray,
+  I want to open the flap and take out a tray,
   so that I reach the items and can clean the trays.
 
   Traces to: IN-04, IN-06, K-06, R-21
 
   @SC-15 @manual
-  Scenario: The drawer-type front opens and closes
-    Given a prototype installed in a carcass with its front closed
-    When the user opens the front and closes it again
-    Then the front opening gives access to the front tray, and the closed front lines up with the carcass
+  Scenario: The front flap opens and closes
+    Given a prototype installed in a carcass with its top flap closed
+    When the user opens the flap and closes it again
+    Then the open flap gives access to the front top tray and rests on its stays, and the closed flap lines up with the fixed front
 
   @SC-16 @manual
   Scenario: A tray comes out and goes back without tools

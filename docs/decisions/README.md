@@ -34,6 +34,8 @@ Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
 | [0020](0020-use-counter-moving-columns-with-top-and-bottom-transfers.md) | Use a stepwise paternoster with counter-moving columns and top and bottom transfers | accepted |
 | [0021](0021-sequence-the-motions-with-a-selector-lever.md) | Sequence the motions with a selector lever | accepted |
 | [0022](0022-hold-the-column-load-with-a-self-locking-worm-gear.md) | Hold the column load with a self-locking worm gear | accepted |
+| [0023](0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md) | Guard the drive and lock the handle while the cabinet is open | accepted |
+| [0024](0024-open-the-top-place-with-a-transparent-drop-down-flap.md) | Open the top place with a transparent drop-down flap | accepted |
 
 ## Provisional choices
 

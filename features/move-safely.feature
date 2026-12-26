@@ -3,7 +3,7 @@ Feature: Move safely
   I want the moving parts to leave no gap that can trap a finger,
   so that operating the unit cannot pinch or crush a finger.
 
-  Traces to: IN-06, IN-12, IN-13, K-05, R-01, R-13
+  Traces to: IN-06, IN-12, IN-13, K-05, R-01, R-13, ADR-0023
 
   @SC-08 @automated
   Scenario Outline: Every closing gap stays wide enough during each motion
@@ -16,26 +16,26 @@ Feature: Move safely
       | reference | column step                      |
       | reference | top transfer                     |
       | reference | bottom transfer                  |
-      | reference | opening and closing of the front |
+      | reference | opening and closing of the flap |
       | reference | removal and refitting of a tray  |
       | reference | handle                           |
       | smallest  | column step                      |
       | smallest  | top transfer                     |
       | smallest  | bottom transfer                  |
-      | smallest  | opening and closing of the front |
+      | smallest  | opening and closing of the flap |
       | smallest  | removal and refitting of a tray  |
       | smallest  | handle                           |
       | largest   | column step                      |
       | largest   | top transfer                     |
       | largest   | bottom transfer                  |
-      | largest   | opening and closing of the front |
+      | largest   | opening and closing of the flap |
       | largest   | removal and refitting of a tray  |
       | largest   | handle                           |
 
   @SC-09 @automated
   Scenario Outline: No moving parts collide during each motion
     Given the model of the unit in the <cabinet> cabinet
-    When every motion of a whole cycle, the opening and closing of the front and the removal and refitting of a tray run through their travel
+    When every motion of a whole cycle, the opening and closing of the flap and the removal and refitting of a tray run through their travel
     Then at every sampled position no two parts intersect
 
     Examples:
@@ -59,6 +59,12 @@ Feature: Move safely
 
   @SC-39 @manual
   Scenario: The prototype's closing gaps pass a 25 mm gauge
-    Given a prototype installed in a carcass with the front open
+    Given a prototype installed in a carcass with the top flap open and the handle lock held released by the tester
     When a tester runs every motion slowly and offers a 25 mm gauge to each closing gap within reach
     Then the gauge passes every gap within reach without being clamped, as K-05 requires
+
+  @SC-51 @manual
+  Scenario: Nothing moves while the cabinet is open
+    Given a prototype installed in a carcass with the top flap open
+    When a tester applies 40 N at the handle grip in each direction, then pushes the tray at the front top place and each transfer, at the part that moves the tray, by hand
+    Then the handle does not turn and no tray, column or transfer moves, as ADR-0023 requires

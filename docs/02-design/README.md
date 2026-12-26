@@ -12,6 +12,8 @@ traced to the [scenarios](../01-scenarios/README.md).
 
 - F3 sequencing: selector lever ([ADR-0021](../decisions/0021-sequence-the-motions-with-a-selector-lever.md))
 - F4 holding: self-locking worm gear ([ADR-0022](../decisions/0022-hold-the-column-load-with-a-self-locking-worm-gear.md)); K-01 about 60 s ([D-13](../00-framing/scope.md#decisions), to confirm)
+- F5 front: fixed, with a transparent drop-down flap at the top place ([ADR-0024](../decisions/0024-open-the-top-place-with-a-transparent-drop-down-flap.md)); reach of R-25 settled by the 2D model
+- F6 guarding: fixed guards and a handle lock while the cabinet is open ([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md))
 
 ## Open choices
 
@@ -19,8 +21,6 @@ traced to the [scenarios](../01-scenarios/README.md).
 | --- | --- | --- |
 | F1: column step | Chain or belt loops with support pins and vertical guides ([Q-09](../00-framing/scope.md#open-questions)) | ADR, after the 2D model |
 | F2: transfers | Loop with pushing dogs | ADR, after the 2D model |
-| F5: front | The front top tray as a drawer on rolling runners, with an interlock ([Q-03](../00-framing/scope.md#open-questions)) | ADR |
-| F6: guarding | Fixed guards and the front interlock | ADR |
 
 Parts (`P-xx`), bought items (`H-xx`), parameters and assemblies get their
 documents once the functions are decided by ADRs.

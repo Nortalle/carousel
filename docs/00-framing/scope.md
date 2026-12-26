@@ -11,7 +11,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | IN-01 | Store items on trays carried by a hand-driven mechanism inside a base cabinet (mechanism: a stepwise paternoster with counter-moving columns, [D-08](#decisions), [ADR-0020](../decisions/0020-use-counter-moving-columns-with-top-and-bottom-transfers.md)) | [G-01](README.md#goals), [G-02](README.md#goals) |
 | IN-02 | Bring any tray to the front opening by hand                                                                   | [G-01](README.md#goals), [G-03](README.md#goals)       |
 | IN-03 | Hold a tray at the front opening without drifting while it is loaded or unloaded                              | [G-01](README.md#goals), [G-03](README.md#goals)       |
-| IN-04 | Open and close the drawer-type front                                                                          | [G-01](README.md#goals)             |
+| IN-04 | Open and close the front flap ([D-14](#decisions))                                                                          | [G-01](README.md#goals)             |
 | IN-05 | Load and unload a tray at the front opening                                                                   | [G-01](README.md#goals)             |
 | IN-06 | Remove a tray without tools to clean it, and put it back                                                      | [G-03](README.md#goals)             |
 | IN-07 | Build the unit from the published files: one cut file per sheet part, print files, a bill of materials with at least one alternative per bought item, and illustrated step-by-step assembly instructions in the style of Instructables | [G-04](README.md#goals), [G-07](README.md#goals), [G-08](README.md#goals) |
@@ -36,7 +36,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | OUT-05 | Cabinets with a sink, a trap or pipes                                        | Excluded by the maintainer ([D-01](#decisions))                                                  |
 | OUT-06 | A drawer or storage in the plinth                                            | Excluded by the maintainer ([D-01](#decisions))                                                  |
 | OUT-07 | Building the carcass itself                                                  | The unit goes into an existing or bought standard carcass                                       |
-| OUT-08 | Hinged doors                                                                 | The front is drawer-type ([D-02](#decisions))                                                    |
+| OUT-08 | Hinged doors over the whole front | The front is fixed except the top flap ([D-14](#decisions)) |
 | OUT-09 | Laboratory testing against EN 14749 or EN 15338                              | No test lab; the manual protocol ([IN-13](#in-scope)) borrows their test ideas instead           |
 | OUT-10 | Storing unpackaged food directly on the trays                                | No food-contact certification of materials; items are stored packaged or in containers          |
 | OUT-11 | Imperial fasteners | Fasteners are metric only ([D-07](#decisions)); imperial sheet sizes fit through parameters anyway |
@@ -62,7 +62,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | ID   | Decision                                                                                                    | Date       | Recorded in                                                                 |
 | ---- | ----------------------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------- |
 | D-01 | The target is a standard base cabinet, every dimension a parameter, starting from a 600 mm wide cabinet, with no plinth drawer, sink trap or pipe | 2026-12-25 | [C-06](README.md#constraints), [Target cabinet](README.md#target-cabinet) |
-| D-02 | The front is drawer-type rather than a hinged door                                                          | 2026-12-25 | [C-06](README.md#constraints), [OUT-08](#out-of-scope)                       |
+| D-02 | The front is drawer-type rather than a hinged door (replaced by D-14)                                                          | 2026-12-25 | [C-06](README.md#constraints), [OUT-08](#out-of-scope)                       |
 | D-03 | The skeleton devcontainer installs no OpenSCAD; the spike chooses the version and how it is installed       | 2026-12-25 | [ADR-0010](../decisions/0010-model-the-design-in-openscad.md)                |
 | D-04 | Scenarios are written in Gherkin                                                                            | 2026-12-25 | [ADR-0013](../decisions/0013-write-scenarios-in-gherkin.md)                  |
 | D-05 | The repository is public on GitHub, as `Nortalle/carousel`                                                  | 2026-12-25 | [ADR-0012](../decisions/0012-host-the-repository-on-github.md)               |
@@ -74,6 +74,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | D-11 | OpenSCAD 2026.11-RC1 from the release AppImage, and `openscad --hardwarnings` as the model gate without sca2d (answer to Q-08 except the editor and preview checks) | 2026-12-26 | [ADR-0018](../decisions/0018-install-openscad-2026-11-from-the-release-appimage.md), [ADR-0019](../decisions/0019-gate-models-on-openscad-warnings-without-sca2d.md) |
 | D-12 | The drive runs in both directions; a brake or lock against the columns' imbalance ([R-24](risks.md#register)) must allow both | 2026-12-26 | [SC-02](../01-scenarios/README.md#scenarios) |
 | D-13 | Bringing any tray forward may take longer than 10 s, so that the handle force stays at 20 N with uneven loads: the phases are chosen with a selector lever ([ADR-0021](../decisions/0021-sequence-the-motions-with-a-selector-lever.md)) and the columns are held by a self-locking worm gear ([ADR-0022](../decisions/0022-hold-the-column-load-with-a-self-locking-worm-gear.md)); [K-01](README.md#success-criteria) becomes about 60 s (estimate, Q-04) | 2026-12-26 | [Time budget](../02-design/mechanism.md#time-budget) |
+| D-14 | The front is fixed except a transparent flap at the top place that hinges down ([ADR-0024](../decisions/0024-open-the-top-place-with-a-transparent-drop-down-flap.md)); replaces D-02 | 2026-12-26 | [Mechanism F5](../02-design/mechanism.md#f5-front-and-front-tray) |
 
 ## Open questions
 
@@ -81,7 +82,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------- | ------------- |
 | Q-01 | Answered on 2026-12-26: see [D-08](#decisions) | — | — | — |
 | Q-02 | Answered on 2026-12-26: see [D-09](#decisions) | — | — | — |
-| Q-03 | How does a drawer-type front work with the chosen mechanism? Proposal: the front is fixed to a short carrier on runners that holds no tray, or it lifts off; settle it in Step 2 | Maintainer | Before Step 2 | No |
+| Q-03 | How does the front work with the chosen mechanism? Answered by [D-14](#decisions): a transparent drop-down flap at the top place that hangs vertically when open; the reach of [R-25](risks.md#register) is settled by the 2D model (less clearance, else about 280 mm) | Maintainer | Step 2 | No |
 | Q-04 | Are the estimated values right: design load 10 kg per tray and 60 kg in total, 20 N handle force, 2 stock sheets, 300 EUR? The closing gap (25 mm) and the usable-volume target (28 %) are answered by [D-10](#decisions). A handle force above 22.2 N would give up [G-09](README.md#goals) ([K-18](README.md#success-criteria)); the 255 mm of K-19 and the plinth of AS-07 are estimates too. K-01 is raised to about 60 s by [D-13](#decisions), to confirm. Proposal: keep these values until the design | Maintainer | Before Step 2 | No |
 | Q-05 | Which fablab is the reference: machines, working areas, router bits, stock sheets? Proposal: the Fab Foundation inventory values in the [README](README.md#reference-fablab) until the maintainer names one | Maintainer | Before Step 2 | No |
 | Q-06 | Apply for OSHWA certification at the first release? Proposal: yes; the chosen licences are on OSHWA's recommended lists ([ADR-0014](../decisions/0014-license-the-hardware-design-under-cern-ohl-s-2-0.md)) | Maintainer | Before the first release | No |

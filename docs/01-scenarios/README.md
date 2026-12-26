@@ -40,7 +40,7 @@ Scenarios that depend on size use three cabinets of the [range](../00-framing/RE
 | SC-12 | A tray carries the design load without permanent deformation | [store-items.feature](../../features/store-items.feature) | `@manual` | K-04 | Manual protocol on a prototype |
 | SC-13 | The mechanism runs with every tray loaded | [store-items.feature](../../features/store-items.feature) | `@manual` | K-04, IN-01 | Manual protocol on a prototype |
 | SC-14 | A loaded tray stays in place when bumped or pulled | [store-items.feature](../../features/store-items.feature) | `@manual` | IN-03, R-14 | Manual protocol on a prototype |
-| SC-15 | The drawer-type front opens and closes | [use-the-front-and-the-trays.feature](../../features/use-the-front-and-the-trays.feature) | `@manual` | IN-04, R-21 | Manual protocol on a prototype |
+| SC-15 | The front flap opens and closes | [use-the-front-and-the-trays.feature](../../features/use-the-front-and-the-trays.feature) | `@manual` | IN-04, R-21 | Manual protocol on a prototype |
 | SC-16 | A tray comes out and goes back without tools | [use-the-front-and-the-trays.feature](../../features/use-the-front-and-the-trays.feature) | `@manual` | K-06, IN-06 | Manual protocol on a prototype |
 | SC-17 | Every sheet part has its cut file | [build-the-unit.feature](../../features/build-the-unit.feature) | `@automated` | IN-07, IN-12 | CI check |
 | SC-18 | The sheet parts nest on few stock sheets | [build-the-unit.feature](../../features/build-the-unit.feature) | `@automated` | K-11 | CI check |
@@ -73,11 +73,12 @@ Scenarios that depend on size use three cabinets of the [range](../00-framing/RE
 | SC-45 | The front tray and the handle are within seated reach | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@automated` | K-16, IN-16 | CI check |
 | SC-46 | The front tray is shallow enough for a side reach | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@automated` | K-19, IN-16, R-25 | CI check |
 | SC-47 | The handle works with a closed fist | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@manual` | K-17, IN-16, R-26 | Manual protocol on a prototype |
-| SC-48 | The front opens with a low force | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@manual` | K-18, IN-16 | Manual protocol on a prototype |
+| SC-48 | The flap opens with a low force | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@manual` | K-18, IN-16 | Manual protocol on a prototype |
 | SC-49 | A seated user brings a tray forward, loads, unloads and removes it from the side | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@manual` | IN-16, K-06 | Manual protocol on a prototype |
-| SC-50 | The front works with a closed fist | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@manual` | K-17, IN-16 | Manual protocol on a prototype |
+| SC-50 | The flap works with a closed fist | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@manual` | K-17, IN-16 | Manual protocol on a prototype |
+| SC-51 | Nothing moves while the cabinet is open | [move-safely.feature](../../features/move-safely.feature) | `@manual` | IN-03, R-13 | Manual protocol on a prototype |
 
-50 scenarios: 29 automated, 21 manual. IDs follow the order in which scenarios were written, not the file order; they are never renumbered.
+51 scenarios: 29 automated, 22 manual. IDs follow the order in which scenarios were written, not the file order; they are never renumbered.
 
 Size-dependent automated scenarios, run by SC-26 for each of the three cabinets: SC-08, SC-09, SC-17, SC-30, SC-38, SC-44, SC-45 and SC-46. SC-11 checks the reference cabinet only, on which K-02 is defined; SC-27 and SC-37 vary their own parameter from the reference cabinet.
 
@@ -108,7 +109,7 @@ Every success criterion and in-scope capability of the framing, with the scenari
 | K-19 | SC-46 | |
 | IN-01 | SC-13 | SC-13 checks the whole mechanism loaded; every scenario uses it |
 | IN-02 | SC-01, SC-02, SC-03, SC-04, SC-05, SC-36 |  |
-| IN-03 | SC-06, SC-14 |  |
+| IN-03 | SC-06, SC-14, SC-51 |  |
 | IN-04 | SC-15 |  |
 | IN-05 | SC-07 |  |
 | IN-06 | SC-08, SC-16 |  |
@@ -123,12 +124,12 @@ Every success criterion and in-scope capability of the framing, with the scenari
 | IN-15 | SC-34, SC-35, SC-43 |  |
 | IN-16 | SC-45, SC-46, SC-47, SC-48, SC-49, SC-50 | |
 
-Risks whose mitigation is a check: R-01 (SC-09, SC-10); R-03 (SC-04); R-11 (SC-41); R-12 (SC-27); R-13 (SC-08, SC-39); R-14 (SC-14); R-15 (SC-42); R-19 (SC-43); R-21 (SC-15); R-22 (SC-19); R-24 (SC-05, SC-06); R-25 (SC-46); R-26 (SC-47, SC-50).
+Risks whose mitigation is a check: R-01 (SC-09, SC-10); R-03 (SC-04); R-11 (SC-41); R-12 (SC-27); R-13 (SC-08, SC-39, SC-51); R-14 (SC-14); R-15 (SC-42); R-19 (SC-43); R-21 (SC-15); R-22 (SC-19); R-24 (SC-05, SC-06); R-25 (SC-46); R-26 (SC-47, SC-50).
 
 ## Open points
 
 - Step 2 sets, as parameters: the reach zone of SC-08 ([R-13](../00-framing/risks.md#register)), the clearance of SC-27, and the material limits of SC-40.
 - Step 3 (test strategy) sets the sampling of positions in SC-08 and SC-09, the nesting tool of SC-18, the tolerance of SC-41, and the protocol values of the manual scenarios: number of cycles (SC-10), load time (SC-12, SC-42), pull and push forces (SC-14).
-- Accessibility: Step 2 makes the plinth height of [AS-07](../00-framing/scope.md#assumptions) a check parameter; SC-46 fails on the current concept until [R-25](../00-framing/risks.md#register) is resolved (about 265 mm against the 255 mm of K-19); Step 3 sets the item of SC-49.
-- How the drawer-type front works with the trays ([Q-03](../00-framing/scope.md#open-questions)) is settled in Step 2; SC-15 checks the result.
+- Accessibility: Step 2 makes the plinth height of [AS-07](../00-framing/scope.md#assumptions) a check parameter; SC-46 fails on the current concept until [R-25](../00-framing/risks.md#register) is resolved (about 276 mm against the 255 mm of K-19; the 2D model first reduces the clearance behind the front, else about 280 mm is accepted); Step 3 sets the item of SC-49.
+- The front is fixed with a top flap ([D-14](../00-framing/scope.md#decisions)); SC-15 checks it. The reach of R-25 is still open ([Q-03](../00-framing/scope.md#open-questions)).
 - The drive runs in both directions: the maintainer decided it on 2026-12-26 (D-12); SC-02 checks it, and the load and jamming scenarios run in each direction.

@@ -21,6 +21,6 @@ Feature: Hold a tray at the front
 
   @SC-07 @manual
   Scenario: A tray at the front opening can be loaded and unloaded
-    Given a prototype with an empty tray at the front opening and the front open
+    Given a prototype with an empty tray at the front opening and the flap open
     When the user puts kitchen goods of the design load of K-04 on it and takes them off
     Then every item goes on and comes off through the front opening without touching the carcass

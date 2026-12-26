@@ -45,10 +45,10 @@ Feature: Use the unit seated
       | the design load of K-04 on every tray            | seated user |
 
   @SC-50 @manual
-  Scenario Outline: The front works with a closed fist
+  Scenario Outline: The flap works with a closed fist
     Given a prototype with the tray at the front opening at the design load of K-04
-    When the <operator> opens and closes the front with one closed fist, without grasping, pinching or twisting the wrist
-    Then the front opens and closes fully, as K-17 requires
+    When the <operator> opens and closes the flap with one closed fist, without grasping, pinching or twisting the wrist
+    Then the flap opens and closes fully, as K-17 requires
 
     Examples:
       | operator    |
@@ -56,16 +56,16 @@ Feature: Use the unit seated
       | seated user |
 
   @SC-48 @manual
-  Scenario: The front opens with a low force
+  Scenario: The flap opens with a low force
     Given a prototype with its front closed and the tray at the front opening at the design load of K-04
-    When a tester opens and then closes the front, pulling or pushing with a force gauge
+    When a tester opens and then closes the flap, pulling or pushing with a force gauge
     Then the peak force is at most the 22.2 N of K-18
 
   @SC-49 @manual
   Scenario Outline: A seated user brings a tray forward, loads, unloads and removes it from the side
     Given a prototype installed in a carcass whose bottom is <plinth> mm above the floor
     And a seated user in a wheelchair parked parallel to the cabinet front
-    When the seated user opens the front, brings the tray farthest from the front opening forward, puts the item set by the manual protocol at the back of that tray, takes it out again, then removes the tray and puts it back
+    When the seated user opens the flap, brings the tray farthest from the front opening forward, puts the item set by the manual protocol at the back of that tray, takes it out again, then removes the tray and puts it back
     Then the seated user does all of it with one hand from the wheelchair
 
     Examples:

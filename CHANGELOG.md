@@ -36,6 +36,9 @@ question (Q-07 in `docs/00-framing/scope.md`).
   in the glossary.
 - K-01 raised to about 60 s, to confirm (D-13); ADR-0021 (selector lever) and
   ADR-0022 (self-locking worm gear) accepted; risks R-27 and R-28.
+- ADR-0023 (guards and handle lock) and ADR-0024 (transparent drop-down flap
+  at the top place, D-14 replacing D-02) accepted; opening worktop added as
+  front option G; scenario SC-51.
 - Step 2: `docs/02-design/mechanism.md` with functions F1 to F6, their
   options and recommendations, and its reviewer report; the
   architecture-and-adr skill covers design documents.

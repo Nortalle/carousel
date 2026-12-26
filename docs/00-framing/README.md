@@ -79,7 +79,7 @@ Values marked "estimate" are proposals to confirm ([Q-04](scope.md#open-question
 | C-03 | Parts are made in a fablab with its common machines, from standard sheet material                           | Maintainer brief                |
 | C-04 | Standard metric screws and standard materials only; repairability takes priority | Maintainer brief, [D-07](scope.md#decisions) |
 | C-05 | Removed: hand drive is part of the carousel hypothesis only; see [Q-10](scope.md#open-questions)              | —                               |
-| C-06 | The unit fits a standard kitchen base cabinet behind a drawer-type front, with no plinth drawer, sink trap or pipe to work around | [D-01](scope.md#decisions), [D-02](scope.md#decisions) |
+| C-06 | The unit fits a standard kitchen base cabinet behind its front (fixed, with a top flap, [D-14](scope.md#decisions)), with no plinth drawer, sink trap or pipe to work around | [D-01](scope.md#decisions), [D-14](scope.md#decisions) |
 | C-07 | Development happens in the devcontainer, with a VS Code extension for OpenSCAD ([ADR-0002](../decisions/0002-use-a-devcontainer-as-the-reference-environment.md)); which extension stays provisional until the spike ([ADR-0004](../decisions/0004-use-the-openscad-language-support-extension.md), proposed; [Q-08](scope.md#open-questions)) | Maintainer brief |
 | C-08 | The project site is published on GitHub Pages ([ADR-0011](../decisions/0011-publish-the-project-site-on-github-pages.md)) | Maintainer brief |
 | C-09 | Static checks and automated tests are used wherever feasible                                                | Maintainer brief                |
@@ -99,7 +99,7 @@ Reference cabinet, from which every dimension becomes a parameter in Step 2:
 | Usable inner depth    | 520 mm          | Estimate: carcass depth minus back panel and front clearance                                              |
 | Carcass height        | 720 mm          | Nobilia standard base cabinet ([S-03](risks.md#sources))                                                               |
 | Usable inner height   | 684 mm          | Estimate: 720 mm minus an 18 mm bottom and an 18 mm top rail                                              |
-| Opening width         | 564 mm          | Equal to the inner width: a drawer-type front has no hinge in the opening ([D-02](scope.md#decisions))    |
+| Opening width         | 564 mm          | Equal to the inner width: the top flap spans the whole inner width ([D-14](scope.md#decisions))    |
 
 Inner volume of the reference cabinet: 564 × 520 × 684 mm ≈ 0.201 m³
 (estimate, from the estimated depth and height).
@@ -112,7 +112,7 @@ Range the design must adapt to, each one a future parameter:
 | Side panel thickness | 16 to 19 mm              | Nobilia 16 or 19 mm, IKEA 18 mm ([S-01](risks.md#sources), [S-03](risks.md#sources))                           |
 | Carcass depth        | 460 to 590 mm            | Nobilia 560 mm (460 mm option), IKEA METOD 590 mm ([S-01](risks.md#sources), [S-03](risks.md#sources))         |
 | Carcass height       | 720 to 800 mm            | Nobilia 720 mm, Schüller 715 and 780 mm, IKEA METOD 800 mm ([S-01](risks.md#sources), [S-03](risks.md#sources), [S-04](risks.md#sources)) |
-| Front                | Drawer-type, any height  | [D-02](scope.md#decisions)                                                     |
+| Front                | Fixed, with a transparent drop-down flap one place high; front thickness a parameter (16–19 mm) | [D-14](scope.md#decisions) |
 
 The usable depth and height follow from these with the clearances set in
 Step 2.
