@@ -87,6 +87,8 @@ models and assemblies follow once the choices are made.
 - A check must be able to fail: the producer breaks one input on purpose
   (`-D`) and sees the assert fire, then records the command in the header.
 - The gate is `openscad --hardwarnings` (ADR-0019): any warning fails.
+- OpenSCAD 2026.11-RC1 exits 0 when an `assert()` fails: a gate or script
+  must also fail when the output holds a line starting with `ERROR`.
 
 ### 5. Rendering
 
@@ -128,7 +130,8 @@ mark the others "n/a".
 
 ### Blocking
 
-1. B1 Every file renders with `--hardwarnings`, with no warning or error.
+1. B1 Every file renders with `--hardwarnings`, with no warning and no `ERROR` line
+   (the exit status alone does not show a failed assert).
 2. B2 Every check the model claims runs and passes, and the log lists it.
 3. B3 At least one check was shown to fail when its input is broken (the
    reviewer repeats one such run).

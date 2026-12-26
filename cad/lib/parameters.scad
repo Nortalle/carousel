@@ -1,0 +1,106 @@
+// Shared parameters of Carousel, in millimetres and degrees.
+// Each input cites its source; "estimate" marks a value to confirm.
+// Derived values are computed here, never typed elsewhere.
+// Traces to: docs/00-framing/README.md (target cabinet), D-08, D-10,
+// ADR-0020, ADR-0023, ADR-0024, K-05, K-19, R-25.
+
+// --- Cabinet (reference cabinet of the framing) ---
+carcass_depth = 560;        // Nobilia standard base cabinet (S-03)
+carcass_height = 720;       // Nobilia standard base cabinet (S-03)
+board_thickness = 18;       // IKEA METOD 18 mm particleboard (S-01); bottom and top rails
+back_allowance = 20;        // estimate: back panel and its clearance
+plinth_height = 120;        // estimate within 100-150 mm (AS-07)
+worktop_thickness = 40;     // estimate, drawn only
+worktop_overhang = 20;      // estimate, worktop edge in front of the front face
+plinth_setback = 60;        // estimate, drawn only
+
+// --- Front (D-14, ADR-0024) ---
+front_thickness = 18;       // estimate within the framing range 16-19 mm
+front_clearance = 3;        // maintainer 2026-12-26 (R-25): reduced from 20 mm to the assembly tolerance
+front_clearance_min = 3;    // estimate: assembly tolerance, no hardware behind the front
+front_top_gap = 3;          // estimate: flap top to worktop underside
+flap_joint = 3;             // estimate: joint between the flap and the fixed front
+
+// --- Safety and reach ---
+gap = 25;                   // K-05 closing gap, D-10 everywhere
+reach_limit = 255;          // K-19 (ADA 308.3.1 obstruction depth, S-60)
+k16_low = 380;              // K-16 operable range, low end (ADA 308, S-60)
+k16_high = 1200;            // K-16 operable range, high end (Merkblatt 016, S-61)
+hand_allowance = 20;        // estimate: room for fingers above an item lifted over the front wall
+
+// --- Mechanism (D-08, ADR-0020) ---
+places_per_column = 4;      // D-08
+tray_count = 6;             // D-08
+tray_wall = 9;              // T-19 tray wall and floor
+front_wall_height = 40;     // maintainer 2026-12-26: low front wall, from the tray bottom (estimate to test)
+carrier_allowance = 30;     // T-19 room per place for carriers (estimate)
+
+// --- Column loops, function F1-A (chain loops with support pins) ---
+pins_per_loop = 7;          // gives the 52.5 mm sprocket of the mechanism document
+chain_half_width = 6;       // estimate: half the plate height of an ISO 606 08B chain (S-56)
+pin_radius = 4;             // estimate: support pin
+lug_height = 65;            // estimate: support point above the tray bottom, chosen so both
+                            // transfer loops fit (range printed by side-view-2d.scad)
+lug_length = 30;            // estimate: lug length along the depth
+lug_thickness = 8;          // estimate: lug height
+part_clearance = 5;         // estimate: running clearance between drive parts
+guard_thickness = 2;        // estimate: sheet guard
+
+// --- Transfer loops, function F2-A (loop with forks of two dogs, ADR-0025) ---
+dog_height = 25;            // estimate: dog height above the loop's strand
+dog_length = 10;            // estimate: each dog of a fork
+dog_engagement_min = 6;     // estimate: height over which a dog bears on the lug
+fork_play = 2;              // estimate: clearance between the lug and each dog of a fork
+transfer_sprocket_diameter = 30; // estimate
+
+// --- Derived ---
+usable_height = carcass_height - 2 * board_thickness;
+usable_depth = carcass_depth - back_allowance - front_clearance;
+pitch = (usable_height - gap) / places_per_column;
+tray_height = pitch - gap;
+tray_depth = 218;           // D-15 (maintainer 2026-12-26): the reach of K-19 is 255 mm
+back_gap = usable_depth - 2 * tray_depth - 2 * gap;
+// A fork leaves its lug against the pushing dog, so a tray in the front
+// column always sits fork_play behind its loaded strand's reference and a
+// tray in the back column fork_play in front of it, in both directions.
+// The column spacing (stroke of a fork) adds both offsets.
+stroke = tray_depth + gap + 2 * fork_play;
+item_height = tray_height - tray_wall - carrier_allowance;
+loop_length = pins_per_loop * pitch;
+loop_straight = (places_per_column - 1) * pitch;
+sprocket_diameter = (loop_length - 2 * loop_straight) / PI;
+sprocket_radius = sprocket_diameter / 2;
+lug_x = tray_depth / 2;     // support point measured from the tray front
+fork_half = lug_length / 2 + fork_play + dog_length / 2;  // fork centre to each dog centre
+
+// Origins: x from the outer face of the closed front, backwards;
+// y from the floor, upwards.
+bottom_y = plinth_height + board_thickness;       // usable bottom
+top_y = bottom_y + usable_height;                 // usable top
+front_inner_x = front_thickness;
+usable_front_x = front_inner_x + front_clearance;
+usable_back_x = usable_front_x + usable_depth;   // the back gap ends here
+front_column_x = usable_front_x + gap - fork_play;  // reference of the front column: trays sit fork_play behind it
+back_column_x = front_column_x + stroke;            // reference of the back column: trays sit fork_play in front of it
+
+function place_bottom(i) = bottom_y + gap + i * pitch;
+
+// Reach of R-25: from the front face to the inner back wall of the tray
+// at the front top place.
+reach = front_column_x + fork_play + tray_depth - tray_wall;
+
+// Flap: from the tray bottom of the top place to the worktop gap.
+flap_bottom_y = place_bottom(places_per_column - 1);
+flap_top_y = plinth_height + carcass_height - front_top_gap;
+flap_height = flap_top_y - flap_bottom_y;
+worktop_bottom_y = plinth_height + carcass_height;
+
+assert(gap >= 25, "K-05: the closing gap must be at least 25 mm");
+assert(pitch > gap + tray_wall, "the pitch leaves no room for a tray");
+assert(item_height > 0, "no item height left");
+assert(tray_depth > 2 * sprocket_diameter, "the tray is too shallow for the loops");
+assert(front_clearance >= front_clearance_min, "front clearance below the assembly tolerance");
+assert(back_gap >= gap, "K-05: back gap below 25 mm");
+assert(front_wall_height > tray_wall && front_wall_height < tray_height, "front wall height out of range");
+assert(lug_height >= sprocket_radius + chain_half_width + pin_radius - gap,
+       "the bottom sprocket would leave the usable height");

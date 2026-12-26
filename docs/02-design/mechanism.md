@@ -18,9 +18,9 @@ Every figure is an estimate for the reference cabinet
 | Figure | Value | Inputs and formula |
 | --- | --- | --- |
 | Place pitch `p` | 165 mm (164.75) | (684 mm usable height − 25 mm gap) / 4 places |
-| Tray outer depth | 222 mm (222.5) | (520 mm usable depth − 3 × 25 mm gaps) / 2 columns |
+| Tray outer depth | 218 mm | [D-15](../00-framing/scope.md#decisions): the reach of K-19; was 222.5 mm, (537 mm usable depth with a 3 mm front clearance − 3 × 25 mm gaps) / 2; the depth left over goes to a 51 mm gap behind the back column |
 | Tray outer width | 474 mm | 564 mm − 2 × (20 mm drive strip + 25 mm gap) |
-| Column spacing (transfer stroke) | 247 mm | 222 mm tray + 25 mm gap |
+| Column spacing (transfer stroke) | 247 mm | 218 mm tray + 25 mm gap + 2 × 2 mm fork play (side-view model) |
 | Column step | 165 mm | one pitch `p` |
 | Item height per tray | 101 mm | `p` − 25 mm gap − 9 mm tray floor − 30 mm left for carriers |
 | Worst imbalance in one step | 294 N | 3 trays × 10 kg design load ([K-04](../00-framing/README.md#success-criteria)) × 9.81 m/s², one column loaded and the other empty ([SC-05](../01-scenarios/README.md#scenarios), [R-24](../00-framing/risks.md#register)); tray weights cancel |
@@ -142,18 +142,57 @@ model. Refuted if one of these checks fails:
 
 ## F2: transfers
 
-Criteria: stroke 247 mm, room above the top place and below the bottom place,
+Criteria: one stroke (247 mm in the working figures, 243 mm with the 218 mm
+trays of [D-15](../00-framing/scope.md#decisions)), room above the top place and below the bottom place,
 both directions, no collision with the column pins.
 
 | Option | How it works | For | Against |
 | --- | --- | --- | --- |
-| **A. Loop with pushing dogs** | At the bottom and top places, a loop running front to back carries dogs that push the tray across fixed rails; one dog per cycle, so dog spacing equals the loop travel per cycle | One direction all the time, no empty return; reverses with the handle | A dog comes round between cycles without hitting the next tray; loop room |
+| **A. Loop with forks of two dogs** | At the bottom and top places, a loop carries forks of two dogs that straddle the tray lug; one fork per cycle, forks one stroke apart | Both directions, no empty return | Width layers in the side strips (plan view); loop room |
+| A1. Loop with single pushing dogs | As A, with one dog pushing one face of the lug | Simpler | Cannot run backwards (D-12) |
 | B. Reciprocating carriage | A carriage on rails, driven by a crank-slider, pushes the tray across, then returns empty | One pushing part | Return stroke, passes beside or under the tray |
 | C. Rack and pinion | A pinion drives a rack carrying a pusher | Exact stroke | Return stroke, rack length 247 mm or more |
 | D. Swinging arm | An arm pivots and sweeps the tray across | Few parts | Arc length and room; force varies along the stroke |
+| E. Driven rollers | Rubber rollers under the trays at the top and bottom places, driven by a belt | Least height | The tray may slip; set aside by the maintainer |
 
-**Recommendation: A**, same parts family as F1, in the same 2D model. Refuted
-if the dog's return path does not fit in the height budget.
+**Decided: A** ([ADR-0025](../decisions/0025-transfer-trays-with-fork-dog-loops.md)),
+fallback D. The side-view model confirms it in the side view; the plan view
+checks the width layers.
+
+## Side-view model results
+
+The 2D kinematic model [side-view-2d.scad](../../cad/assemblies/side-view-2d.scad)
+(rendered by `scripts/render-side-view.sh`; review
+[02-openscad-modeling-side-view-2d](../reviews/02-openscad-modeling-side-view-2d.md))
+checks, with the estimates of `cad/lib/parameters.scad`:
+
+- K-05: trays keep 25 mm from each other and from the carcass and front over
+  the whole cycle; SC-01: every tray reaches the front top place once in six
+  cycles.
+- F1: the column loops fit the usable height and depth, and each lies on the
+  far side of its loaded strand, so a lug moving across never crosses a loop.
+- F2: both transfer loops fit when the lug sits 53 to 79 mm above the tray
+  bottom (65 mm chosen); each fork holds its lug on both sides. With 2 mm of
+  play on each side of the lug (estimate), a transfer starts with 4 mm of lost
+  motion and trays rest 2 mm off their column reference, the same way round
+  in both directions; a lug enters and leaves its fork sliding along a dog,
+  so the dogs need lead-in chamfers. The tray side walls stand full height
+  from about 19 mm behind the tray front, so the forks of the top loop stay
+  behind them at the front top place (ADR-0023).
+- K-16: the front top tray floor is at about 666 mm. K-19: with a 3 mm front
+  clearance and 218 mm trays the reach is 255 mm
+  ([D-15](../00-framing/scope.md#decisions), R-25). SC-07: with a 40 mm front
+  wall, an item lifts over it with about 4 mm to spare.
+- F5: the flap swings under the worktop with about 2 mm to spare: the hinge
+  axis needs care in Step 2.
+
+It reports what the side view cannot settle: the transfer loops cross the
+column sprockets, and the forks cross the support pins, so they need separate
+width layers in the 20 mm strips (plan view, next); if the whole drive fits
+there, the 30 mm per place kept for carriers returns to the items (131 mm
+instead of 101 mm). The pin spacing (164.75 mm, 12.97 links of 08B chain)
+must become a whole number of links. The vertical guides of F1-A are not
+modelled yet.
 
 ## F5: front and front tray
 
@@ -176,8 +215,8 @@ friction of about 0.2 (24 N) needs rolling runners.
 **Decided: a transparent drop-down flap at the top place, the rest of the
 front fixed** ([ADR-0024](../decisions/0024-open-the-top-place-with-a-transparent-drop-down-flap.md),
 a variant of E). The open flap hangs vertically against the fixed front.
-For the reach of R-25, the 2D model first reduces the clearance behind the
-front; if that is not enough, about 280 mm is accepted. D was the
+The reach of R-25 is settled by [D-15](../00-framing/scope.md#decisions):
+255 mm with a 3 mm front clearance and 218 mm trays. D was the
 recommendation.
 
 ## F6: keeping fingers out
@@ -199,9 +238,10 @@ guards do not fit in the strip.
 
 ## Next steps
 
-1. The maintainer chooses the F1 and F2 options (F3 to F6 are decided) and
-   confirms the K-01 value.
-2. One ADR per chosen function; the framing changes go through Q-04.
-3. A 2D kinematic model in OpenSCAD of F1, F2 and F5 (the `openscad-modeling`
-   skill is created just before it), with the checks listed above, before any
-   part is drawn.
+1. A plan view of the side strips: width layers of chains, pins, lugs, forks,
+   guides and guards for F1-A (one loop per side with vertical guides) and
+   F1-A2 (two offset loops per side, the tray held at two points, no guides),
+   with sizes of real chains and belts.
+2. The maintainer chooses the F1 option from it (F2 to F6 are decided) and
+   confirms the K-01 value; its ADR follows, and the framing changes go
+   through Q-04.

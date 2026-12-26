@@ -36,6 +36,7 @@ Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
 | [0022](0022-hold-the-column-load-with-a-self-locking-worm-gear.md) | Hold the column load with a self-locking worm gear | accepted |
 | [0023](0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md) | Guard the drive and lock the handle while the cabinet is open | accepted |
 | [0024](0024-open-the-top-place-with-a-transparent-drop-down-flap.md) | Open the top place with a transparent drop-down flap | accepted |
+| [0025](0025-transfer-trays-with-fork-dog-loops.md) | Transfer trays with fork-dog loops | accepted |
 
 ## Provisional choices
 

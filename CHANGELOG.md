@@ -39,6 +39,10 @@ question (Q-07 in `docs/00-framing/scope.md`).
 - ADR-0023 (guards and handle lock) and ADR-0024 (transparent drop-down flap
   at the top place, D-14 replacing D-02) accepted; opening worktop added as
   front option G; scenario SC-51.
+- Side-view 2D kinematic model in `cad/` with its checks and render script;
+  ADR-0025 (fork-dog transfer loops) accepted; trays of 218 mm with a low
+  front wall (D-15); the openscad-modeling skill notes that a failed assert
+  exits 0.
 - Step 2: `docs/02-design/mechanism.md` with functions F1 to F6, their
   options and recommendations, and its reviewer report; the
   architecture-and-adr skill covers design documents.

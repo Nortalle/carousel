@@ -130,6 +130,6 @@ Risks whose mitigation is a check: R-01 (SC-09, SC-10); R-03 (SC-04); R-11 (SC-4
 
 - Step 2 sets, as parameters: the reach zone of SC-08 ([R-13](../00-framing/risks.md#register)), the clearance of SC-27, and the material limits of SC-40.
 - Step 3 (test strategy) sets the sampling of positions in SC-08 and SC-09, the nesting tool of SC-18, the tolerance of SC-41, and the protocol values of the manual scenarios: number of cycles (SC-10), load time (SC-12, SC-42), pull and push forces (SC-14).
-- Accessibility: Step 2 makes the plinth height of [AS-07](../00-framing/scope.md#assumptions) a check parameter; SC-46 fails on the current concept until [R-25](../00-framing/risks.md#register) is resolved (about 276 mm against the 255 mm of K-19; the 2D model first reduces the clearance behind the front, else about 280 mm is accepted); Step 3 sets the item of SC-49.
-- The front is fixed with a top flap ([D-14](../00-framing/scope.md#decisions)); SC-15 checks it. The reach of R-25 is still open ([Q-03](../00-framing/scope.md#open-questions)).
+- Accessibility: Step 2 makes the plinth height of [AS-07](../00-framing/scope.md#assumptions) a check parameter; SC-46 is met on the model since [D-15](../00-framing/scope.md#decisions) (255 mm, R-25); Step 3 sets the item of SC-49.
+- The front is fixed with a top flap ([D-14](../00-framing/scope.md#decisions)); SC-15 checks it. The reach of R-25 is settled by [D-15](../00-framing/scope.md#decisions), with no margin.
 - The drive runs in both directions: the maintainer decided it on 2026-12-26 (D-12); SC-02 checks it, and the load and jamming scenarios run in each direction.
