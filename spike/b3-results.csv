@@ -16,7 +16,7 @@ gap_mm,places_per_column,trays,access,item_height_mm,max_moves,usable_volume
 25,4,4,any front place,131,7,24.3%
 25,5,5,front top,98,9,22.7%
 25,5,5,any front place,98,9,22.7%
-# b3.py 10 bottom: top and bottom transfers, free order of moves (stopped by its 900 s limit after k = 5, front top; the 25 mm run did not start)
+# b3.py 10 bottom: top and bottom transfers, free order of moves; command: docker run ... timeout 900 python -I b3.py 10 bottom (stopped by that limit during k = 5, any front place; the 25 mm run did not start; move counts do not depend on the gap)
 gap_mm,places_per_column,trays,access,item_height_mm,max_moves,usable_volume
 10,2,2,front top,318,2,35.0%
 10,2,2,any front place,318,1,35.0%
@@ -25,11 +25,17 @@ gap_mm,places_per_column,trays,access,item_height_mm,max_moves,usable_volume
 10,4,6,front top,150,8,49.3%
 10,4,6,any front place,150,4,49.3%
 10,5,8,front top,116,11,50.9%
-# b3_cycle.py: top and bottom transfers driven by one crank (fixed two-phase cycle), cycles to the front top place
-gap_mm,places_per_column,trays,item_height_mm,max_cycles_either_way,usable_volume
-10,3,4,206,2,45.2%
-10,4,6,150,3,49.3%
-10,5,8,116,4,50.9%
-25,3,4,186,2,34.4%
-25,4,6,131,3,36.4%
-25,5,8,98,4,36.3%
+# b3_cycle.py: top and bottom transfers driven by one crank (fixed two-phase cycle), cycles to the front top place; carrier_mm: room counted for the column carriers per place
+gap_mm,carrier_mm,places_per_column,trays,item_height_mm,max_cycles_either_way,usable_volume
+10,0,3,4,206,2,45.2%
+10,0,4,6,150,3,49.3%
+10,0,5,8,116,4,50.9%
+25,0,3,4,186,2,34.4%
+25,0,4,6,131,3,36.4%
+25,0,5,8,98,4,36.3%
+10,30,3,4,176,2,38.6%
+10,30,4,6,120,3,39.4%
+10,30,5,8,86,4,37.7%
+25,30,3,4,156,2,28.9%
+25,30,4,6,101,3,28.0%
+25,30,5,8,68,4,25.2%
