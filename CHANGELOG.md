@@ -35,3 +35,5 @@ question (Q-07 in `docs/00-framing/scope.md`).
 - 25 mm closing gaps and a 28 % usable-volume target (D-10, K-02).
 - ADR-0018 (OpenSCAD 2026.11-RC1 AppImage) and ADR-0019 (warnings as the
   model gate) accepted (D-11).
+- The devcontainer installs OpenSCAD 2026.11-RC1 from the release AppImage,
+  and CI checks its version (ADR-0018).

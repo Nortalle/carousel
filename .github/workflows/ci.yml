@@ -22,3 +22,5 @@ jobs:
           persist-credentials: false
       # The image every later check runs in; it must keep building.
       - run: docker build --tag carousel-dev .devcontainer
+      # ADR-0018: OpenSCAD 2026.11 runs as the non-root user of the devcontainer.
+      - run: docker run --rm --user 1000:1000 carousel-dev openscad --version 2>&1 | tee /dev/stderr | grep -q '2026\.11'
