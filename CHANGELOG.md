@@ -47,6 +47,8 @@ question (Q-07 in `docs/00-framing/scope.md`).
   scenarios SC-45 to SC-50 for a seated user.
 - `gherkin-scenarios` skill (producer guide and reviewer checklist) and its
   reviewer report.
+- `openscad-modeling` skill (producer guide and reviewer checklist) and its
+  reviewer report.
 - Answer to Q-02: the project keeps the name "Carousel" (D-09).
 - 25 mm closing gaps and a 28 % usable-volume target (D-10, K-02).
 - ADR-0018 (OpenSCAD 2026.11-RC1 AppImage) and ADR-0019 (warnings as the
