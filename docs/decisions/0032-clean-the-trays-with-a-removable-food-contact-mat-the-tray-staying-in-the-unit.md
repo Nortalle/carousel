@@ -16,7 +16,7 @@ The figures are in section 1 of the design study [tray-support.md](../02-design/
 
 The review of ADR-0031 ([F1](../reviews/02-architecture-and-adr-0031.md)) found that, as the concept stands, a tray cannot come out at all without tools:
 
-- **The lugs hold the tray in the strip.** Each tray's four lugs pass through its side walls and out through the guard to the pins ([ADR-0026](0026-step-the-columns-with-two-offset-loops-per-side.md)). The side frames hang on the lugs, outboard of the guard ([ADR-0028](0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md), [ADR-0031](0031-make-the-lugs-side-frames-and-transfer-rails-from-stock-steel-and-plywood.md)).
+- **The lugs hold the tray in the strip.** Each tray's four lugs pass through its side walls and out through the guard to the pins ([ADR-0026](0026-step-the-columns-with-two-offset-loops-per-side.md)). The side frames hang on the lugs, outboard of the guard ([ADR-0028](0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md), [ADR-0031](0031-make-the-lugs-and-side-frames-from-stock-steel-angle-and-plywood.md)).
 - **There is no room to free them.** A lug comes free only by a move across the width, or by a vertical move of 58 to 85 mm. Above the front top tray there are 29 mm, and beside it 25 mm.
 - **The inside is narrowed.** The lugs' short legs stand 8 mm inside each side wall, the front ones down to 3 mm above the floor. Anything taller than 3 mm that is lifted out must pass within 312 mm.
 

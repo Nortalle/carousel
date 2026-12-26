@@ -41,7 +41,7 @@ they name the mat.
   - open at the bottom edge, it must rise 62 to 85 mm;
   - open at the front, the slot cuts the side wall in two along its depth.
 - **There is little room to move the tray.** Above the front top tray there are 29 mm up to the carcass top rail (822 − 793 mm). The gap beside it is the 25 mm of [K-05](../00-framing/README.md#success-criteria).
-- **The tray, its lugs and its side frames form one block around the fixed guard.** The side frames are outboard of the guard sheet and held on the lugs ([ADR-0031](../decisions/0031-make-the-lugs-side-frames-and-transfer-rails-from-stock-steel-and-plywood.md), proposed). The block can leave the strip only at the top place, towards the front, through:
+- **The tray, its lugs and its side frames form one block around the fixed guard.** The side frames are outboard of the guard sheet and held on the lugs ([ADR-0031](../decisions/0031-make-the-lugs-and-side-frames-from-stock-steel-angle-and-plywood.md), proposed). The block can leave the strip only at the top place, towards the front, through:
   - the pins and the column loop strands ahead of the lugs;
   - the front transfer sprocket;
   - the fixed front of the strip.
@@ -58,8 +58,9 @@ above the floor; the back legs end 26 mm above it. Anything taller than
 3 mm that is lifted out must pass between the front legs, a clear width of
 312 mm against 328 mm between the walls.
 
-K-02 counts the item volume: the tray's inside, times the item height of
-125.7 mm. A part that the items stand on takes its thickness off that
+K-02 counts the item volume: the tray's inside, times the item height (125.7 mm when
+this study was written; 124.6 mm with the 1 mm mat of ADR-0032 and the
+4.1 mm tilt allowance). A part that the items stand on takes its thickness off that
 height. A part that the items stand inside, such as a bin or a rim,
 takes its whole footprint off the inside.
 
@@ -129,7 +130,17 @@ loading rule (T3) is not a safeguard.
 
 The lug is a cantilever from the tray wall to the pin. At the top transfer
 the back lug carries 182 N on its rail, 52.5 mm out: 9555 N·mm (9.6 N·m)
-at the wall. The figures:
+at the wall. The figures below are those of this study, before parts
+slice 1.
+
+> Update (parts slice 1, [ADR-0031](../decisions/0031-make-the-lugs-and-side-frames-from-stock-steel-angle-and-plywood.md)): with the 3 kg tray the rail load is
+> 197 N. At the same moment the side frame, held down by the lip, presses
+> the back lug's groove down with 203 N, 41 mm out, so the root moment of
+> the combined load case is about 1930 N·mm, not 10 320 N·mm for the rail
+> load alone. The lug model checks that case: 0.023 mm of sag, the wall's
+> give under the short leg included, within a 0.03 mm share. The wall's
+> bending out of its plane would add about 0.13 mm; the rest of this
+> section stays the open study.
 
 - **Allowed:** the back lug's whole support path may sag 0.15 mm (ADR-0028). Of this, the lug's share is 0.05 mm.
 - **The steel lug and its short leg** already take about 0.08 mm: 0.03 mm for the lug, 0.02 mm for the short leg bearing on the wall, and about 0.03 mm for the short leg's own bending (review P3).

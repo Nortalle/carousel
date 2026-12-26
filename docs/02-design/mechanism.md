@@ -19,10 +19,10 @@ Every figure is an estimate for the reference cabinet
 | --- | --- | --- |
 | Place pitch `p` | 165 mm (165.1) | 13 links of 08B chain ([ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md)); was (684 mm usable height − 25 mm gap) / 4 places = 164.75 mm |
 | Tray outer depth | 218 mm | [D-15](../00-framing/scope.md#decisions): the reach of K-19; was 222.5 mm, (537 mm usable depth with a 3 mm front clearance − 3 × 25 mm gaps) / 2; the depth left over goes to the gaps: 32 mm between the columns (20-link stroke) and 44 mm behind the back column |
-| Tray outer width | 346 mm (346.4) | 564 mm − 2 × (83.8 mm side strip + 25 mm gap), plan-view model, [D-16](../00-framing/scope.md#decisions); was 474 mm with T-19's 20 mm strip |
+| Tray outer width | 346 mm | 564 mm − 2 × (84 mm side strip + 25 mm gap), [D-16](../00-framing/scope.md#decisions); the A2 layers need 83.3 mm (plan-view model, with the parts of slice 1), which would allow 347.4 mm; was 474 mm with T-19's 20 mm strip |
 | Column spacing (transfer stroke) | 254 mm | 20 links of 08B chain ([ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md)): 218 mm tray + 32 mm gap + 2 × 2 mm fork play; was 247 mm with a 25 mm gap |
 | Column step | 165 mm | one pitch `p` |
-| Item height per tray | 126 mm (125.7) | tray height 134.7 mm (684 − 2 × 25 − 3 × 165.1 − 4 mm kept for the tilt of a top transfer, [ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md); the 1.4 mm the chain pitch adds over 164.75 mm comes off the trays, and the gaps between stacked trays grow to 30.4 mm) − 9 mm tray floor; no room left for carriers, since the drive sits in the side strips ([D-16](../00-framing/scope.md#decisions)); was 96 mm with T-19's 30 mm per place |
+| Item height per tray | 125 mm (124.6) | tray height 134.6 mm (684 − 2 × 25 − 3 × 165.1 − 4.1 mm kept for the tilt of a top transfer, [ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md); the 1.4 mm the chain pitch adds over 164.75 mm comes off the trays, and the gaps between stacked trays grow to 30.4 mm) − 9 mm tray floor − 1 mm mat ([ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md)); no room left for carriers, since the drive sits in the side strips ([D-16](../00-framing/scope.md#decisions)); was 96 mm with T-19's 30 mm per place |
 | Worst imbalance in one step | 294 N | 3 trays × 10 kg design load ([K-04](../00-framing/README.md#success-criteria)) × 9.81 m/s², one column loaded and the other empty ([SC-05](../01-scenarios/README.md#scenarios), [R-24](../00-framing/risks.md#register)); tray weights cancel |
 | Work in the worst step | 49 J | 294 N × 0.165 m; it sets the gear ratio. Over three consecutive steps the worst load pattern lifts 81 J in total (all 64 patterns of 6 trays, review of this document) |
 | Work at the handle per turn | 15.7 J | 20 N ([K-03](../00-framing/README.md#success-criteria)) × 2π × 125 mm crank radius ([ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md); was 10 J with an 80 mm estimate, the figure the sequencing table below uses) |
@@ -109,19 +109,20 @@ Set by [ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md) an
 on every render. The farthest tray is 3 cycles from the front turning the
 shorter way (the model follows the cycle). The drive: the handle, a 125 mm
 crank, on the shaft of a 1:15 single-start worm of module 2 whose wheel sits
-on a column sprocket shaft (one shaft turn a step); a 1:1.5 chain stage to
-the transfer shafts (two shaft turns a stroke). Each motion is sized to at
+on a column sprocket shaft (one shaft turn a step); a 1:2 chain stage to
+the transfer shafts (two shaft turns a stroke; 1:1.5 in ADR-0030, changed by
+[ADR-0033](../decisions/0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md)). Each motion is sized to at
 most 85 % of K-03, 17 N, at the estimated values. At one turn of the handle
 a second; estimates:
 
 | Part | Time | Inputs |
 | --- | --- | --- |
-| Column steps | 45 s | 3 steps × 15 turns; worst step 16.6 N at the handle: 8.99 N·m on the wheel (294 N imbalance plus 3 % chain losses at the 26.5 mm sprocket radius, three stages at 0.93), worm starting at 0.30 (4.57° lead, flank friction 0.18), handle side 0.95 |
-| Transfers | 9 s | 3 strokes × 3 turns; 14.1 N at the handle: 109.2 N at the forks with the load at the tray front and the top tray moving backwards, 10-tooth shafts, chain stage 0.85 |
+| Column steps | 45 s | 3 steps × 15 turns; worst step 16.7 N at the handle: 9.04 N·m on the wheel (294 N imbalance plus 3 % chain losses at the 26.5 mm sprocket radius, three stages at 0.93), worm starting at 0.30 (4.57° lead, flank friction 0.18), handle side 0.95 |
+| Transfers | 12 s | 3 strokes × 4 turns; 12.5 N at the handle: 2.67 N·m on the 10-tooth shafts with the load at the tray front and the top tray moving backwards (3 kg tray, friction 0.15 on the greased top lug rail and 0.18 on UHMW-PE), chain stage 0.85 |
 | Lever actions | 7.2 s | 6 actions at about 1.2 s (the lever moves before each motion in the worst case) |
-| **Total** | **61.2 s** | K-01: 70 s ([D-17](../00-framing/scope.md#decisions)) |
+| **Total** | **64.2 s** | K-01: 70 s ([D-17](../00-framing/scope.md#decisions)) |
 
-Turning the longer way takes up to 5 cycles, 102 s, hence a tray-position
+Turning the longer way takes up to 5 cycles, 107 s, hence a tray-position
 indicator ([R-27](../00-framing/risks.md#register)). The earlier budget (43 to
 59 s, 80 mm crank, 1.5 turns a transfer) set K-01 at about 60 s with
 [D-13](../00-framing/scope.md#decisions).
@@ -213,7 +214,7 @@ estimates.
   over the inner layers need slots along the lug paths.
 - Checked in the side view (2026-12-26): both lugs moving past the pins,
   the transfer sprockets and the shaft brackets. Checked in the plan view:
-  A2 fits the 84 mm strip of [D-16](../00-framing/scope.md#decisions) (83.8 mm, a sum of estimated layers;
+  A2 fits the 84 mm strip of [D-16](../00-framing/scope.md#decisions) (83.3 mm with the runner layer of slice 1, a sum of estimated layers;
   part design may widen it to 88 mm before K-02 fails).
 
 ## F2: transfers
@@ -272,7 +273,7 @@ checks, with the estimates of `cad/lib/parameters.scad`:
 - K-16: the front top tray floor is at about 667 mm. K-19: with a 3 mm front
   clearance and 218 mm trays the reach is 255 mm
   ([D-15](../00-framing/scope.md#decisions), R-25). SC-07: with a 15 mm front
-  wall ([D-16](../00-framing/scope.md#decisions)), an item of the full 126 mm
+  wall ([D-16](../00-framing/scope.md#decisions)), an item of the full item height
   lifts over it with about 3 mm to spare; the front lug stands 2.1 mm below
   the sloping side wall.
 - F5: the flap swings under the worktop with about 2 mm to spare: the hinge
@@ -280,12 +281,12 @@ checks, with the estimates of `cad/lib/parameters.scad`:
 
 - Transfer supports ([ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md)),
   all in the guarded side strips, outboard of the guard sheet, on a side
-  frame held on the lugs (one plywood plate since [ADR-0031](../decisions/0031-make-the-lugs-side-frames-and-transfer-rails-from-stock-steel-and-plywood.md)): at the bottom a runner along the
-  tray bottom runs on a runner rail under the whole bottom place (1 mm below
-  the resting height, more than the pin error, so the pins carry at rest); at the top a rail
-  under the back lug, and a lip 1 mm over a tab along the full-height top
+  frame held on the lugs (one plywood plate since [ADR-0031](../decisions/0031-make-the-lugs-and-side-frames-from-stock-steel-angle-and-plywood.md)): at the bottom a runner along the
+  tray bottom runs on a runner rail under the whole bottom place (1.2 mm below
+  the resting height, more than the pin error, the frame's fit play, the lugs' sag at rest and the rail's thermal growth, so the pins carry at rest, [ADR-0033](../decisions/0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md)); at the top a rail
+  under the back lug, and a lip 1.05 mm over a tab along the full-height top
   of the side wall. Over every top transfer the back lug rests on a pin or
-  its rail over at least 5.5 mm (at the hand-over, all seven pin cycles),
+  its rail over at least 2.5 mm of flat, lead-in and rail-end chamfers excluded (at the hand-over, all seven pin cycles),
   and it bears whenever the front lug is off its pin; the runner keeps its
   whole 218 mm on its rail and the tab at least 139 mm under its lip; no
   runner, tab or lug enters a support. The top lug rail stands on two
@@ -297,16 +298,16 @@ checks, with the estimates of `cad/lib/parameters.scad`:
   the rail spans 75 mm between them. The lip play leaves 0.27 mm
   over the worst pin error (0.73 mm), so a rising tray cannot jam on the
   lip (limit 0.25 mm, estimate: tight). The top tray tilts forward about its
-  back lug until its tab meets the lip, by about 1.3 degrees: the 1 mm lip
+  back lug until its tab meets the lip, by about 1.4 degrees: the 1.05 mm lip
   play, plus the give of the supports, which the model takes as stiffness
   requirements for part design and the mock-up (estimates): at most 0.15 mm
   of sag on the back lug's support path (rail, standoffs, lug) and 0.15 mm
-  of give at the tab and the lip, under the worst loads below (364 N on the
-  rails, 246 N on the lip). Each 0.1 mm at the back lug adds about
+  of give at the tab and the lip, under the worst loads below (393 N on the
+  rails, 266 N on the lip, with the 3 kg tray of parts slice 1). Each 0.1 mm at the back lug adds about
   0.39 mm to the front drop, each 0.1 mm at the tab or the lip about
-  0.29 mm. The front drops 3.9 mm, which the 4 mm kept in the tray height
-  takes (30.4 mm between stacked trays at rest, 25.8 mm tilted with the tray
-  below 0.73 mm high on its pins); its front lug arrives 3.3 mm low at its
+  0.29 mm. The front drops 4.06 mm, which the 4.1 mm kept in the tray height
+  takes (30.4 mm between stacked trays at rest, 25.7 mm tilted with the tray
+  below 0.73 mm high on its pins); its front lug arrives 3.4 mm low at its
   pin, which a 4 mm lead-in chamfer on the lug takes. Through the side
   frame, the back-lug joint also takes the tray's tipping moment, about
   6.9 N·m per side in the worst case. Sliding forces at the forks,
@@ -375,7 +376,7 @@ guards do not fit in the strip.
 1. The framing changes (strip width, tray width, item height, K-02, K-01) are
    set by [D-16](../00-framing/scope.md#decisions) and [D-17](../00-framing/scope.md#decisions), open to challenge.
 2. Place the drive in the models: the worm set (a commercial-grade module 2
-   set with a second supplier, or the HPC set of [S-82](../00-framing/risks.md#sources)), the 1:1.5
+   set with a second supplier, or the HPC set of [S-82](../00-framing/risks.md#sources)), the 1:2
    transfer stage to both transfer shafts, the selector and its interlock,
    and the crank's 250 mm sweep, clear of the open flap
    ([ADR-0024](../decisions/0024-open-the-top-place-with-a-transparent-drop-down-flap.md)), with the handle lock ([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md)) and within
@@ -383,7 +384,7 @@ guards do not fit in the strip.
 3. How a tray is held, cleaned and kept from tipping: [tray-support.md](tray-support.md),
    [ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md) (accepted: the tray stays in the unit, a mat comes out to clean it).
 4. Parts (`P-xx`), bought items (`H-xx`) and the bill of materials: slice 1
-   (lugs, side frames, frame brackets, top lug rail, runner rail) is in
-   [parts.md](parts.md) ([ADR-0031](../decisions/0031-make-the-lugs-side-frames-and-transfer-rails-from-stock-steel-and-plywood.md)); next, the standoffs and the shaft
+   (lugs, side frames, frame brackets, top lug rail, runner rail, rail
+   brackets, the mat) is in [parts.md](parts.md) ([ADR-0031](../decisions/0031-make-the-lugs-and-side-frames-from-stock-steel-angle-and-plywood.md), [ADR-0033](../decisions/0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md)); next, the standoffs and the shaft
    plate, the lip and its hangers (with the lip play of [R-31](../00-framing/risks.md#register)), the pin
    brackets and the guard sheets.

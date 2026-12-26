@@ -42,8 +42,9 @@ Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
 | [0028](0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md) | Carry transferring trays on rails and a lip in the side strips | accepted |
 | [0029](0029-widen-the-side-strips-lower-the-front-wall-and-the-volume-target.md) | Widen the side strips to 84 mm, lower the tray front wall to 15 mm and the usable-volume target to 24 % | accepted |
 | [0030](0030-set-the-drive-ratios-and-k-01-at-70-s.md) | Set the drive ratios (1:15 worm, 125 mm crank, 1:1.5 transfers) and K-01 at 70 s | accepted |
-| [0031](0031-make-the-lugs-side-frames-and-transfer-rails-from-stock-steel-and-plywood.md) | Make the lugs, side frames and transfer rails from stock steel and plywood | proposed |
+| [0031](0031-make-the-lugs-and-side-frames-from-stock-steel-angle-and-plywood.md) | Make the lugs and side frames from stock steel angle and plywood | proposed |
 | [0032](0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md) | Clean the trays with a removable food-contact mat, the tray staying in the unit | accepted |
+| [0033](0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md) | Make the transfer rails from greased steel bar and UHMW-PE sheet | accepted |
 
 ## Provisional choices
 

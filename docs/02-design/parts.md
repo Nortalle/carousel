@@ -7,36 +7,81 @@ bill of materials, generated from
 `scripts/bom.sh` into `build/bom.md` (never committed). Each part model
 checks its own strength, stiffness and fit against the shared parameters.
 
-## Slice 1: tray lugs, side frames and transfer rails
+## Slice 1: tray lugs, side frames, transfer rails and the mat
 
-Status: proposed, being corrected. Its reviews found problems in how the tray is held (removal, tipping, lug root). [ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md) (accepted) keeps the tray in the unit, so the slice is corrected with permanent lug fixings, the tipping checks and the lug root of [tray-support.md](tray-support.md).
+Status: corrected after its reviews. The lugs and side frames ([ADR-0031](../decisions/0031-make-the-lugs-and-side-frames-from-stock-steel-angle-and-plywood.md)) stay
+proposed until the study of the top transfer's stiffness
+([tray-support.md §3](tray-support.md)): the lug's steel meets its share of
+the support sag, the plywood wall under it does not yet. The rails
+([ADR-0033](../decisions/0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md)) and the mat ([ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md)) are accepted.
 
-Materials and processes: [ADR-0031](../decisions/0031-make-the-lugs-side-frames-and-transfer-rails-from-stock-steel-and-plywood.md).
 The assembled tray side: [`tray-side-3d.scad`](../../cad/assemblies/tray-side-3d.scad).
+Renders and DXF cut files: `scripts/render-parts.sh` writes them to
+`build/parts/`.
 
 ### Made parts
 
 | ID | Part | Per unit | Stock | Process | Model |
 | -- | ---- | -------: | ----- | ------- | ----- |
-| P-01 | Lug | 24 | H-01, a 36.8 mm slice | Saw the slice and the long leg to 96.4 mm; saw and file a 2 mm groove across the top face; drill and tap 2 × M6 in the short leg | [`lug.scad`](../../cad/parts/lug.scad) |
-| P-02 | Frame bracket | 24 | H-03, a 30 mm slice | Saw one leg to the side frame's thickness, file it to a push fit under the lug; drill and tap 2 × M4 in the other leg | [`frame-bracket.scad`](../../cad/parts/frame-bracket.scad) |
-| P-03 | Top lug rail | 2 | H-02, 203.2 mm | Saw, chamfer the ends, drill and countersink 3 × M3; H-04 on top | [`top-lug-rail.scad`](../../cad/parts/top-lug-rail.scad) |
-| P-04 | Runner rail | 2 | 9 mm birch plywood, 468 × 23.7 mm | CNC router or laser (DXF from the model); H-04 on the top edge | [`runner-rail.scad`](../../cad/parts/runner-rail.scad) |
-| P-05 | Side frame | 12 | 6.5 mm birch plywood, 218 × 134.7 mm | Laser, or CNC router with dog-bone corners in the windows (DXF from the model) | [`side-frame.scad`](../../cad/parts/side-frame.scad) |
+| P-01 | Lug | 24 | H-01, a 36.8 mm slice | Saw the slice and the long leg to 96.4 mm; saw and file a 2 mm groove across the top face; file 4 mm lead-in chamfers under both ends; drill and tap 2 × M8 in the short leg | [`lug.scad`](../../cad/parts/lug.scad) |
+| P-02 | Frame bracket | 24 | H-03, a 30 mm slice | Measure the plywood, saw one leg to its thickness, file it to a push fit under the lug; drill and tap 2 × M4 in the other leg | [`frame-bracket.scad`](../../cad/parts/frame-bracket.scad) |
+| P-03 | Top lug rail | 2 | H-02, 203.2 mm | Saw, chamfer the ends; drill 3 holes 3.3 × 4.5 mm deep from below and tap 4 mm of M4 thread with a bottoming tap; grease the top face with H-11 | [`top-lug-rail.scad`](../../cad/parts/top-lug-rail.scad) |
+| P-04 | Runner rail | 2 | H-10, 468 × 16.8 mm | CNC router (DXF from the model); chamfer the top edges 1 mm | [`runner-rail.scad`](../../cad/parts/runner-rail.scad) |
+| P-05 | Side frame | 12 | 6.5 mm birch plywood, 218 × 134.6 mm | Laser (DXF from the model); file a 4 mm chamfer on each window's lower outer edge | [`side-frame.scad`](../../cad/parts/side-frame.scad) |
+| P-06 | Runner rail base | 2 | 12 mm birch plywood, 484.5 × 13.5 mm | CNC router: a 5 mm groove run out at the front, sized to the measured sheet plus 0.2 mm; 3 countersunk holes and a pilot hole in its floor | [`runner-rail.scad`](../../cad/parts/runner-rail.scad) |
+
+The tray side wall (a tray part of a later slice) takes each lug in a slot
+with a 5 mm chamfer and a 0.6 mm relief for the angle's root fillet, and a
+boss of 6 mm of plywood over the front lug's slot.
+
+### Figures per part
+
+Each model checks these on every render, with the load factor 1.5 and, for
+steel, a yield margin of 1.5 (estimates); 3 kg tray, worst top transfer.
+
+| Part | Check | Figure | Limit |
+| ---- | ----- | -----: | ----: |
+| P-01 | Stress at the rail with the fork's push | 42 N/mm² | 157 N/mm² |
+| P-01 | Back lug's sag at the rail, rail and frame loads together, wall's give under the short leg included | 0.023 mm | 0.03 mm |
+| P-01 | Wall bearing under the short leg, a screw head, the screws | 1.5, 2.4, 2.0 N/mm² | 5 N/mm² |
+| P-01 | Wall bending out of its plane (open, tray-support.md §3) | about 0.13 mm | — |
+| P-02 | Window edge, less its chamfer, on the bracket | 1.9 N/mm² | 5 N/mm² |
+| P-03 | Stress over the 75 mm free span | 154 N/mm² | 157 N/mm² |
+| P-03 | Sag over the free span | 0.076 mm | 0.08 mm |
+| P-03 | Flat-bar standoff's sag (open, next slice) | about 0.11 mm | 0.04 mm |
+| P-04 | Runner on the rail | 0.32 N/mm² | 4 N/mm² |
+| P-04 | Growth along its groove over 10 K | 0.94 mm | 2 mm end play |
+| P-05 | Window edge on the lug's groove | 1.3 N/mm² | 5 N/mm² |
+| P-05 | Tab give, both lugs and the frame's fit play | 0.013 mm | 0.08 mm |
+| P-06 | Wood screws into the 18 mm carcass bottom | 13 mm | 16 mm |
 
 ### Bought items
 
 | ID | Item | Used in | Source |
 | -- | ---- | ------- | ------ |
-| H-01 | Steel angle L 100 × 50 × 8, EN 10056-1 | P-01 | [S-83](../00-framing/risks.md#sources) |
-| H-02 | Bright steel square bar 6 mm, EN 10278 | P-03 | [S-84](../00-framing/risks.md#sources) |
-| H-03 | Steel angle L 20 × 20 × 3, EN 10056-1 | P-02 | steel stockholder or DIY store |
-| H-04 | UHMW-PE film tape 0.3 mm, adhesive | P-03, P-04 | [S-85](../00-framing/risks.md#sources) |
-| H-05 | Countersunk socket screw M6 × 16, ISO 10642 | P-01 to the tray side wall | fastener supplier |
+| H-01 | Steel angle L 100 × 50 × 8, EN 10056-1, S235JR | P-01 | [S-83](../00-framing/risks.md#sources) |
+| H-02 | Bright steel square bar 6 mm, EN 10277, S235JRC+C | P-03 | [S-84](../00-framing/risks.md#sources) |
+| H-03 | Steel angle L 20 × 20 × 3, EN 10056-1, S235JR | P-02 | steel stockholder or DIY store |
+| H-04 | Withdrawn: UHMW-PE film tape (adhesive, against K-09), by [ADR-0033](../decisions/0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md) | — | — |
+| H-05 | Countersunk socket screw M8 × 16, ISO 10642 | P-01 to the tray side wall | fastener supplier |
 | H-06 | Countersunk socket screw M4 × 10, ISO 10642 | P-05 to P-02 | fastener supplier |
-| H-07 | Angle bracket 20 × 15 × 20 mm, zinc-plated | P-04 to the carcass bottom | DIY store |
-| H-08 | Chipboard screw 3.5 × 10, pan head | H-07 | DIY store |
-| H-09 | Countersunk socket screw M3 × 10, ISO 10642 | P-03 to its standoffs | fastener supplier |
+| H-07 | Withdrawn: DIY-store angle bracket, by [ADR-0033](../decisions/0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md) | — | — |
+| H-08 | Countersunk wood screw 4 × 20 | P-06 to the carcass bottom (3 per side), and the runner rail's stop (1 per side) | DIY store |
+| H-09 | Countersunk socket screw M4 × 8, ISO 10642 | P-03 through its flat-bar standoff (the post's screw comes with the post, next slice) | fastener supplier |
+| H-10 | UHMW-PE (PE1000) sheet 8 mm | P-04 | [S-88](../00-framing/risks.md#sources) |
+| H-11 | Grease registered NSF H1 (incidental food contact) | the top face of P-03 | [S-89](../00-framing/risks.md#sources) |
+| H-12 | Food-contact silicone sheet 1 mm, EU 1935/2004 declaration, cut by hand into one mat per tray | the tray floor ([ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md)) | [S-87](../00-framing/risks.md#sources) |
+
+The bill of materials checks three rules of the framing on these rows: at
+most 3 screw sizes and 3 tool types to put the unit together and repair it
+(M4, M8 and 4 mm wood screws; hex keys and a screwdriver,
+[K-08](../00-framing/README.md#success-criteria)), no glue
+([K-09](../00-framing/README.md#success-criteria)), and at least two fablab
+processes (the laser for P-05, the CNC router for P-04 and P-06,
+[K-15](../00-framing/README.md#success-criteria)). It lists apart the hand
+tools that make the steel parts (metal saw, file, drill press, taps), which
+K-08's count leaves out. That reading of K-08 is Claude's and waits for the
+maintainer's confirmation ([ADR-0031](../decisions/0031-make-the-lugs-and-side-frames-from-stock-steel-angle-and-plywood.md)).
 
 ### Assembly of a tray side
 
@@ -47,15 +92,54 @@ The assembled tray side: [`tray-side-3d.scad`](../../cad/assemblies/tray-side-3d
    into them.
 3. Push a frame bracket in under each lug, from the outer side of the
    frame, and screw it to the frame from the guard side (H-06).
+4. Lay the mat (H-12) on the tray floor.
 
-To repair, the same steps backwards: a worn tape (H-04) peels off its rail
-on its own.
+### Assembly of the runner rails
+
+1. Lay each base (P-06) on the carcass bottom in the runner layer and screw
+   it down through the groove's floor (3 × H-08).
+2. Push the strip (P-04) into the groove from the front, up to 2 mm from
+   the groove's back end; drive the stop screw (H-08) into its pilot hole,
+   leaving its head 3 mm proud of the floor, 2 mm ahead of the strip.
+3. With a tray resting at a bottom place, check with a feeler gauge that the
+   runner clears the rail (about 1.2 mm); shim the base where it does not.
+
+### Cleaning, service and repair
+
+- **Cleaning:** the user takes out a tray's mat, washes it and wipes the
+  tray in place ([D-18](../00-framing/scope.md#decisions)).
+- **Yearly service:** wipe the top lug rails and grease them again with
+  H-11 ([ADR-0033](../decisions/0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md)). The rail is behind the guard: the guard slice must give
+  access to it with K-08's tools.
+- **Runner rail (wear part, [K-07](../00-framing/README.md#success-criteria)):** with the side strip's front
+  cover off (a part of a later slice, which must stay removable), take out
+  the stop screw, draw the strip out forwards along its groove under the
+  trays, push in a new one or the old one turned over, and drive the stop
+  screw again. Estimate: 10 minutes, with a screwdriver and the cover's
+  tool; to time on the mock-up.
+- **Lugs, side frames and frame brackets** are not wear parts. Their heads
+  face the gap and the guard, out of reach in the unit, so a repairer takes
+  the tray out at the top place, towards the front, with the parts that
+  block that path off ([tray-support.md §1](tray-support.md); those parts
+  come in the next slices), then does steps 3 to 1 of the tray side's
+  assembly backwards with a 2.5 and a 5 mm hex key. A worn side frame
+  therefore misses K-07 ([R-35](../00-framing/risks.md#register)).
 
 ### Open points for the next slices
 
-- The standoffs of the top lug rail and the shaft plate (the rail's
-  screws go into them), the lip and its hangers, the pin brackets on the
-  chain attachments, and the guard sheets.
-- The lip play: the frame's fit adds to the pin error ([R-31](../00-framing/risks.md#register)).
-- Metalwork (saw, file, drill press, taps) is not in the reference fablab
-  table ([Q-05](../00-framing/scope.md#open-questions)); 6.5 and 9 mm plywood join the 12 and 18 mm of AS-04 (K-11 nesting).
+- The stiffness of the lug's support in the plywood wall, the standoffs'
+  share of the support sag, and the tipping of a tray at places 1 and 2
+  ([tray-support.md](tray-support.md), [R-32](../00-framing/risks.md#register)).
+- The standoffs of the top lug rail and the shaft plate, the lip and its
+  hangers, the pin brackets on the chain attachments, the guard sheets, and
+  the front cover of the side strip, with the access each repair above
+  needs.
+- Metalwork (saw, file, drill press, M4 and M8 taps) widens [C-03](../00-framing/README.md#constraints)
+  and is not in the reference fablab table ([Q-05](../00-framing/scope.md#open-questions)).
+- [K-11](../00-framing/README.md#success-criteria) fails with four plywood
+  thicknesses (6.5, 9, 12 and 18 mm); the carcass slice proposes fewer
+  thicknesses or a revised K-11 ([Q-04](../00-framing/scope.md#open-questions)).
+- The friction estimates (0.15 greased steel, 0.18 plywood edges on
+  UHMW-PE) leave the transfers a third of their margin at 1:2
+  ([R-30](../00-framing/risks.md#register)); the worm's column step is at
+  16.7 N against 17 N ([ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md)).

@@ -4,7 +4,7 @@
 - Reviewer: subagent, skill `architecture-and-adr` (with the
   `project-conventions` checklist where it applies)
 - Inputs: the uncommitted changes: new
-  `docs/decisions/0031-make-the-lugs-side-frames-and-transfer-rails-from-stock-steel-and-plywood.md`
+  `docs/decisions/0031-make-the-lugs-and-side-frames-from-stock-steel-angle-and-plywood.md`
   and its row in `docs/decisions/README.md`; new `docs/02-design/parts.md`;
   `docs/02-design/README.md`; `docs/02-design/mechanism.md`; the note added
   to ADR-0028; `docs/00-framing/risks.md` (R-31, S-83 to S-85);

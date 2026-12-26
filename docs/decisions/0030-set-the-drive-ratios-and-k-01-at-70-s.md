@@ -8,6 +8,8 @@ decision-makers: Claude on its own recommendation (the maintainer delegated desi
 
 Decided by Claude on its own recommendation, under the maintainer's delegation of 2026-12-26. The maintainer may challenge it. It changes one framing value that [D-13](../00-framing/scope.md#decisions) left to confirm: [K-01](../00-framing/README.md#success-criteria) becomes 70 s, not about 60 s.
 
+> Note (2026-12-26): [ADR-0033](0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md) changes the transfer stage from 1:1.5 to 1:2 (4 turns a stroke), so that the transfers keep their margin with the friction of the chosen rails and the 3 kg tray of parts slice 1: 12.5 N at the handle, and K-01 64.2 s against 70 s. The figures below are those of this decision.
+
 ## Context and problem statement
 
 [D-13](../00-framing/scope.md#decisions) raised K-01 to about 60 s from a time budget of 43 to 59 s ([mechanism](../02-design/mechanism.md#time-budget)). That budget assumed a column step of 49 J, an 80 mm crank, a worm efficiency of 0.30 to 0.45 and about 1.5 handle turns per transfer. Since then Step 2 has set the parts that the budget depends on:

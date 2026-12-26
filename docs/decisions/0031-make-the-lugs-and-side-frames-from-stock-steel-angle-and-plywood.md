@@ -1,40 +1,40 @@
 ---
 status: proposed
 date: 2026-12-26
+decision-makers: Claude on its own recommendation
 ---
 
-# Make the lugs, side frames and transfer rails from stock steel and plywood
+# Make the lugs and side frames from stock steel angle and plywood
 
-> Status note (2026-12-26): back to proposed after its reviews ([02-openscad-modeling-parts-slice-1](../reviews/02-openscad-modeling-parts-slice-1.md), [02-architecture-and-adr-0031](../reviews/02-architecture-and-adr-0031.md)). They found that a tray held this way cannot come out without tools, that tipping and the stiffness of the lug roots in the plywood wall are not checked ([tray-support.md](../02-design/tray-support.md)). [ADR-0032](0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md) (accepted) keeps each tray in the unit, with a removable mat for cleaning; this ADR is revised, and split as the review asks, on that basis.
+> Status note (2026-12-26): revised after its reviews ([02-openscad-modeling-parts-slice-1](../reviews/02-openscad-modeling-parts-slice-1.md), [02-architecture-and-adr-0031](../reviews/02-architecture-and-adr-0031.md)), then after their second round ([r2](../reviews/02-openscad-modeling-parts-slice-1-r2.md), [0031-0033](../reviews/02-architecture-and-adr-0031-0033.md)). The first version also decided the transfer rails and the sliding faces. As the review asked, those are now [ADR-0033](0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md). [ADR-0032](0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md) (accepted) keeps each tray in the unit, so a tray that comes out only with tools is no longer against K-06. This record stays proposed until the study of the top transfer's stiffness ([tray-support.md §3](../02-design/tray-support.md)): it decides whether the lug can stay fixed to the plywood wall as below.
 
-Proposed by Claude on its own recommendation, under the maintainer's delegation of 2026-12-26. The maintainer may challenge it. It is the first decision on made parts (`P-xx`) and bought items (`H-xx`), and it refines the side frame of [ADR-0028](0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md): one plate instead of a runner, stems and a tab.
+Decided by Claude on its own recommendation, under the maintainer's delegation of 2026-12-26. The maintainer may challenge it. It refines the side frame of [ADR-0028](0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md): one plate instead of a runner, stems and a tab.
 
 ## Context and problem statement
 
-The functions are decided. Step 2 now needs the parts that carry the trays:
+The functions are decided. Step 2 now needs the parts that join a tray to the mechanism:
 
 - **Lugs:** two per tray side ([ADR-0026](0026-step-the-columns-with-two-offset-loops-per-side.md)). Each reaches from the tray side wall, across the 25 mm gap, the guard slot ([ADR-0023](0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md)) and the inner layers of the side strip, to the pins: 79.4 mm beyond the wall.
-- **Side frame:** one per tray side, in the runner layer outboard of the guard ([ADR-0028](0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md)). Its bottom edge is the runner, which lands on the runner rail at the bottom transfer. Its top edge is the tab, which rises under the lip at the top transfer. It joins the lugs, since only the lugs pass the guard slots.
-- **Transfer rails:** the top lug rail on its two standoffs, and the runner rail.
+- **Side frame:** one per tray side, in the runner layer outboard of the guard (ADR-0028). Its bottom edge is the runner, which lands on the runner rail at the bottom transfer. Its top edge is the tab, which rises under the lip at the top transfer. It must hold on to the lugs, since only the lugs pass the guard slots.
 
-The loads are the worst top transfer of [ADR-0030](0030-set-the-drive-ratios-and-k-01-at-70-s.md): 182 N on each back lug at the rail and 123 N on each tab. A lug on its pin carries 56.7 N with the load against a wall. ADR-0028 limits the give of the supports: 0.15 mm of sag on the back lug's support path and 0.15 mm at the tab.
+The loads are the worst top transfer of [ADR-0030](0030-set-the-drive-ratios-and-k-01-at-70-s.md), recomputed with the friction of [ADR-0033](0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md) and the 3 kg tray of this slice: 197 N on each back lug at the rail, while the side frame, held down by the lip, presses the back lug's groove down with 203 N and pulls the front lug up with 70 N. A lug on its pin carries 59 N with the load against a wall. ADR-0028 limits the give of the supports: 0.15 mm of sag on the back lug's support path and 0.15 mm at the tab.
 
-The A2 side strip leaves no room. Its 84 mm ([ADR-0029](0029-widen-the-side-strips-lower-the-front-wall-and-the-volume-target.md)) held the layers with 0.2 mm to spare. Each layer is fixed in the plan-view stack, with 2 mm running clearance between layers and 5 mm around the lugs, so nothing joined to a lug may stand above or below it outside its own layer.
+The A2 side strip leaves no room. Each layer is fixed in the plan-view stack, with 2 mm running clearance between layers, so nothing joined to a lug may stand outside its own layer.
 
-What material, stock and process for each part, and how does the side frame hold on to the lugs?
+The maintainer's brief says that parts are made in a fablab from standard sheet material ([C-03](../00-framing/README.md#constraints)), and the maintainer's constraint of 2026-12-26 allows catalogue parts or fablab-made parts, nothing made to order.
+
+What stock and process for the lug and the side frame, and how does the frame hold on to the lugs?
 
 ## Decision drivers
 
-- Catalogue stock or parts made in a fablab, nothing made to order (the maintainer's constraint of 2026-12-26)
-- The reference fablab and its processes: CNC router, laser cutter, 3D printer, birch plywood ([K-15](../00-framing/README.md#success-criteria), [AS-02](../00-framing/scope.md#assumptions), [AS-04](../00-framing/scope.md#assumptions))
+- Catalogue stock or parts made in a fablab (C-03, the constraint of 2026-12-26, [ADR-0027](0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md))
 - Strength and stiffness under the worst loads, checked in the part models
-- The A2 stack within the 84 mm side strip (ADR-0029)
-- Repairability: standard metric screws in few sizes, no glue, wear surfaces replaceable on their own
-- Few sheet sizes and thicknesses ([K-11](../00-framing/README.md#success-criteria))
+- The A2 stack within the 84 mm side strip ([ADR-0029](0029-widen-the-side-strips-lower-the-front-wall-and-the-volume-target.md))
+- At most 3 screw sizes and 3 tool types ([K-08](../00-framing/README.md#success-criteria)), no glue ([K-09](../00-framing/README.md#success-criteria)), and a repairer who can take a tray out with those tools ([D-18](../00-framing/scope.md#decisions)); wear parts replaced in place ([K-07](../00-framing/README.md#success-criteria))
+- Cost within the 300 EUR of [K-12](../00-framing/README.md#success-criteria)
+- The fablab's processes ([K-15](../00-framing/README.md#success-criteria), [AS-02](../00-framing/scope.md#assumptions)) and its stock sheets ([K-11](../00-framing/README.md#success-criteria))
 
 ## Considered options
-
-For each part, the options compared, the chosen one first:
 
 - **Lug:**
   - a slice of steel angle L 100 × 50 × 8, hung inside the tray and screwed through the wall
@@ -45,112 +45,79 @@ For each part, the options compared, the chosen one first:
   - one 6.5 mm birch plywood plate
   - a runner, two stems and a tab, as plywood strips (ADR-0028's wording)
   - a 9 mm plywood plate
-  - a metal sheet frame
+  - a 3 mm aluminium plate cut on the CNC router
 - **Joint between the side frame and a lug:**
   - a groove in the lug and a frame bracket filling the window under it
-  - an angle bracket screwed to the lug's top face (the "stem bracket" of the earlier plan)
+  - an angle bracket screwed to the lug's top face
   - pins or screw heads beside the frame
-- **Top lug rail:**
-  - a 6 mm bright steel square bar
-  - a steel flat bar on edge
-  - an aluminium square bar
-  - a plywood or plastic strip
-- **Runner rail:**
-  - a 9 mm plywood board standing on the carcass bottom
-  - a rail on posts
-- **Sliding faces:**
-  - UHMW-PE film tape
-  - bare steel and plywood
-  - PTFE tape
 
 ## Decision outcome
 
-Chosen options: "steel angle lug, 6.5 mm plywood side frame held by a groove and a frame bracket, 6 mm steel square top lug rail, 9 mm plywood runner rail on the carcass bottom, UHMW-PE tape". Each is the simplest catalogue choice that passes its strength and stiffness checks within the stack. The five part models in `cad/parts/` check them. `cad/assemblies/tray-side-3d.scad` shows a tray side assembled, and `cad/assemblies/bill-of-materials.scad` lists them.
+Chosen options: "steel angle lug, 6.5 mm plywood side frame, held by a groove and a frame bracket". Each is the simplest catalogue choice that passes its strength checks within the stack. The models are `cad/parts/lug.scad`, `side-frame.scad` and `frame-bracket.scad`; `cad/assemblies/tray-side-3d.scad` shows a tray side assembled.
 
 ### The lug (P-01)
 
-- **Stock:** a 36.8 mm slice of steel angle L 100 × 50 × 8 (H-01, S235JR or S275JR, [S-83](../00-framing/risks.md#sources)). All 24 lugs are the same part.
-- **Fitting:**
-  - The long leg is the lug. It passes through a slot in the tray side wall, sawn to 96.4 mm so that it ends beyond the pins.
-  - The short leg hangs down inside the tray, against the wall. Two M6 × 16 countersunk screws (H-05), put in from outside the wall, are tapped into it. So no nut sits in the gap and no screw tip enters the tray.
-  - Hanging down keeps the short leg under the sloping edge of the side wall at the front lug, where pointing up would cross it, and 3 mm above the tray floor.
-- **Strength:** 39 N/mm² at the rail with the fork's push, against 157 N/mm² allowed, with a load factor of 1.5 and a yield margin of 1.5 (both estimates).
-- **Sag at the rail:** 0.045 mm, root rotation in the plywood wall included, within its 0.05 mm share of the 0.15 mm support sag.
-- **Bearing on the plywood wall:** at most 2.5 N/mm², against 5 N/mm² allowed (an estimate).
+- **Stock:** a 36.8 mm slice of steel angle L 100 × 50 × 8 (H-01, S235JR, [S-83](../00-framing/risks.md#sources)). All 24 lugs are the same part.
+- **Fitting:** the long leg passes through a slot in the tray side wall and is sawn to 96.4 mm, so that it ends beyond the pins. The short leg hangs down inside the tray against the wall. Two M8 × 16 countersunk screws (H-05), put in from outside the wall, take 7 mm of thread in it, so no nut sits in the gap and no screw tip enters the tray. Above the front lug the wall keeps a boss of at least 6 mm of plywood over the slot.
+- **Shaping:** a 2 mm groove across the top face for the frame; 45° lead-in chamfers of 4 mm under both ends, which take a lug onto its rail or pin ([ADR-0028](0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md)). The angle's root fillet sits in the slot's 5 mm chamfer and a 0.6 mm relief routed in the wall, so the short leg bears flat.
+- **Figures** (per part in [parts.md](../02-design/parts.md)): every stress is under a third of the allowed 157 N/mm², and the wall bears at most 2.4 N/mm² against 5. The back lug's sag at the rail, with the rail and frame loads of one top transfer together, is 0.023 mm, the wall's give under the short leg included, within the lug's 0.03 mm share. The wall's bending out of its plane would add about 0.13 mm (an estimate); the model reports it as open, and the next study must solve it (tray-support.md §3).
 
 ### The side frame (P-05)
 
-- **Stock:** one 6.5 mm birch plywood plate per tray side ([S-23](../00-framing/risks.md#sources)), 12 in all, cut on the laser (305 × 610 mm bed) or on the CNC router with dog-bone corners in the windows.
-- **Shape:** it has the tray side's outline. Its bottom edge is the runner and its top edge behind the slope is the tab.
-- **Why a plate:** it is rigid in its plane, which the tab-give limit asks for, and it is one part instead of four strips and their joints. Between its runner and its tab it stays in a band that clears the runner rail and the lip by 7 mm. The side view now draws it, and checks that band.
-- **Front lug window:** to keep 6 mm of plywood around this window, the plate rises up to 12.6 mm above the sloping side wall there. This is outboard of the guard and within the tray's height.
+- **Stock:** one 6.5 mm birch plywood plate per tray side ([S-23](../00-framing/risks.md#sources)), 12 in all, 218 × 134.6 mm, cut on the laser (305 × 610 mm bed, [S-20](../00-framing/risks.md#sources)).
+- **Shape:** the tray side's outline. Its bottom edge is the runner, its top edge behind the slope is the tab, and between them it clears the runner rail and the lip. Around the front lug's window it rises up to 13.9 mm above the sloping wall, outboard of the guard.
+- **Why a plate:** it is rigid in its plane, which the tab-give limit asks for, and it is one part instead of four strips and their joints.
 - **Why 6.5 mm:** 9 mm plywood would make the runner layer 12 mm and the strip 85.8 mm, over the 84 mm of ADR-0029.
 
 ### The joint (P-02)
 
-- **Location:** each lug passes through a window in the plate.
-- **Assembly order:**
-  1. The window passes the lug with 1 mm of play while the plate slides onto both lugs from their free ends.
-  2. Its top edge then drops into a 2 mm groove sawn and filed across the lug's top face. The groove locates the plate across the width.
-  3. A frame bracket (P-02, a 30 mm slice of L 20 × 20 × 3, H-03) is pushed in under the lug. Its short leg, sawn to the plate's thickness, fills the window below the lug.
-  4. Its other leg, against the plate's outer face, takes two M4 × 10 countersunk screws (H-06) from the guard side, tapped into it.
-- **Room:** nothing of the joint leaves the runner layer, which is the plate plus the bracket's 3 mm: 9.5 mm. The strip needs 83.3 mm.
-- **Load path:** the lip load goes through the window's top edge into the groove, and the runner load through the bracket into the lug's underside. Both bear at most 1.2 N/mm².
-- **Tab give:** the back lug's bending at the groove and the frame's fit play together give 0.075 mm of the 0.15 mm limit. The other 0.07 mm is left to the lip and its hangers.
-
-### The top lug rail (P-03)
-
-- **Stock:** a 203.2 mm bright steel square bar of 6 mm (H-02, EN 10278, [S-84](../00-framing/risks.md#sources)) under 0.3 mm of UHMW-PE tape. It replaces the estimated 8 × 6 mm rail. It is held on the standoffs of the side view by three M3 countersunk screws from the top, the heads under the tape (H-09).
-- **Strength over the 75 mm free span:** simply supported with the lug at mid-span, 142 N/mm² against 157 N/mm² allowed.
-- **Sag:** 0.071 mm, within its 0.08 mm share. The standoffs keep a 0.02 mm share for the next slice.
-
-### The runner rail (P-04)
-
-- **Stock:** a 468 × 23.7 mm board of 9 mm birch plywood on edge, the trays' board ([T-19](../00-framing/spike.md)), under UHMW-PE tape. It replaces the estimated rail on posts.
-- **Mounting:** it stands on the carcass bottom over its whole length, held by three small angle brackets (H-07, H-08) below every lug path. The tray at the bottom transfer bears straight down through it. A 10 mm plywood rail on posts would sag about 1 mm between posts.
-
-### The sliding faces (H-04)
-
-- **Tape:** 0.3 mm UHMW-PE film tape, 3M 5423 ([S-85](../00-framing/risks.md#sources)), on the top lug rail and the runner rail.
-- **Friction:** the 0.15 sliding friction of ADR-0030 is an estimate for this pair (R-30). Plywood or steel without it would need grease near food.
-- **Wear:** the tape is the wear part, replaced on its own.
+- **Assembly:**
+  1. The plate slides onto both lugs from their free ends, the windows passing the lugs with 1 mm of play.
+  2. Its windows' top edges drop into the lugs' grooves, which locate it across the width.
+  3. A frame bracket (P-02, a 30 mm slice of L 20 × 20 × 3, H-03) is pushed in under each lug. Its short leg, sawn to the plate's thickness, fills the window below the lug. The window's lower outer edge is filed to a 4 mm chamfer, larger than the angle's root fillet, so the bracket bears on the plate.
+  4. Two M4 × 10 countersunk screws (H-06) go from the guard side through the plate into the bracket's other leg.
+- **Room:** nothing of the joint leaves the runner layer, which is the plate plus the bracket's 3 mm: 9.5 mm.
+- **Load path:** the lip load goes through the window's top edge into the groove (1.3 N/mm²), the runner load through the bracket into the lug's underside (1.9 N/mm² on the window's edge less its chamfer).
+- **Tab give:** the frame pivots on its lugs: the back lug's groove goes down, the front lug comes up within the play of its window. With both lugs' steel and roots, the tab gives 0.013 mm, within the frame's 0.08 mm share of the 0.15 mm limit; the rest is left to the lip and its hangers.
+- **Repair:** lugs, frames and brackets are not wear parts. The M8 heads face the 25 mm gap and the frame's M4 heads face the guard, so none can be reached with the tray in the unit (a 5 mm hex key's short arm, about 25 to 28 mm, does not fit square in the gap). A repairer takes the tray out of the unit as D-18 allows, at the top place towards the front, with the guard and front parts that block that path off (tray-support.md §1; those parts belong to the next slices, which must make them removable with K-08's tools). Out of the unit, the frame brackets, the frame and the lugs come off with a 2.5 and a 5 mm hex key. The runner rail, which the frame's runner slides on, is the wear part of that pair and comes out in place ([ADR-0033](0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md)). If the runner edge itself wears, replacing a frame does not meet K-07's 15 minutes ([R-35](../00-framing/risks.md#register)).
 
 ### Consequences
 
 - **Good:**
-  - Every part is cut from catalogue stock: steel angle and bar sold by the metre, 6.5 and 9 mm birch plywood, standard metric screws (M3, M4, M6 ISO 10642, needing 2, 2.5 and 4 mm hex keys) and DIY-store brackets.
-  - Each bought item has an alternative in the bill of materials.
-  - The part models check strength, stiffness, fit and room against the shared parameters, with 18 breaking runs. The bill of materials comes from the code (`scripts/bom.sh`).
-  - The build now uses laser cutting and CNC routing ([K-15](../00-framing/README.md#success-criteria)).
+  - Every part is cut from catalogue stock: steel angle sold by the metre (about 23 GBP a metre, [S-83](../00-framing/risks.md#sources); the lugs need 0.93 m), 6.5 mm birch plywood, ISO 10642 screws in two sizes. The steel of slice 1 costs an estimated 50 EUR of K-12's 300 EUR. Each bought item has an alternative in the bill of materials.
+  - With ADR-0033, slice 1 uses three screw sizes (M4, M8 and 4 mm wood screws) and two tool types to put together and repair (hex keys and a screwdriver), and no glue. `bill-of-materials.scad` checks K-08, K-09 and K-15.
+  - The part models check strength, fit and room against the shared parameters, with breaking runs listed in their headers.
 - **Bad:**
-  - The steel parts need metalwork that the reference fablab table does not list: a metal saw, a file, a drill press and M3, M4 and M6 taps. That is 24 lugs, each sawn twice, grooved, drilled and tapped. It is common in fablabs but an assumption to check with [Q-05](../00-framing/scope.md#open-questions).
-  - Two plywood thicknesses join the 12 and 18 mm of [AS-04](../00-framing/scope.md#assumptions): 9 mm, which the trays already use, and 6.5 mm for the side frames (0.35 m² of bounding boxes). The nesting check of [K-11](../00-framing/README.md#success-criteria) must count them.
-  - The margins are thin and rest on estimates. The top lug rail is at 91 % of its allowed stress and 88 % of its sag share. The lug is at 91 % of its sag share, through the across-ply modulus of the wall (an estimate).
-  - The frame fit play (0.05 mm, the bracket filed to a push fit) adds to the pin error under the lip. That leaves about 0.22 mm, under the 0.25 mm the side view asks for. The lip slice must recover it, for example with a lip set in height at assembly ([R-31](../00-framing/risks.md#register)).
-  - The lugs' short legs take 0.6 % of each tray's volume, not deducted from [K-02](../00-framing/README.md#success-criteria) (its margin is 2.7 %).
+  - The lug's support is not stiff enough as long as it is fixed to the plywood wall alone: the steel meets its share, the wall does not (tray-support.md §3). The fitting may change after that study, for example to a tube or a couple through the tray floor.
+  - This widens C-03: the steel parts need a metal saw, a file, a drill press, an M4 and an M8 tap, tools that the reference fablab table does not list ([Q-05](../00-framing/scope.md#open-questions)). That is 24 lugs, each sawn twice, grooved, chamfered, drilled and tapped, and 24 brackets.
+  - K-08 holds only if "building and repairing" means putting the unit together and repairing it, not making its parts: counted with the making tools above, building needs at least six tool types. This reading is Claude's; the maintainer is asked to confirm it, or K-08 fails.
+  - K-11 fails as the framing stands: with the 6.5 mm sheet of the side frames, the 9 mm of the trays (a spike value, [T-19](../00-framing/spike.md)) and the 12 and 18 mm of [AS-04](../00-framing/scope.md#assumptions), one unit needs four thicknesses, so at least four stock sheets, against two. The 6.5 mm sheet would carry only 0.29 m² of parts. [Q-04](../00-framing/scope.md#open-questions) holds the number of stock sheets as an estimate to confirm; the carcass slice will propose either fewer thicknesses or a revised K-11.
+  - The frame's fit play adds to the pin error under the lip. To keep the 0.25 mm asked, the lip play went from 1 to 1.05 mm and the tilt allowance from 4 to 4.1 mm, which takes 0.1 mm off the item height (now 124.6 mm). The lip margin is 0.273 mm, so 0.023 mm is left for the other heights ([R-31](../00-framing/risks.md#register)).
+  - The lugs' short legs take 0.6 % of each tray's volume, not deducted from [K-02](../00-framing/README.md#success-criteria) (the model gives 24.4 % against 24 %).
+  - The tray grows from the 2 kg estimate to about 3 kg (boards 1.07 kg, lugs 1.28 kg, frames, brackets, screws and mat). The margins of the transfers and of the top lug rail shrink with it (ADR-0033).
 - **Neutral:** ADR-0028 is unchanged in function. Its "stems" become the plate, and its note says so.
 
 ### Confirmation
 
-- **Automated:** the part models and the tray-side assembly pass `openscad --hardwarnings` with every check, and each breaking run listed in their headers stops with an error. `scripts/bom.sh` writes `build/bom.md`.
-- **Manual:** before the full build, the joint gets a fit trial on offcuts: a plate sliding onto two grooved lugs, the brackets pushed in, the play under a feeler gauge. The sag of the back lug's support gets measured on the mock-up ([R-31](../00-framing/risks.md#register)).
+- **Automated:** the three part models and the tray-side assembly pass `openscad --hardwarnings` with every check, and each breaking run in their headers stops with an error. The open stiffness items print as INFO lines until the next study turns them into checks.
+- **Manual:** before the full build, the joint gets a fit trial on offcuts: a plate sliding onto two grooved lugs, the brackets pushed in, the play under a feeler gauge. The plywood corner under a lug gets the load test of tray-support.md §3.
 
 ## Pros and cons of the options
 
 ### Lug: aluminium angle
 
 - Good, because it is light and easy to saw and tap
-- Bad, because the lug would sag about 0.1 mm at the rail, twice its share, and M6 threads in aluminium wear with repairs
+- Bad, because with a third of steel's modulus (70 000 against 210 000 N/mm²) its cantilever would sag about 0.08 mm at the rail, over the 0.05 mm share, and M8 threads in aluminium wear with repairs
 
 ### Lug: steel flat bar with a nut plate
 
 - Good, because it is the simplest stock
-- Bad, because a bar through the wall takes the lug's moment only with a second fixing inside the tray: a plate or block, so two parts and more screws for what the angle's short leg does alone
+- Bad, because a bar through the wall takes the lug's moment only with a second fixing inside the tray, a plate or a block: two parts and more screws for what the angle's short leg does alone
 
 ### Lug: printed or plywood
 
 - Good, because it uses the fablab's own processes
-- Bad, because at 80 mm reach it would bend tens of times more than the 0.05 mm share, and creep under a resting tray
+- Bad, because a PLA or plywood section the size of the steel one (modulus about 3 500 and 9 000 N/mm², estimates) would sag 25 to 60 times as much, about 0.6 to 1.6 mm, and creep under a resting tray
 
 ### Side frame: runner, stems and tab as strips
 
@@ -159,56 +126,26 @@ Chosen options: "steel angle lug, 6.5 mm plywood side frame held by a groove and
 
 ### Side frame: 9 mm plywood
 
-- Good, because it uses one thickness fewer (the trays' board)
+- Good, because the trays may use the same board
 - Bad, because the runner layer becomes 12 mm and the strip 85.8 mm, over the 84 mm of ADR-0029
 
-### Side frame: metal sheet
+### Side frame: 3 mm aluminium plate
 
-- Good, because it would be thin and stiff
-- Bad, because the reference fablab cannot cut it: the laser is a CO2 laser for wood and plastics
+- Good, because it would give back 3.5 mm of strip width, and a CNC router can cut it with a single-flute bit
+- Bad, because it adds a sheet material and a router setup that the reference fablab table does not list, costs more than plywood, and its thin edges would bear harder on the lug's groove and the bracket
 
 ### Joint: angle bracket on the lug's top face
 
-- Good, because it is the obvious joint, and the earlier plan named it
-- Bad, because its horizontal leg would lie on the lug outside the runner layer, in the rail and transfer layers, taking 3 mm of the 5 mm running clearance to the transfer chain and the rail's flat-bar standoff
+- Good, because it is the obvious joint
+- Bad, because its horizontal leg would lie on the lug outside the runner layer, in the rail and transfer layers, taking 3 mm of the 5 mm running clearance to the transfer chain
 
 ### Joint: pins or screw heads beside the frame
 
 - Good, because they need no groove
 - Bad, because the 2 mm clear bands on either side of the runner layer cannot hold them, and on the guard side they would reach the guard slot
 
-### Top lug rail: steel flat bar on edge (8 × 6)
-
-- Good, because it is stiffer
-- Bad, because it raises the rail 2 mm: the flat-bar standoff under it would drop under its 3 mm minimum (side view)
-
-### Top lug rail: aluminium square bar
-
-- Good, because it is light
-- Bad, because it would sag about three times more, over its share
-
-### Top lug rail: plywood or plastic strip
-
-- Good, because it uses the fablab's own processes
-- Bad, because over the 75 mm free span it would sag far over its share
-
-### Runner rail: a rail on posts
-
-- Good, because it uses less board
-- Bad, because a 10 mm plywood rail sags about 1 mm between posts; the board standing on the carcass bottom has nothing to bend
-
-### Sliding faces: bare steel and plywood
-
-- Good, because it needs no extra part
-- Bad, because the friction would be higher and less certain than the 0.15 of ADR-0030, grease near food is unwelcome, and the rails themselves would wear
-
-### Sliding faces: PTFE tape
-
-- Good, because it has lower friction
-- Bad, because it wears faster than UHMW-PE under a sliding lug; it is kept as the alternative in the bill of materials
-
 ## More information
 
-- Models: `cad/parts/lug.scad`, `frame-bracket.scad`, `side-frame.scad`, `top-lug-rail.scad`, `runner-rail.scad`; `cad/assemblies/tray-side-3d.scad`, `bill-of-materials.scad`; the list of parts in [parts.md](../02-design/parts.md).
-- The A2 width stack now lives in `cad/lib/parameters.scad` (`a2_layers_from_tray`), so that the part models take their lever arms from the same layers as the plan view.
-- Next slice of parts: the standoffs of the top lug rail and the shaft plate, the lip and its hangers (with the lip play), the pin brackets on the chain attachments, and the guard sheets.
+- Models: `cad/parts/lug.scad`, `frame-bracket.scad`, `side-frame.scad`; `cad/assemblies/tray-side-3d.scad`; renders by `scripts/render-parts.sh`; the list of parts in [parts.md](../02-design/parts.md).
+- The A2 width stack lives in `cad/lib/parameters.scad` (`a2_layers_from_tray`), so that the part models take their lever arms from the same layers as the plan view.
+- The aluminium and plastic figures scale the steel cantilever's 0.027 mm by the ratio of moduli; they are estimates.
