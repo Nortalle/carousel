@@ -29,7 +29,7 @@ the synonyms listed in the notes.
 | Full extension    | A runner that lets a drawer or pull-out come out by its whole depth                                          |                                                                             |
 | Guard | A fixed cover over a chain, belt or sprocket that keeps fingers out ([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md)) | |
 | Guide             | A fixed part that keeps a moving tray or part on its path                                                    |                                                                             |
-| Handle            | The part the user moves by hand to drive the mechanism                                                       | Crank or grip, settled in Step 2                                            |
+| Handle            | The part the user moves by hand to drive the mechanism                                                       | A crank of 125 mm radius on the worm shaft ([ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md)); its knob is settled with the part design |
 | Handle lock | The latch, moved by the flap, that stops the handle turning while the cabinet is open ([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md)) | |
 | Hanger | The part of a paternoster from which a tray hangs and pivots to stay level | |
 | Household         | The user who stores and takes items                                                                          | Avoid "end user", "customer"                                                |

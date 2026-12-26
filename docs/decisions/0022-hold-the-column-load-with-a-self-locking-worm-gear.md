@@ -36,7 +36,7 @@ The reverse-input lock is efficient, but its maker states it is "not suitable" w
 ### Consequences
 
 - Good, because smooth and holding in both directions with one part
-- Bad, because a self-locking worm has an efficiency of about 0.30 to 0.45 (guide values, [S-72](../00-framing/risks.md#sources)): the worst three column steps take about 32 to 48 turns at 20 N, and bringing the farthest tray forward about 43 to 59 s with the transfers and lever actions (time budget in the [mechanism](../02-design/mechanism.md#time-budget)); K-01 is raised accordingly ([D-13](../00-framing/scope.md#decisions))
+- Bad, because a self-locking worm has an efficiency of about 0.30 to 0.45 (guide values, [S-72](../00-framing/risks.md#sources)): the worst three column steps take about 32 to 48 turns at 20 N, and bringing the farthest tray forward about 43 to 59 s with the transfers and lever actions (time budget in the [mechanism](../02-design/mechanism.md#time-budget)); K-01 is raised accordingly ([D-13](../00-framing/scope.md#decisions)); with the ratios of [ADR-0030](0030-set-the-drive-ratios-and-k-01-at-70-s.md), 61.2 s and K-01 at 70 s
 - Bad, because self-locking is not guaranteed under vibration and depends on the ratio ([S-73](../00-framing/risks.md#sources)); the mock-up checks it ([R-28](../00-framing/risks.md#register))
 - Neutral, because the worm also gives the reduction the columns need
 
@@ -83,4 +83,4 @@ The mock-up of one column pair runs SC-05 and SC-06 with uneven loads, in both d
 
 ## More information
 
-Research on suppliers, 2026-12-26: Origin (Japan) locking clutches lock only 0.2 N·m; NTN and NSK seat-lifter clutches were found only as patents; no 3D-printable bidirectional lock was found. Review: [02-architecture-and-adr-0021-0022](../reviews/02-architecture-and-adr-0021-0022.md).
+Research on suppliers, 2026-12-26: Origin (Japan) locking clutches lock only 0.2 N·m; NTN and NSK seat-lifter clutches were found only as patents; no 3D-printable bidirectional lock was found. Review: [02-architecture-and-adr-0021-0022](../reviews/02-architecture-and-adr-0021-0022.md). Later: [ADR-0030](0030-set-the-drive-ratios-and-k-01-at-70-s.md) sets the worm at 1:15, module 2, and recalculates the time budget (61.2 s, K-01 70 s).

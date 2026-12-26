@@ -7,14 +7,15 @@
 //
 // Traces to: SC-01, SC-02, SC-07, SC-08, SC-09, SC-46; F1, F2, F5, F6 of
 // docs/02-design/mechanism.md; ADR-0020, ADR-0021, ADR-0023, ADR-0024,
-// ADR-0025, ADR-0026, ADR-0027, ADR-0028, ADR-0029; D-12, D-15, D-16; K-05, K-16, K-19;
+// ADR-0025, ADR-0026, ADR-0027, ADR-0028, ADR-0029, ADR-0030; D-12, D-15, D-16; K-05, K-16, K-19;
 // R-01, R-13, R-25, R-29.
 //
 // Estimates used (see cad/lib/parameters.scad): back allowance, plinth,
 // front thickness and clearance, worktop, chain, pin, lug, dog and
 // transfer sprocket sizes, lug positions, pin overhang direction and
 // offset, support error limit, shaft bracket depth, transfer supports
-// (rails, runners, lip, plays, tilt allowance, lead-in, load and friction),
+// (rails, runners, lip, plays, tilt allowance, lead-in, load, its position
+// and friction),
 // standoffs of the top lug rail (post_width, post_height, post_flat_min),
 // stiffness requirements (top_support_sag, tab_give), lug reach,
 // part clearance, front wall, hand allowance.
@@ -443,18 +444,15 @@ echo("CHECK", "a lug arriving low at its pin stays within the lug lead-in (ADR-0
 echo("INFO", "top transfer tilt", tilt, "degrees (lip play", hold_down_gap, "mm, tab give", tab_give, "mm, support sag", top_support_sag, "mm, over", tilt_arm,
      "mm); stiffness requirements for part design and the mock-up");
 
-// Sliding forces (estimates for the handle force K-03, R-03): bottom, the
-// tray on its runner; top, the back lug on its rail and the tab under the
-// lip, with the load centred in the tray.
-weight = (tray_load + tray_mass) * 9.81;
-cog_x = tray_depth / 2;
-rail_force = weight * (tray_depth - cog_x) / (tray_depth - lugs[1][0]);
-lip_force = rail_force - weight;
-echo("INFO", "sliding force at the forks, N: bottom transfer", slide_friction * weight,
-     "; top transfer", slide_friction * (rail_force + lip_force), "(rail", rail_force, "N, lip", lip_force, "N), with",
-     tray_load + tray_mass, "kg per tray and friction", slide_friction, ": to compare with K-03 through the drive ratio");
-echo("INFO", "each back lug carries about", rail_force / 2, "N on its", lug_reach, "mm cantilever at the top transfer (per side), and its joint the side frame's tipping moment,",
-     lip_force / 2 * tilt_arm / 1000, "N m per side (lip reaction on the tab arm): lug design, Step 2");
+// Sliding forces (estimates, R-03): bottom, the tray on its runner; top,
+// the back lug on its rail and the tab under the lip, with the load at the
+// front of the tray, the worst case (parameters.scad). The handle force
+// they need is checked in drive-train-2d.scad (K-03).
+echo("INFO", "sliding force at the forks, N: bottom transfer", bottom_slide_force,
+     "; top transfer", top_slide_force, "(rail", rail_force_max, "N, lip", lip_force_max, "N), with",
+     tray_load + tray_mass, "kg per tray, the load's centre of gravity", load_cog_front, "mm from the tray front, friction", slide_friction);
+echo("INFO", "each back lug carries up to", rail_force_max / 2, "N on its", lug_reach, "mm cantilever at the top transfer (per side), and its joint the side frame's tipping moment,",
+     lip_force_max / 2 * tilt_arm / 1000, "N m per side (lip reaction on the tab arm): lug design, Step 2");
 echo("INFO", "mountings: runner rail on posts from the floor and lip hung from the top rail, in the runner layer;",
      "top lug rail on two standoffs from the shaft plate, a post under its back end and a flat bar under its front part (checked);",
      "the guard islands inside the lug loops",

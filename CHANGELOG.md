@@ -9,6 +9,7 @@ question (Q-07 in `docs/00-framing/scope.md`).
 ## [Unreleased]
 
 ### Changed
+- ADR-0030 and D-17 (part answer to Q-04): a 1:15 module 2 worm, a 125 mm crank and a 1:1.5 transfer ratio, each motion sized to 85 % of K-03; K-01 set at 70 s (61.2 s in the model); new drive-train model checking K-01, K-03 for both motions, the worm's lead angle and torque rating; top transfer loads with the load at the tray front and the lip friction moment (side view); SC-04 with the load at the tray front; risks R-27, R-28 and R-30, sources S-81 and S-82.
 - ADR-0029 and D-16 (part answer to Q-04): side strips of 84 mm, trays of about 346 mm, items of about 126 mm with no carrier room, a 15 mm tray front wall, K-02 lowered to 24 % on a fixed base; the plan-view model checks K-02 (SC-11) and the strip; risk R-29 and scenario SC-52 (items in a moving tray); the architecture-and-adr skill covers ADRs decided by Claude under the maintainer's delegation.
 - `.gitignore` ignores core dumps (`core`, `core.<pid>`).
 - Stiffness requirements of the top transfer supports (support sag, tab give) in the tilt checks; tilt allowance and lug lead-in 4 mm, items of 125.7 mm; review 02-openscad-modeling-transfer-supports-r3 and its producer's corrections.

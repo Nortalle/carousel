@@ -25,7 +25,7 @@ Every figure is an estimate for the reference cabinet
 | Item height per tray | 126 mm (125.7) | tray height 134.7 mm (684 − 2 × 25 − 3 × 165.1 − 4 mm kept for the tilt of a top transfer, [ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md); the 1.4 mm the chain pitch adds over 164.75 mm comes off the trays, and the gaps between stacked trays grow to 30.4 mm) − 9 mm tray floor; no room left for carriers, since the drive sits in the side strips ([D-16](../00-framing/scope.md#decisions)); was 96 mm with T-19's 30 mm per place |
 | Worst imbalance in one step | 294 N | 3 trays × 10 kg design load ([K-04](../00-framing/README.md#success-criteria)) × 9.81 m/s², one column loaded and the other empty ([SC-05](../01-scenarios/README.md#scenarios), [R-24](../00-framing/risks.md#register)); tray weights cancel |
 | Work in the worst step | 49 J | 294 N × 0.165 m; it sets the gear ratio. Over three consecutive steps the worst load pattern lifts 81 J in total (all 64 patterns of 6 trays, review of this document) |
-| Work at the handle per turn | 10 J | 20 N ([K-03](../00-framing/README.md#success-criteria)) × 2π × 80 mm crank radius (radius: estimate) |
+| Work at the handle per turn | 15.7 J | 20 N ([K-03](../00-framing/README.md#success-criteria)) × 2π × 125 mm crank radius ([ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md); was 10 J with an 80 mm estimate, the figure the sequencing table below uses) |
 | Height left for carriers, turnarounds and transfer loops | 0 mm | was 4 × 30 mm per place in T-19; the side-view model fits the turnarounds and transfer loops in the 25 mm gaps and the side strips, so this room returned to the items ([D-16](../00-framing/scope.md#decisions)) |
 
 ## Functions
@@ -101,22 +101,30 @@ directions ([D-12](../00-framing/scope.md#decisions)).
 Relaxing K-01 or lowering K-04 changes the framing and goes through
 [Q-04](../00-framing/scope.md#open-questions).
 
-**Decided:** F3-D, the selector lever ([ADR-0021](../decisions/0021-sequence-the-motions-with-a-selector-lever.md)), and F4-A, a self-locking worm gear in the column drive ([ADR-0022](../decisions/0022-hold-the-column-load-with-a-self-locking-worm-gear.md)); the transfers keep their own efficient ratio. K-01 becomes about 60 s ([D-13](../00-framing/scope.md#decisions), to confirm). Two interlocked handles are a variant of F3-D. The reverse-input lock (F4-B) was set aside: its maker states it is not suitable where the load drives, which happens in about half of the uneven steps ([S-70](../00-framing/risks.md#sources)).
+**Decided:** F3-D, the selector lever ([ADR-0021](../decisions/0021-sequence-the-motions-with-a-selector-lever.md)), and F4-A, a self-locking worm gear in the column drive ([ADR-0022](../decisions/0022-hold-the-column-load-with-a-self-locking-worm-gear.md)); the transfers keep their own efficient ratio. K-01 became about 60 s ([D-13](../00-framing/scope.md#decisions)), then 70 s with the drive ratios of [ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md). Two interlocked handles are a variant of F3-D. The reverse-input lock (F4-B) was set aside: its maker states it is not suitable where the load drives, which happens in about half of the uneven steps ([S-70](../00-framing/risks.md#sources)).
 
 ### Time budget
 
-To bring the farthest tray forward, turning the shorter way (3 cycles, from
-`b3_cycle.py`); at one turn of the handle a second; estimates:
+Set by [ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md) and checked by `cad/assemblies/drive-train-2d.scad`
+on every render. The farthest tray is 3 cycles from the front turning the
+shorter way (the model follows the cycle). The drive: the handle, a 125 mm
+crank, on the shaft of a 1:15 single-start worm of module 2 whose wheel sits
+on a column sprocket shaft (one shaft turn a step); a 1:1.5 chain stage to
+the transfer shafts (two shaft turns a stroke). Each motion is sized to at
+most 85 % of K-03, 17 N, at the estimated values. At one turn of the handle
+a second; estimates:
 
-| Part | η = 0.45 | η = 0.30 | Inputs |
-| --- | --- | --- | --- |
-| Column steps | 32 s | 48 s | 3 × 49 J / (η × 10 J per turn) |
-| Transfers | about 4.5 s | about 4.5 s | 3 × about 1.5 turns, own efficient ratio (estimate) |
-| Lever actions | about 6 s | about 6 s | 5 actions at about 1.2 s |
-| **Total** | **about 43 s** | **about 59 s** | |
+| Part | Time | Inputs |
+| --- | --- | --- |
+| Column steps | 45 s | 3 steps × 15 turns; worst step 16.6 N at the handle: 8.99 N·m on the wheel (294 N imbalance plus 3 % chain losses at the 26.5 mm sprocket radius, three stages at 0.93), worm starting at 0.30 (4.57° lead, flank friction 0.18), handle side 0.95 |
+| Transfers | 9 s | 3 strokes × 3 turns; 14.1 N at the handle: 109.2 N at the forks with the load at the tray front and the top tray moving backwards, 10-tooth shafts, chain stage 0.85 |
+| Lever actions | 7.2 s | 6 actions at about 1.2 s (the lever moves before each motion in the worst case) |
+| **Total** | **61.2 s** | K-01: 70 s ([D-17](../00-framing/scope.md#decisions)) |
 
-Turning the longer way takes up to 5 cycles, about 70–100 s, hence a
-tray-position indicator ([R-27](../00-framing/risks.md#register)).
+Turning the longer way takes up to 5 cycles, 102 s, hence a tray-position
+indicator ([R-27](../00-framing/risks.md#register)). The earlier budget (43 to
+59 s, 80 mm crank, 1.5 turns a transfer) set K-01 at about 60 s with
+[D-13](../00-framing/scope.md#decisions).
 
 ## F1: column step
 
@@ -199,8 +207,9 @@ estimates.
   ([S-75](../00-framing/risks.md#sources); no extended-pin chain was found in
   a European catalogue). The lugs reach 80 mm (A2) to 78 mm (A) across the gap
   and the inner layers: their bending is checked with the tray design. At the
-  top transfer each back lug carries about 115 N alone on that cantilever
-  (ADR-0028), the largest lug load. Guards
+  top transfer each back lug carries up to 182 N alone on that cantilever,
+  with the load at the tray front and the tray moving backwards (ADR-0028,
+  ADR-0030), the largest lug load. Guards
   over the inner layers need slots along the lug paths.
 - Checked in the side view (2026-12-26): both lugs moving past the pins,
   the transfer sprockets and the shaft brackets. Checked in the plan view:
@@ -292,19 +301,23 @@ checks, with the estimates of `cad/lib/parameters.scad`:
   play, plus the give of the supports, which the model takes as stiffness
   requirements for part design and the mock-up (estimates): at most 0.15 mm
   of sag on the back lug's support path (rail, standoffs, lug) and 0.15 mm
-  of give at the tab and the lip. Each 0.1 mm at the back lug adds about
+  of give at the tab and the lip, under the worst loads below (364 N on the
+  rails, 246 N on the lip). Each 0.1 mm at the back lug adds about
   0.39 mm to the front drop, each 0.1 mm at the tab or the lip about
   0.29 mm. The front drops 3.9 mm, which the 4 mm kept in the tray height
   takes (30.4 mm between stacked trays at rest, 25.8 mm tilted with the tray
   below 0.73 mm high on its pins); its front lug arrives 3.3 mm low at its
   pin, which a 4 mm lead-in chamfer on the lug takes. Through the side
   frame, the back-lug joint also takes the tray's tipping moment, about
-  3.1 N·m per side. Sliding
-  forces at the forks, estimates with 12 kg per tray and UHMW-PE strips
-  (friction 0.15): about 18 N at the bottom and 51 N at the top, where the
-  top lug rails (one per side) carry 1.95 times the tray weight (229 N, about 115 N per side)
-  and the lip 0.95 times; to compare with the 20 N handle force of K-03
-  through the drive ratio.
+  6.9 N·m per side in the worst case. Sliding forces at the forks,
+  estimates with 12 kg per tray, the load's centre of gravity 50 mm from
+  the tray front and UHMW-PE strips (friction 0.15): about 18 N at the
+  bottom and 92 N at the top. With the tray moving backwards, the friction
+  at the lip, 58 mm above the rail, adds to the tipping moment: the top lug
+  rails (one per side) carry 3.09 times the tray weight (364 N, 182 N per
+  side) and the lip 2.09 times (2.62 and 1.62 moving forwards; 1.95 and
+  0.95 with the load centred and no friction moment). The drive-train model
+  checks them against K-03 (ADR-0030).
 
 It reports what the side view cannot settle: the transfer loops cross the
 column sprockets, and the forks cross the support pins, so they need separate
@@ -359,5 +372,13 @@ guards do not fit in the strip.
 
 ## Next steps
 
-1. The maintainer confirms the K-01 value; the framing changes (strip width,
-   tray width, item height, K-02) are set by [D-16](../00-framing/scope.md#decisions), open to challenge.
+1. The framing changes (strip width, tray width, item height, K-02, K-01) are
+   set by [D-16](../00-framing/scope.md#decisions) and [D-17](../00-framing/scope.md#decisions), open to challenge.
+2. Place the drive in the models: the worm set (a commercial-grade module 2
+   set with a second supplier, or the HPC set of [S-82](../00-framing/risks.md#sources)), the 1:1.5
+   transfer stage to both transfer shafts, the selector and its interlock,
+   and the crank's 250 mm sweep, clear of the open flap
+   ([ADR-0024](../decisions/0024-open-the-top-place-with-a-transparent-drop-down-flap.md)), with the handle lock ([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md)) and within
+   [K-16](../00-framing/README.md#success-criteria).
+3. Parts (`P-xx`), bought items (`H-xx`) and the bill of materials, starting
+   with the lug, the stem bracket and the rails, with their load checks.

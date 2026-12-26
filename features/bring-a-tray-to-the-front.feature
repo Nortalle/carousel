@@ -38,7 +38,7 @@ Feature: Bring a tray to the front
     Given a prototype whose trays carry <load>
     And the chosen tray in the place farthest from the front opening
     When a user brings the chosen tray to the front opening by hand, turning the shorter way
-    Then the measured time is at most the 60 s of K-01
+    Then the measured time is at most the 70 s of K-01
 
     Examples:
       | load                                             |
@@ -47,10 +47,15 @@ Feature: Bring a tray to the front
       | the design load of K-04 on the back column only  |
 
   @SC-04 @manual
-  Scenario: The handle force stays low with every tray loaded
-    Given a prototype with every tray at the design load of K-04
-    When a user runs the drive through a whole cycle
+  Scenario Outline: The handle force stays low with every tray loaded
+    Given a prototype with every tray at the design load of K-04, <placed>
+    When a user runs the drive through a whole cycle in each direction
     Then the peak force measured at the handle with a force gauge is at most the 20 N of K-03
+
+    Examples:
+      | placed                                   |
+      | spread evenly over each tray             |
+      | in a row against the front wall of each tray |
 
   @SC-05 @manual
   Scenario Outline: The handle force stays low with uneven loads

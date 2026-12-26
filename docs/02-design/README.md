@@ -16,15 +16,15 @@ traced to the [scenarios](../01-scenarios/README.md).
 - F1 column step: two offset loops per side, the tray held at two lugs, 08B chain ([ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md); [ADR-0026](../decisions/0026-step-the-columns-with-two-offset-loops-per-side.md))
 - F2 transfers: loops with forks of two dogs, fallback a swinging arm ([ADR-0025](../decisions/0025-transfer-trays-with-fork-dog-loops.md)); trays carried on rails and a lip in the side strips during a transfer ([ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md))
 - F3 sequencing: selector lever ([ADR-0021](../decisions/0021-sequence-the-motions-with-a-selector-lever.md))
-- F4 holding: self-locking worm gear ([ADR-0022](../decisions/0022-hold-the-column-load-with-a-self-locking-worm-gear.md)); K-01 about 60 s ([D-13](../00-framing/scope.md#decisions), to confirm)
+- F4 holding: self-locking worm gear ([ADR-0022](../decisions/0022-hold-the-column-load-with-a-self-locking-worm-gear.md)); drive ratios (1:15 worm, 125 mm crank, 1:1.5 transfers) and K-01 at 70 s ([ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md), [D-17](../00-framing/scope.md#decisions)); forces and time checked in `drive-train-2d.scad`
 - F5 front: fixed, with a transparent drop-down flap at the top place ([ADR-0024](../decisions/0024-open-the-top-place-with-a-transparent-drop-down-flap.md)); reach of R-25 settled by [D-15](../00-framing/scope.md#decisions)
 - F6 guarding: fixed guards and a handle lock while the cabinet is open ([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md))
 
 ## Open choices
 
 None for the functions. The framing figures that the side strips change
-(strip, tray width, item height, K-02) are set by [D-16](../00-framing/scope.md#decisions); still open: the
-K-01 value and the other values of [Q-04](../00-framing/scope.md#open-questions).
+(strip, tray width, item height, K-02) are set by [D-16](../00-framing/scope.md#decisions), K-01 by
+[D-17](../00-framing/scope.md#decisions); still open: the other values of [Q-04](../00-framing/scope.md#open-questions).
 
 Parts (`P-xx`), bought items (`H-xx`), parameters and assemblies get their
 documents once the functions are decided by ADRs.

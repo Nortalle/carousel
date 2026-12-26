@@ -36,7 +36,7 @@ Chosen option: "Selector lever", because, with manual sequencing, it needs the f
 - Good, because the interlock gives a rest position at the end of each motion, which the spike asked for
 - Bad, because a cycle takes two actions, and the user must learn the sequence (columns, then transfers)
 - Bad, because the lever, the dog clutch and the interlock must be designed to work with a closed fist
-- Bad, because with the worm gear the time to bring the farthest tray forward is about 43–59 s turning the shorter way, and up to about 70–100 s the longer way ([time budget](../02-design/mechanism.md#time-budget), [R-27](../00-framing/risks.md#register)); the user needs to know the shorter way, so a tray-position indicator is a design item
+- Bad, because with the worm gear the time to bring the farthest tray forward is about 43–59 s turning the shorter way, and up to about 70–100 s the longer way (61.2 s and 102 s with the ratios of [ADR-0030](0030-set-the-drive-ratios-and-k-01-at-70-s.md)) ([time budget](../02-design/mechanism.md#time-budget), [R-27](../00-framing/risks.md#register)); the user needs to know the shorter way, so a tray-position indicator is a design item
 - Neutral, because holding the running motion when the user lets go mid-step is decided by ADR-0022
 
 ### Confirmation

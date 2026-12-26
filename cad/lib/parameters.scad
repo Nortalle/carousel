@@ -3,8 +3,8 @@
 // Derived values are computed here, never typed elsewhere.
 // Traces to: docs/00-framing/README.md (target cabinet), D-08, D-10,
 // ADR-0020, ADR-0023, ADR-0024, ADR-0025, ADR-0026, ADR-0027, ADR-0028,
-// ADR-0029, D-15, D-16, K-02, K-05, K-19,
-// R-25; chain dimensions S-74.
+// ADR-0029, ADR-0030, D-13, D-15, D-16, K-01, K-02, K-03, K-05, K-19,
+// R-25, R-28, R-30; chain dimensions S-74, worm efficiency S-72, worm set S-82.
 
 // --- Cabinet (reference cabinet of the framing) ---
 carcass_depth = 560;        // Nobilia standard base cabinet (S-03)
@@ -79,7 +79,8 @@ post_width = 10;             // estimate: least length along the depth of a stan
 post_flat_min = 3;           // estimate: least thickness of a flat-bar standoff under the top lug rail
 post_height = 10;            // estimate: height of the post under the top lug rail's back end (the free strip runs the column height)
 // Stiffness requirements (ADR-0028), for part design and the mock-up: the
-// largest give allowed under the top transfer loads. Each 0.1 mm at the
+// largest give allowed under the worst top transfer loads (rail_force_max
+// and lip_force_max below, ADR-0030). Each 0.1 mm at the
 // back lug adds about 0.39 mm to the front drop of the tilted tray, each
 // 0.1 mm at the tab or the lip about 0.29 mm.
 top_support_sag = 0.15;      // estimate: sag of the back lug's support path (rail, standoffs, lug) under the rail load
@@ -93,6 +94,32 @@ lug_lead_in = 4;             // estimate: chamfer on the lugs' leading underside
 tray_load = 10;              // kg
 tray_mass = 2;               // kg
 slide_friction = 0.15;
+load_cog_front = 50;         // estimate: nearest the load's centre of gravity comes to the tray front (a row of jars against the front wall); the worst case for the top transfer
+gravity = 9.81;              // m/s2
+
+// --- Drive, functions F3 and F4 (ADR-0021, ADR-0022, ADR-0030) ---
+// The handle sits on the worm shaft; a selector lever with a dog clutch
+// chooses the motion (ADR-0021). The columns run through a single-start
+// worm whose wheel sits on a column sprocket shaft (ADR-0022), the transfer
+// loops through their own chain ratio.
+handle_force_max = 20;       // K-03, N
+force_margin = 0.85;         // ADR-0030: each motion is sized to at most 85 % of K-03 at the estimated values
+crank_radius = 125;          // ADR-0030 (was 80 mm, estimate): handle radius
+handle_speed = 1;            // estimate: handle turns per second at the K-03 force
+handle_efficiency = 0.95;    // estimate: handle-shaft bearings and the selector's dog clutch, before the worm
+worm_ratio = 15;             // ADR-0030: HPC Europe PWG2.0-15-1 wheel, 15 teeth, single start (S-82)
+worm_module = 2;             // S-82
+worm_diameter = 25;          // S-82: reference diameter of the PW2.0-1 worm (centre distance 27.5 mm, wheel 30 mm)
+worm_wheel_rating = 11.30;   // S-82: wheel torque, N m, at 100 r/min, a guide value
+worm_guide_lead = 4.1;       // S-72: a single-start worm at a 4 deg 6 min lead...
+worm_guide_efficiency = 0.45; // S-72: ...has a guide efficiency of 0.45 running; the running friction angle follows
+worm_friction_start = 0.18;  // estimate: effective flank friction at start under load, steel on bronze, lubricated
+column_drive_efficiency = 0.97 * 0.99 * 0.97; // estimates: spur pair to the back column, cross shaft bearings, link to the offset loops
+chain_friction = 0.03;       // estimate: chain and sprocket-bearing losses of the column loops, as a fraction of the weight they carry
+transfer_ratio = 1.5;        // ADR-0030: handle turns per transfer sprocket turn (for example a 10-tooth sprocket driving a 15-tooth one)
+transfer_efficiency = 0.85;  // estimate: dog clutch, chain stages and bearings from the handle to the transfer shafts
+lever_action_time = 1.2;     // estimate: one move of the selector lever, s
+k01_target = 70;             // K-01 (ADR-0030; was about 60 s, D-13), s
 lug_height = 65;            // option A reference only (plan view): one lug per side
 lug_thickness = 8;          // estimate: lug height
 part_clearance = 5;         // estimate: running clearance between drive parts
@@ -195,6 +222,34 @@ a2_lug_back_x = tray_depth - a2_lug_front_x;
 // bottom above the tray bottom] (ADR-0026): lug 0 drives the bottom
 // transfer, lug 1 the top transfer; each rests on a pin of its own loop.
 lugs = [[a2_lug_front_x, a2_lug_low], [a2_lug_back_x, a2_lug_low + a2_lug_rise]];
+
+// Loads (ADR-0028, ADR-0030): a tray at the design load, the load's centre
+// of gravity at x from the tray front, the tray's own at its middle. At the
+// top transfer the back lug rests on its rail (at the lug bottom) and the
+// tab at the tray back is held down by the lip (at the tray top); the fork
+// pushes at mid-lug. Friction at the rail and the lip opposes the motion, v
+// = +1 when the tray moves backwards (towards +x), -1 forwards; its moment
+// changes the lip force. Moments about the tray's front bottom corner give
+// the lip force (linear in it), the rail carries the weight and the lip.
+tray_weight = (tray_load + tray_mass) * gravity;
+function top_lip_force(load_x, v) =
+  let (mg = tray_load * gravity * load_x + tray_mass * gravity * tray_depth / 2,
+       hp = lugs[1][1] + lug_thickness / 2,
+       a = lugs[1][0] + v * slide_friction * (lugs[1][1] - hp),
+       b = tray_depth - v * slide_friction * (tray_height - hp))
+  (tray_weight * a - mg) / (b - a);
+function top_rail_force(load_x, v) = top_lip_force(load_x, v) + tray_weight;
+// The worst case puts the load at the front and moves the tray backwards
+// (the reverse cycle); both directions are reported.
+rail_force_max = max(top_rail_force(load_cog_front, 1), top_rail_force(load_cog_front, -1));
+lip_force_max = max(top_lip_force(load_cog_front, 1), top_lip_force(load_cog_front, -1));
+// Both transfers run at once (ADR-0020): sliding force on the forks.
+bottom_slide_force = slide_friction * tray_weight;
+top_slide_force = slide_friction * (rail_force_max + lip_force_max);
+// Column step: the worst imbalance, one column with its trays at the
+// design load and the other empty (SC-05, R-24); tray weights cancel.
+column_imbalance = (places_per_column - 1) * tray_load * gravity;
+column_carried = tray_count * tray_weight;   // every tray loaded, for the chain losses
 
 assert(gap >= 25, "K-05: the closing gap must be at least 25 mm");
 assert(pitch > gap + tray_wall, "the pitch leaves no room for a tray");

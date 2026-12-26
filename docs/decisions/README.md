@@ -41,6 +41,7 @@ Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
 | [0027](0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md) | Use 08B roller chain for the column and transfer loops | accepted |
 | [0028](0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md) | Carry transferring trays on rails and a lip in the side strips | accepted |
 | [0029](0029-widen-the-side-strips-lower-the-front-wall-and-the-volume-target.md) | Widen the side strips to 84 mm, lower the tray front wall to 15 mm and the usable-volume target to 24 % | accepted |
+| [0030](0030-set-the-drive-ratios-and-k-01-at-70-s.md) | Set the drive ratios (1:15 worm, 125 mm crank, 1:1.5 transfers) and K-01 at 70 s | accepted |
 
 ## Provisional choices
 
