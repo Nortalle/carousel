@@ -1,0 +1,212 @@
+// Plan view of the left side strip: the layers across the width (from the
+// carcass side towards the tray) for the two column options of F1, with
+// the transfer loops of F2-A. Option A: one loop per side, a support pin
+// under one lug at mid-depth, vertical guides against tilting. Option A2:
+// two loops per side, offset in depth, the tray held at two lugs at two
+// heights (diagonal hold), no guides. The view is a schematic top view at
+// the bottom place: depth to the right, width upwards; each band is a
+// width layer, with the parts in it drawn at their depth.
+//
+// Traces to: SC-08 (closing gaps), SC-11 (usable volume, K-02); F1, F2 of
+// docs/02-design/mechanism.md; ADR-0020, ADR-0023, ADR-0025; K-05; Q-04,
+// Q-09; R-01, R-22. Sources of drive widths: S-74, S-76.
+//
+// Estimates used (see cad/lib/parameters.scad): shaft plate, width
+// clearance, pin bearing, guide, bracket and shaft sizes, pulley flanges,
+// lug positions of A2.
+//
+// Render:
+//   openscad --hardwarnings -o build/side-strip-plan-2d.png --projection=o \
+//     --camera=0,0,0,0,0,0,2000 --viewall --autocenter --imgsize=1200,900 \
+//     --colorscheme=Tomorrow cad/assemblies/side-strip-plan-2d.scad
+// Checks only: openscad --hardwarnings -o build/side-strip-plan-2d.echo cad/assemblies/side-strip-plan-2d.scad
+// OpenSCAD exits 0 on a failed assert: look for "ERROR:" in the output.
+// Breaking runs: -D 'a2_lug_rise=15' (A2 lugs hit the other loop's pins),
+// -D 'a2_lug_front_x=90' (A2 loops overlap in the side view),
+// -D 'a2_lug_rise=30' (the upper lug leaves the range of the top transfer loop).
+
+include <../lib/kinematics.scad>   // includes parameters.scad
+
+// --- Presentation constants ---
+label_size = 7;
+legend_dx = 150;
+panel_dy = 160;
+layer_step = 0.2;
+
+// --- Colours (same kinds as side-view-2d.scad) ---
+colour_carcass = "#b9b2a6";
+colour_tray = [0.91, 0.53, 0.37];
+colour_chain = "#333333";
+colour_pin = "#000000";
+colour_lug = "#a0522d";
+colour_transfer = "#1f6f3f";
+colour_guard = [0.6, 0.6, 0.6, 0.6];
+colour_guide = "#7a6fb0";
+colour_gap = [0.85, 0.92, 1, 1];
+
+module layer(z, c) { color(c) translate([0, 0, z * layer_step]) linear_extrude(layer_step) children(); }
+
+// --- Stacks: [name, width, kind] from the carcass side ---
+column_w = drive_widths[column_drive][1];
+transfer_w = drive_widths[transfer_drive][1];
+
+// Side-view geometry per option, shifted from the one-lug layout of
+// kinematics.scad: column loops follow the lugs; each transfer loop sits at
+// the lug it drives (option A: the one lug; A2: bottom loop at the lower
+// front lug, top loop at the upper back lug).
+function lug_depths(option) = option == "A" ? [lug_x] : [a2_lug_front_x, a2_lug_back_x];
+function column_loop_xs(option) = [for (l = lug_depths(option))
+  each [front_loop_cx + (l - lug_x), back_loop_cx + (l - lug_x)]];
+function driven(option) = option == "A" ? [[lug_x, lug_height], [lug_x, lug_height]]
+  : [[a2_lug_front_x, a2_lug_low], [a2_lug_back_x, a2_lug_low + a2_lug_rise]];
+function transfer_sprockets(option) = let (d = driven(option))
+  [for (k = [0, 1]) let (c = (k == 0 ? bottom_transfer_c : top_transfer_c) + [d[k][0] - lug_x, d[k][1] - lug_height])
+   for (e = [-1, 1]) c + [e * transfer_straight / 2, 0]];
+
+// Transfer shafts: a transfer sprocket whose shaft would cross a column
+// sprocket or the column chain band cannot take its shaft from the carcass
+// side; it needs a bracket from the bottom or top rail, inboard of the
+// transfer layer.
+function stadium_distance(p, cx, y0, y1) = norm(p - [cx, min(max(p[1], y0), y1)]);  // to the loop's centre line
+function shaft_hits_column(p, option) =
+  max([for (cx = column_loop_xs(option))
+       let (yc = min(max(p[1], loop_bottom_y), loop_top_y), d = stadium_distance(p, cx, loop_bottom_y, loop_top_y))
+       ((p[1] != yc && d < sprocket_radius + chain_half_width + shaft_radius)
+        || abs(d - sprocket_radius) < chain_half_width + pin_radius + shaft_radius) ? 1 : 0]) == 1;
+function shafts_blocked(option) = [for (p = transfer_sprockets(option)) shaft_hits_column(p, option)];
+function needs_bracket(option) = max([for (b = shafts_blocked(option)) b ? 1 : 0]) == 1;
+
+function stack(option) = concat(
+  [["shaft plate", shaft_plate, "fixed"], ["column loop", column_w, "chain"], ["", width_clearance, "clear"],
+   ["pins under lugs", pin_bearing, "pins"], ["", width_clearance, "clear"],
+   ["transfer loop and forks", transfer_w, "transfer"]],
+  needs_bracket(option) ? [["", width_clearance, "clear"], ["transfer shaft brackets", bracket_width, "fixed"]] : [],
+  option == "A" ? [["", width_clearance, "clear"], ["vertical guides", guide_width, "guide"]] : [],
+  // ADR-0023: sheet guards over the inner layers, in their own width layer,
+  // slotted along the lug paths.
+  [["", width_clearance, "clear"], ["guards (slotted for lugs)", guard_thickness, "guard"]]);
+function stack_width(s) = len(s) == 0 ? 0 : s[len(s) - 1][1] + stack_width([for (i = [0 : len(s) - 2]) s[i]]);
+function strip_needed(option) = stack_width(stack(option));
+function tray_width(option) = inner_width - 2 * (strip_needed(option) + gap);
+
+// --- Checks ---
+for (o = ["A", "A2"]) {
+  echo("INFO", str("option ", o, ": transfer shafts blocked by a column loop (bottom front, bottom back, top front, top back)"), shafts_blocked(o));
+  if (needs_bracket(o)) echo("INFO", str("option ", o, ": blocked shafts take brackets from the bottom or top rail, clear of the lug paths;"),
+    "without them the strip is", strip_needed(o) - bracket_width - width_clearance, "mm");
+}
+
+// A2: the two loops of one column must not overlap in the side view, so
+// both share one width layer; each lug passes the other loop's resting
+// pins with the running clearance thanks to the height offset.
+a2_loop_spacing = a2_lug_back_x - a2_lug_front_x;
+a2_loop_needed = 2 * (sprocket_radius + chain_half_width) + part_clearance;
+assert(a2_loop_spacing >= a2_loop_needed, str("A2: the two loops of a column overlap in the side view (", a2_loop_spacing, " < ", a2_loop_needed, ")"));
+echo("CHECK", "A2: loops of one column apart in the side view, one width layer", a2_loop_spacing, ">=", a2_loop_needed, "ok");
+a2_rise_needed = lug_thickness + 2 * pin_radius + part_clearance;
+assert(a2_lug_rise >= a2_rise_needed, str("A2: a lug passes the other loop's pins too closely (rise ", a2_lug_rise, " < ", a2_rise_needed, ")"));
+echo("CHECK", "A2: height offset between the two lugs clears the other loop's pins", a2_lug_rise, ">=", a2_rise_needed, "ok");
+// A2: each lug lies in the height range where the transfer loop that
+// drives it fits (the range of side-view-2d.scad: the bottom loop needs the
+// driven lug at least lug_low_limit up, the top loop at most lug_high_limit).
+lug_low_limit = lug_height - (bottom_transfer_c[1] - transfer_radius - dog_height - chain_half_width - bottom_y);
+lug_high_limit = lug_height + (top_y - (top_transfer_c[1] + transfer_radius + dog_height + chain_half_width));
+a2_lug_high = a2_lug_low + a2_lug_rise;
+assert(a2_lug_low >= lug_low_limit && a2_lug_high <= lug_high_limit,
+       str("A2: a lug leaves the range of its transfer loop (", a2_lug_low, ", ", a2_lug_high, " within ", lug_low_limit, " to ", lug_high_limit, ")"));
+echo("CHECK", "A2: lower lug fits the bottom transfer loop, upper lug the top one", [a2_lug_low, a2_lug_high], "within", [lug_low_limit, lug_high_limit], "ok");
+// The lug that a loop does not drive stays clear of it: the upper lug sits
+// above the bottom dogs' tips, the lower lug below the top dogs' tips.
+assert(a2_lug_high >= a2_lug_low + lug_thickness + part_clearance, "A2: the upper lug meets the bottom dogs");
+echo("CHECK", "A2: the lug a transfer loop does not drive clears its dogs", a2_lug_rise - lug_thickness, ">=", part_clearance, "ok");
+a2_fork_reach = fork_half + dog_length / 2 + lug_length / 2 + part_clearance;
+assert(a2_loop_spacing >= a2_fork_reach && stroke - a2_loop_spacing >= a2_fork_reach, "A2: a fork comes near the second lug");
+echo("CHECK", "A2: forks clear the second lug in depth", [a2_loop_spacing, stroke - a2_loop_spacing], ">=", a2_fork_reach, "ok");
+a2_front_loop_front = front_column_x + a2_lug_front_x - 2 * sprocket_radius - chain_half_width;
+a2_back_loop_back = back_column_x + a2_lug_back_x + 2 * sprocket_radius + chain_half_width;
+assert(a2_front_loop_front >= usable_front_x && a2_back_loop_back <= usable_back_x, "A2: a loop leaves the usable depth");
+echo("CHECK", "A2: loops within the usable depth", [a2_front_loop_front - usable_front_x, usable_back_x - a2_back_loop_back], ">=", 0, "ok");
+
+// Volume: inner tray width times item height, against the framing (474 mm
+// trays, item height without the drive in the strips).
+framing_tray_width = inner_width - 2 * (strip_framing + gap);
+item_height_free = item_height + carrier_allowance;
+function relative_volume(w, h) = (w - 2 * tray_wall) * h / ((framing_tray_width - 2 * tray_wall) * item_height);
+for (o = ["A", "A2"]) for (cd = [0 : len(drive_widths) - 1]) for (td = [0 : len(drive_widths) - 1])
+  let (n = strip_needed(o) - column_w - transfer_w + drive_widths[cd][1] + drive_widths[td][1],
+       w = inner_width - 2 * (n + gap))
+  echo("INFO", str("option ", o, ", columns ", drive_widths[cd][0], ", transfers ", drive_widths[td][0]),
+       "strip", n, "tray width", w, "volume vs framing", relative_volume(w, item_height_free), "with items of", item_height_free,
+       "mm,", relative_volume(w, item_height), "with items of", item_height, "mm");
+for (o = ["A", "A2"]) {
+  over = strip_needed(o) - strip_framing;
+  echo("INFO", str("option ", o, " needs a strip of"), strip_needed(o), "mm against", strip_framing, ": tray width", tray_width(o),
+       over > 0 ? "(the framing strip is too narrow)" : "");
+}
+echo("INFO", "pins reach", width_clearance + pin_bearing, "mm beyond the drive: on a chain, bolted to bent K attachments",
+     "(06B and up, S-75; no extended-pin chain found in Europe), which needs a whole number of links per pitch;",
+     "on a belt, on welded cleats (S-77) or bolted ones (to test: a bolted joint weakens the belt)");
+echo("INFO", "lugs reach across the gap and the inner layers to the pins:",
+     gap + strip_needed("A") - shaft_plate - column_w - width_clearance, "mm (A),",
+     gap + strip_needed("A2") - shaft_plate - column_w - width_clearance, "mm (A2): bending to check with the tray design");
+echo("INFO", "the lug paths cross the inner layers: guards there need slots along the lug paths (ADR-0023)");
+echo("INFO", "A2: the side-view model shows one lug; the second lug is checked here at rest and in height only:",
+     "its motion against the transfer pulleys and shafts needs the side view with two lugs");
+
+// --- Drawing: two panels, A above A2 ---
+function band_y(s, i) = i == 0 ? 0 : band_y(s, i - 1) + s[i - 1][1];
+module band_parts(kind, y, w, option) {
+  if (kind == "fixed") layer(0, colour_carcass) translate([usable_front_x, y]) square([usable_depth, w]);
+  if (kind == "chain") {
+    for (x = column_loop_xs(option)) layer(1, colour_chain) translate([x - sprocket_radius - chain_half_width, y]) square([2 * (sprocket_radius + chain_half_width), w]);
+  }
+  if (kind == "pins") {
+    for (x = [for (l = lug_depths(option)) each [front_strand_x + l - lug_x, back_strand_x + l - lug_x]]) layer(4.5, colour_pin) translate([x - pin_radius, y - width_clearance]) square([2 * pin_radius, w + width_clearance]);
+  }
+  if (kind == "transfer")
+    for (p = [0, 2]) let (ts = transfer_sprockets(option))
+      layer(1 + p / 10, colour_transfer) translate([ts[p][0] - transfer_radius, y + p / 2 * w / 2])
+        square([ts[p + 1][0] - ts[p][0] + 2 * transfer_radius, w / 2]);
+  if (kind == "guard") layer(6, colour_guard) translate([usable_front_x, y]) square([usable_depth, w]);
+  if (kind == "guide")
+    for (x = [front_column_x, back_column_x]) for (e = [0, tray_depth])
+      layer(1, colour_guide) translate([x + e - guide_width / 2, y]) square([guide_width, w]);
+}
+module panel(option) {
+  s = stack(option);
+  total = stack_width(s);
+  layer(0, colour_carcass) translate([usable_front_x, -board_thickness]) square([usable_depth, board_thickness]);
+  for (i = [0 : len(s) - 1]) {
+    y = band_y(s, i);
+    band_parts(s[i][2], y, s[i][1], option);
+    if (s[i][0] != "") layer(5, "black") translate([usable_back_x + label_size, y + s[i][1] / 2 - label_size / 2])
+      text(str(s[i][0], " ", s[i][1]), size = label_size);
+  }
+  layer(0, colour_gap) translate([usable_front_x, total]) square([usable_depth, gap]);
+  layer(5, "black") translate([usable_back_x + label_size, total + gap / 2 - label_size / 2]) text(str("gap K-05 ", gap), size = label_size);
+  // Trays at the bottom place (front) and its neighbour (back), and their lugs.
+  lugs = lug_depths(option);
+  for (x0 = [front_column_x + fork_play, back_column_x - fork_play]) {
+    layer(2, colour_tray) translate([x0, total + gap]) square([tray_depth, tray_wall]);
+    for (l = lugs) layer(4, colour_lug)
+      translate([x0 + l - lug_length / 2, shaft_plate + column_w]) square([lug_length, total + gap - shaft_plate - column_w]);
+  }
+  layer(5, "black") translate([usable_front_x, total + gap + tray_wall + label_size])
+    text(str("option ", option, ": strip ", total, " mm (framing ", strip_framing, "), tray width ", tray_width(option)), size = label_size * 1.3);
+  // Framing strip edge, on top.
+  layer(9, "red") translate([usable_front_x, strip_framing]) square([usable_depth, 1]);
+}
+module legend() {
+  items = [[colour_carcass, "fixed: carcass side, shaft plate, brackets"], [colour_chain, "column loops (top view)"],
+           [colour_pin, "support pins"], [colour_lug, "tray lugs"], [colour_transfer, "transfer loops: bottom (lower half), top (upper half)"],
+           [colour_guide, "vertical guides (A)"], [colour_guard, "guards"], [colour_gap, "25 mm gap of K-05"], [colour_tray, "tray side wall"]];
+  for (j = [0 : len(items) - 1]) {
+    layer(7, items[j][0]) translate([usable_back_x + legend_dx, panel_dy + 60 - j * 2 * label_size]) square([label_size, label_size]);
+    layer(7, "black") translate([usable_back_x + legend_dx + 2 * label_size, panel_dy + 60 - j * 2 * label_size]) text(items[j][1], size = label_size);
+  }
+}
+legend();
+translate([0, panel_dy]) panel("A");
+panel("A2");
+layer(5, "black") translate([usable_front_x, -board_thickness - 3 * label_size])
+  text(str("columns: ", drive_widths[column_drive][0], ", transfers: ", drive_widths[transfer_drive][0], "; red line: framing strip ", strip_framing, " mm"), size = label_size * 1.2);

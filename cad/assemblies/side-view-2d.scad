@@ -12,8 +12,8 @@
 // Estimates used (see cad/lib/parameters.scad): back allowance, plinth,
 // front thickness and clearance, worktop, chain, pin, lug, dog and
 // transfer sprocket sizes, part clearance, front wall, hand allowance.
-// Not modelled yet: the vertical guides of F1-A and the width layers of
-// the side strips (plan view).
+// Not modelled here: the vertical guides of F1-A and the second lug of
+// F1-A2; the width layers are in side-strip-plan-2d.scad.
 //
 // Render (devcontainer image), one frame:
 //   openscad --hardwarnings -D 'cycle=0' -D 'phase=0.75' \

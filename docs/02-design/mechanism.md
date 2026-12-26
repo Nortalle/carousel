@@ -126,11 +126,15 @@ load, both directions, standard parts.
 | Option | How it works | For | Against |
 | --- | --- | --- | --- |
 | **A. Chain or toothed-belt loops with support pins ([Q-09](../00-framing/scope.md#open-questions))** | Each column has a loop on each side, with pins at every pitch on which the tray's side lugs rest; the front and back loops are geared to run in opposite directions; a cross shaft keeps left and right in step. A pin spacing of 165 mm gives a sprocket pitch diameter of 52.5 mm (7 pins per loop) or 105 mm (8 pins): 2 × 495 mm + π × D = n × 165 mm (ISO 606 08B: 13 or 26 teeth) | Continuous rotation, no return stroke, both directions, standard parts ([R-22](../00-framing/risks.md#register)) | One pin per side lets the tray tilt under off-centre load (as in T-17): needs vertical guides that open at the transfer places, or two offset loops per side; see the checks below |
+| A2. Two offset loops per side (variant of A) | Each column has two loops on each side, offset in depth; the tray has two lugs per side, at two depths and two heights, each resting on a pin of its own loop, so two points per side hold it level without guides | Level by construction, no guides that must open at the transfer places | Twice the loops, sprockets and pins; long pins; the side-view model checks one lug only |
 | B. Walking beam | Trays rest on fixed ledges; a lifting frame raises them, moves one pitch, sets them down and returns empty | Trays rest on fixed ledges when idle; level by construction | Two extra motions per step, retractable supports, more phases |
 | C. Rigid column frames | Each column is a frame of shelves hung over top pulleys, the two frames balancing each other | Simplest to picture | A 3-shelf frame must hand its trays over or travel one more pitch, which the cabinet height does not have (spike review of T-19) |
 
-**Recommendation: A with vertical guides**, checked first by a 2D kinematic
-model. Refuted if one of these checks fails:
+**Recommendation: A2, provisional**, after the plan view below (it was A
+with vertical guides; that recommendation failed the width check). A2 is
+refuted if the side view with two lugs shows a lug meeting a transfer loop,
+its dogs or its shafts, or if its strip exceeds the width that Q-04 sets.
+The checks that tested A:
 
 - The loop plane: parallel to the side panel, a lug moving front to back during
   a transfer must not cross the return strand or the sprocket; square to it,
@@ -139,6 +143,55 @@ model. Refuted if one of these checks fails:
   without taking the 25 mm gap that [K-05](../00-framing/README.md#success-criteria) counts as free.
 - The height: turnarounds plus F2 loops fit in the 120 mm budget, with the pitch
   recalculated.
+
+### Plan view of the side strips
+
+The plan-view model [side-strip-plan-2d.scad](../../cad/assemblies/side-strip-plan-2d.scad)
+(review [02-openscad-modeling-side-strip-plan-2d](../reviews/02-openscad-modeling-side-strip-plan-2d.md))
+stacks the width layers of each option from the carcass side: shaft plate,
+column loops, pins under the lugs, transfer loops with their forks, brackets
+for transfer shafts where needed, the vertical guides of A, and the guards of
+[ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md);
+then the 25 mm gap and the tray. Drive widths come from catalogues (08B
+chain, the one the pitch and sprocket are drawn for: 20.9 mm at the
+connecting link, [S-74](../00-framing/risks.md#sources); T5 or AT5 belt 10 mm
+with flanges, [S-76](../00-framing/risks.md#sources)); the other layers are
+estimates.
+
+| Option | Strip per side | Tray width | Volume against the framing, same items (101 mm) / items of 131 mm |
+| --- | --- | --- | --- |
+| A, 08B columns, belt transfers | 74 mm | 366 mm | −24 % / −1 % |
+| A, belts everywhere | 66 mm | 382 mm | −20 % / +4 % |
+| A2, 08B columns, belt transfers | 56 mm | 402 mm | −16 % / +9 % |
+| A2, belts everywhere | 48 mm | 418 mm | −12 % / +14 % |
+
+- Neither option fits the 20 mm strip of the framing: the tray loses 56 to
+  108 mm of width, so 12 to 24 % of the volume for the same item height.
+  Items of 131 mm (the 30 mm per place kept for carriers returned, since the
+  whole drive sits in the strips) would win it back. The tray width (474 mm),
+  the strip and the item height are framing figures: their change goes
+  through [Q-04](../00-framing/scope.md#open-questions).
+- In A2 the two loops of one column are 118 mm apart in depth, so they never
+  overlap in the side view and share one width layer; A2 needs no guide
+  layer, so it is narrower than A. Its front lug sits 54 mm above the tray
+  bottom and drives the bottom transfer, its back lug 24 mm higher (78 mm)
+  drives the top transfer: both lie in the range where their transfer loop
+  fits (53 to 78.75 mm), and the rise clears the other loop's pins (21 mm
+  needed) and the dogs of the loop that does not drive it.
+- In A the bottom transfer shafts sit inside the column loops in the side
+  view and need brackets from the bottom rail (8 mm more); in A2, with each
+  transfer loop at the lug it drives, no shaft is blocked.
+- Pins reach 10 mm beyond the drive: on a chain they bolt to bent K
+  attachments (06B and up, [S-75](../00-framing/risks.md#sources); no
+  extended-pin chain was found in a European catalogue), which needs a whole
+  number of links per pitch; on a belt they sit on welded cleats
+  ([S-77](../00-framing/risks.md#sources)) or bolted ones, which weaken the
+  belt. The lugs reach 52 mm (A2) to 70 mm (A) across the gap and the inner
+  layers: their bending is checked with the tray design. Guards over the inner
+  layers need slots along the lug paths.
+- Not yet checked: the second lug of A2 moving past the transfer pulleys and
+  shafts (the side view shows one lug), and the strip as a CHECK once Q-04
+  sets its width.
 
 ## F2: transfers
 
@@ -238,10 +291,7 @@ guards do not fit in the strip.
 
 ## Next steps
 
-1. A plan view of the side strips: width layers of chains, pins, lugs, forks,
-   guides and guards for F1-A (one loop per side with vertical guides) and
-   F1-A2 (two offset loops per side, the tray held at two points, no guides),
-   with sizes of real chains and belts.
-2. The maintainer chooses the F1 option from it (F2 to F6 are decided) and
-   confirms the K-01 value; its ADR follows, and the framing changes go
-   through Q-04.
+1. The maintainer chooses the F1 option from the plan view (F2 to F6 are
+   decided) and confirms the K-01 value; its ADR follows, and the framing
+   changes (strip width, tray width, item height) go through Q-04.
+2. If A2 is chosen, the side-view model gets the second lug and its loops.

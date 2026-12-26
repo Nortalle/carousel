@@ -106,3 +106,7 @@ image ([R-04](#register), [R-05](#register)), VS Code extension
 | S-71 | SUMA, IR16 Irreversible Locks (same size table as Ringspann; USD 150–170, minimum order 1): https://www.chinasuma.com/sale-13308913-ir16-irreversible-locks-bidirection-custom-made-bearings.html | Checked 2026-12-26 |
 | S-72 | Mädler, precision worm sets datasheet (guide efficiency 0.45 for a single-start worm at 4°6′ lead, 0.30 at 2°9′): https://smarthost.maedler.de/datenblaetter/K43_348.pdf | Checked 2026-12-26 |
 | S-73 | Ganter, GN 3975 worm gear reducers (self-locking depending on the ratio): https://www.ganternorm.com/en/worm-gear-reducers | Checked 2026-12-26 |
+| S-74 | iwis, roller chains to ISO 606, B series table (06B-1: pin length 13.5 mm, +3.3 mm at the connecting link; 08B-1: 17.0 mm, +3.9 mm; 04B-1 3 kN breaking load): https://iwisusa.navigator.traceparts.com/Asset/Roller-Chains---BS.pdf | Checked 2026-12-27 |
+| S-75 | Mädler, roller chain attachments K2 sheet K43_61 (bent attachments from 06B upwards; none found for 04B and 05B): https://static.mercateo.com/dd/6715628f59964c43b03f9b0253534f7a/pdf/K43_61.pdf | Checked 2026-12-27 |
+| S-76 | bea Antriebstechnik, timing belts by the metre (T5 10 mm: 2.2 mm thick, 320 N; AT5 10 mm: 2.7 mm, 640 N): https://www.bea-antriebstechnik.de/datenblaetter/zahnriemen/meterware.pdf | Checked 2026-12-27 |
+| S-77 | Gates, synchronous belts catalogue E2/20054 (welded-on profiles on linear belts; GT2 1.52 mm thick): https://docs.rs-online.com/426e/A700000007255720.pdf | Checked 2026-12-27 |

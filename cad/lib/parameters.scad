@@ -53,7 +53,31 @@ dog_engagement_min = 6;     // estimate: height over which a dog bears on the lu
 fork_play = 2;              // estimate: clearance between the lug and each dog of a fork
 transfer_sprocket_diameter = 30; // estimate
 
+// --- Side strips, plan view (F1 options A and A2, F2-A) ---
+carcass_width = 600;        // framing, target cabinet table: inner width 564 = 600 - 2 x 18 mm
+strip_framing = 20;         // mechanism.md working figures: tray width 474 = 564 - 2 x (20 + 25) mm
+shaft_plate = 6;            // estimate: plate on the carcass side carrying the shafts
+width_clearance = 2;        // estimate: running clearance between two layers across the width
+pin_bearing = 8;            // estimate: length of support pin under the lug, across the width
+guide_width = 8;            // estimate: vertical guide rail with its follower (option A only)
+bracket_width = 6;          // estimate: bracket from the bottom or top rail carrying a transfer shaft
+shaft_radius = 4;           // estimate: M8 shaft
+// Drive widths across the width, sprockets or pulleys included:
+// 08B-1: pin length 17.0 mm, 20.9 mm at the connecting link (S-74), the
+// chain the sprocket and pitch above are drawn for; T5 or AT5 belt 10 mm
+// wide (S-76) with two pulley flanges of 1.5 mm (estimate).
+drive_widths = [["08B chain", 17.0 + 3.9], ["T5 or AT5 belt 10 mm", 10 + 2 * 1.5]];
+column_drive = 0;           // index into drive_widths for the column loops
+transfer_drive = 1;         // index into drive_widths for the transfer loops
+// Option A2: two loops per side, lugs at two depths and two heights. The
+// front lug is the lower one and drives the bottom transfer; the back lug
+// is the upper one and drives the top transfer.
+a2_lug_front_x = 50;        // estimate: front lug from the tray front
+a2_lug_low = 54;            // estimate: lower (front) lug above the tray bottom
+a2_lug_rise = 24;           // estimate: upper (back) lug above the lower one (diagonal hold)
+
 // --- Derived ---
+
 usable_height = carcass_height - 2 * board_thickness;
 usable_depth = carcass_depth - back_allowance - front_clearance;
 pitch = (usable_height - gap) / places_per_column;
@@ -94,6 +118,9 @@ flap_bottom_y = place_bottom(places_per_column - 1);
 flap_top_y = plinth_height + carcass_height - front_top_gap;
 flap_height = flap_top_y - flap_bottom_y;
 worktop_bottom_y = plinth_height + carcass_height;
+
+inner_width = carcass_width - 2 * board_thickness;
+a2_lug_back_x = tray_depth - a2_lug_front_x;
 
 assert(gap >= 25, "K-05: the closing gap must be at least 25 mm");
 assert(pitch > gap + tray_wall, "the pitch leaves no room for a tray");

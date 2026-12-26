@@ -43,6 +43,9 @@ question (Q-07 in `docs/00-framing/scope.md`).
   ADR-0025 (fork-dog transfer loops) accepted; trays of 218 mm with a low
   front wall (D-15); the openscad-modeling skill notes that a failed assert
   exits 0.
+- Plan-view model of the side strips (`side-strip-plan-2d.scad`): options A
+  and A2 of F1 need 66 to 74 and 48 to 56 mm per side, not 20 mm; F1
+  recommendation changed to A2, provisional; sources S-74 to S-77.
 - Step 2: `docs/02-design/mechanism.md` with functions F1 to F6, their
   options and recommendations, and its reviewer report; the
   architecture-and-adr skill covers design documents.

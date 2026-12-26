@@ -7,7 +7,8 @@ traced to the [scenarios](../01-scenarios/README.md).
 | Document | Content | Status |
 | --- | --- | --- |
 | [mechanism.md](mechanism.md) | Functions F1 to F6, their options, decisions and the side-view model results | F1 open |
-| [side-view-2d.scad](../../cad/assemblies/side-view-2d.scad) | 2D kinematic model, side view, with its checks | Side view done; plan view next |
+| [side-view-2d.scad](../../cad/assemblies/side-view-2d.scad) | 2D kinematic model, side view, with its checks | Done for one lug per side |
+| [side-strip-plan-2d.scad](../../cad/assemblies/side-strip-plan-2d.scad) | Plan view of the side strips: width layers of options A and A2 | Done; F1 choice for the maintainer |
 
 ## Decided
 
@@ -22,7 +23,7 @@ traced to the [scenarios](../01-scenarios/README.md).
 
 | Choice | Recommendation | Leads to |
 | --- | --- | --- |
-| F1: column step | Chain or belt loops with support pins: one loop per side with vertical guides (A), or two offset loops per side holding the tray at two points (A2) ([Q-09](../00-framing/scope.md#open-questions)) | ADR, after the plan view of the side strips |
+| F1: column step | Chain or belt loops with support pins: one loop per side with vertical guides (A), or two offset loops per side holding the tray at two points (A2) ([Q-09](../00-framing/scope.md#open-questions)) | ADR; recommendation A2, provisional: strip 48 to 56 mm per side (plan view) |
 
 Parts (`P-xx`), bought items (`H-xx`), parameters and assemblies get their
 documents once the functions are decided by ADRs.
