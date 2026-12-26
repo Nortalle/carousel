@@ -37,6 +37,8 @@ Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
 | [0023](0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md) | Guard the drive and lock the handle while the cabinet is open | accepted |
 | [0024](0024-open-the-top-place-with-a-transparent-drop-down-flap.md) | Open the top place with a transparent drop-down flap | accepted |
 | [0025](0025-transfer-trays-with-fork-dog-loops.md) | Transfer trays with fork-dog loops | accepted |
+| [0026](0026-step-the-columns-with-two-offset-loops-per-side.md) | Step the columns with two offset loops per side | accepted |
+| [0027](0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md) | Use 08B roller chain for the column and transfer loops | accepted |
 
 ## Provisional choices
 

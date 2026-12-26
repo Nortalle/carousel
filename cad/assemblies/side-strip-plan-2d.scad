@@ -9,7 +9,7 @@
 //
 // Traces to: SC-08 (closing gaps), SC-11 (usable volume, K-02); F1, F2 of
 // docs/02-design/mechanism.md; ADR-0020, ADR-0023, ADR-0025; K-05; Q-04,
-// Q-09; R-01, R-22. Sources of drive widths: S-74, S-76.
+// Q-09; R-01, R-22. Sources: S-74, S-76 (drive widths), S-78 to S-80 (chain parts).
 //
 // Estimates used (see cad/lib/parameters.scad): shaft plate, width
 // clearance, pin bearing, guide, bracket and shaft sizes, pulley flanges,
@@ -28,7 +28,7 @@
 include <../lib/kinematics.scad>   // includes parameters.scad
 
 // --- Presentation constants ---
-label_size = 7;
+label_size = 6;
 legend_dx = 150;
 panel_dy = 160;
 layer_step = 0.2;
@@ -115,6 +115,8 @@ a2_lug_high = a2_lug_low + a2_lug_rise;
 assert(a2_lug_low >= lug_low_limit && a2_lug_high <= lug_high_limit,
        str("A2: a lug leaves the range of its transfer loop (", a2_lug_low, ", ", a2_lug_high, " within ", lug_low_limit, " to ", lug_high_limit, ")"));
 echo("CHECK", "A2: lower lug fits the bottom transfer loop, upper lug the top one", [a2_lug_low, a2_lug_high], "within", [lug_low_limit, lug_high_limit], "ok");
+echo("INFO", "A2 margins (estimates): lower lug", a2_lug_low - lug_low_limit, "upper lug", lug_high_limit - a2_lug_high,
+     "rise over the pin clearance", a2_lug_rise - (lug_thickness + 2 * pin_radius + part_clearance));
 // The lug that a loop does not drive stays clear of it: the upper lug sits
 // above the bottom dogs' tips, the lower lug below the top dogs' tips.
 assert(a2_lug_high >= a2_lug_low + lug_thickness + part_clearance, "A2: the upper lug meets the bottom dogs");
@@ -143,9 +145,8 @@ for (o = ["A", "A2"]) {
   echo("INFO", str("option ", o, " needs a strip of"), strip_needed(o), "mm against", strip_framing, ": tray width", tray_width(o),
        over > 0 ? "(the framing strip is too narrow)" : "");
 }
-echo("INFO", "pins reach", width_clearance + pin_bearing, "mm beyond the drive: on a chain, bolted to bent K attachments",
-     "(06B and up, S-75; no extended-pin chain found in Europe), which needs a whole number of links per pitch;",
-     "on a belt, on welded cleats (S-77) or bolted ones (to test: a bolted joint weakens the belt)");
+echo("INFO", "pins reach", width_clearance + pin_bearing, "mm beyond the chain, on fablab brackets bolted each to one K2 attachment",
+     "(one on every outer link, S-78; ADR-0027)");
 echo("INFO", "lugs reach across the gap and the inner layers to the pins:",
      gap + strip_needed("A") - shaft_plate - column_w - width_clearance, "mm (A),",
      gap + strip_needed("A2") - shaft_plate - column_w - width_clearance, "mm (A2): bending to check with the tray design");

@@ -47,23 +47,25 @@ back_loop_cx = back_strand_x + sprocket_radius;       // the back loop lies behi
 
 // Point at chain distance s on the front loop; s = 0 at the rear top
 // tangent, moving down the loaded (rear) strand.
+// The chain wraps half of each sprocket: its length there is the links on
+// the half polygon, laid on the pitch circle by angle (no jump per turn).
 function front_loop_point(s0) =
-  let (L = loop_straight, a = PI * sprocket_radius, s = s0 - floor(s0 / loop_length) * loop_length,
+  let (L = loop_straight, a = (loop_length - 2 * loop_straight) / 2, s = s0 - floor(s0 / loop_length) * loop_length,
        r = sprocket_radius, c = front_loop_cx)
   s < L ? [c + r, loop_top_y - s]
-  : s < L + a ? let (q = -(s - L) / r * 180 / PI) [c + r * cos(q), loop_bottom_y + r * sin(q)]
+  : s < L + a ? let (q = -(s - L) / a * 180) [c + r * cos(q), loop_bottom_y + r * sin(q)]
   : s < 2 * L + a ? [c - r, loop_bottom_y + (s - L - a)]
-  : let (q = 180 - (s - 2 * L - a) / r * 180 / PI) [c + r * cos(q), loop_top_y + r * sin(q)];
+  : let (q = 180 - (s - 2 * L - a) / a * 180) [c + r * cos(q), loop_top_y + r * sin(q)];
 
 // Point at chain distance s on the back loop; s = 0 at the front bottom
 // tangent, moving up the loaded (front) strand.
 function back_loop_point(s0) =
-  let (L = loop_straight, a = PI * sprocket_radius, s = s0 - floor(s0 / loop_length) * loop_length,
+  let (L = loop_straight, a = (loop_length - 2 * loop_straight) / 2, s = s0 - floor(s0 / loop_length) * loop_length,
        r = sprocket_radius, c = back_loop_cx)
   s < L ? [c - r, loop_bottom_y + s]
-  : s < L + a ? let (q = 180 - (s - L) / r * 180 / PI) [c + r * cos(q), loop_top_y + r * sin(q)]
+  : s < L + a ? let (q = 180 - (s - L) / a * 180) [c + r * cos(q), loop_top_y + r * sin(q)]
   : s < 2 * L + a ? [c + r, loop_top_y - (s - L - a)]
-  : let (q = -(s - 2 * L - a) / r * 180 / PI) [c + r * cos(q), loop_bottom_y + r * sin(q)];
+  : let (q = -(s - 2 * L - a) / a * 180) [c + r * cos(q), loop_bottom_y + r * sin(q)];
 
 function front_pins(t) = [for (k = [0 : pins_per_loop - 1]) front_loop_point((k + column_progress(t)) * pitch)];
 function back_pins(t) = [for (k = [0 : pins_per_loop - 1]) back_loop_point((k + column_progress(t)) * pitch)];
@@ -78,7 +80,8 @@ function back_pins(t) = [for (k = [0 : pins_per_loop - 1]) back_loop_point((k + 
 transfer_forks_per_loop = 3;
 transfer_loop_length = transfer_forks_per_loop * stroke;
 transfer_radius = transfer_sprocket_diameter / 2;
-transfer_straight = (transfer_loop_length - PI * transfer_sprocket_diameter) / 2;
+transfer_wrap = transfer_sprocket_teeth * chain_pitch / 2;     // chain on a half sprocket (polygon)
+transfer_straight = (transfer_loop_length - 2 * transfer_wrap) / 2;
 bottom_transfer_c = [front_strand_x + stroke / 2,
                      support_y(0) + lug_thickness - dog_height - transfer_radius];
 top_transfer_c = [back_strand_x - stroke / 2,
@@ -87,12 +90,12 @@ top_transfer_c = [back_strand_x - stroke / 2,
 // Local frame: centre at the origin, upper strand at +radius moving +x.
 // Returns [point, outward normal].
 function transfer_local(s0) =
-  let (S = transfer_straight, r = transfer_radius, a = PI * r,
+  let (S = transfer_straight, r = transfer_radius, a = transfer_wrap,
        s = s0 - floor(s0 / transfer_loop_length) * transfer_loop_length)
   s < S ? [[-S / 2 + s, r], [0, 1]]
-  : s < S + a ? let (q = 90 - (s - S) / r * 180 / PI) [[S / 2 + r * cos(q), r * sin(q)], [cos(q), sin(q)]]
+  : s < S + a ? let (q = 90 - (s - S) / a * 180) [[S / 2 + r * cos(q), r * sin(q)], [cos(q), sin(q)]]
   : s < 2 * S + a ? [[S / 2 - (s - S - a), -r], [0, -1]]
-  : let (q = -90 - (s - 2 * S - a) / r * 180 / PI) [[-S / 2 + r * cos(q), r * sin(q)], [cos(q), sin(q)]];
+  : let (q = -90 - (s - 2 * S - a) / a * 180) [[-S / 2 + r * cos(q), r * sin(q)], [cos(q), sin(q)]];
 
 // sign = 1 for the bottom loop, -1 for the top loop (turned by 180 degrees).
 function transfer_global(c, sign, pn) = [c + sign * pn[0], sign * pn[1]];

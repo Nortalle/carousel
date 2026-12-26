@@ -2,7 +2,8 @@
 // Each input cites its source; "estimate" marks a value to confirm.
 // Derived values are computed here, never typed elsewhere.
 // Traces to: docs/00-framing/README.md (target cabinet), D-08, D-10,
-// ADR-0020, ADR-0023, ADR-0024, K-05, K-19, R-25.
+// ADR-0020, ADR-0023, ADR-0024, ADR-0025, ADR-0026, ADR-0027, K-05, K-19,
+// R-25; chain dimensions S-74.
 
 // --- Cabinet (reference cabinet of the framing) ---
 carcass_depth = 560;        // Nobilia standard base cabinet (S-03)
@@ -35,23 +36,34 @@ tray_wall = 9;              // T-19 tray wall and floor
 front_wall_height = 40;     // maintainer 2026-12-26: low front wall, from the tray bottom (estimate to test)
 carrier_allowance = 30;     // T-19 room per place for carriers (estimate)
 
-// --- Column loops, function F1-A (chain loops with support pins) ---
-pins_per_loop = 7;          // gives the 52.5 mm sprocket of the mechanism document
-chain_half_width = 6;       // estimate: half the plate height of an ISO 606 08B chain (S-56)
+// --- Column loops, function F1-A2 (ADR-0026, two offset loops per side; ADR-0027, 08B chain) ---
+chain_pitch = 12.7;         // ISO 606 08B-1 (S-74)
+links_per_pitch = 13;       // ADR-0027: one place = 13 links, the whole number nearest the height budget
+pins_per_loop = 7;          // 7 x 13 = 91 links: a 13-tooth sprocket at each end
+chain_half_width = 6;       // 08B-1 inner plate height 11.81 mm (S-74), halved and rounded
 pin_radius = 4;             // estimate: support pin
 lug_height = 65;            // estimate: support point above the tray bottom, chosen so both
                             // transfer loops fit (range printed by side-view-2d.scad)
-lug_length = 30;            // estimate: lug length along the depth
 lug_thickness = 8;          // estimate: lug height
 part_clearance = 5;         // estimate: running clearance between drive parts
 guard_thickness = 2;        // estimate: sheet guard
 
 // --- Transfer loops, function F2-A (loop with forks of two dogs, ADR-0025) ---
-dog_height = 25;            // estimate: dog height above the loop's strand
+// Dogs as short as the lug allows: lug height, running clearance, and the
+// chain plates above the pitch line; they count twice in the height budget
+// (they pass under the loop on its return strand).
+dog_height = lug_thickness + part_clearance + chain_half_width;
 dog_length = 10;            // estimate: each dog of a fork
 dog_engagement_min = 6;     // estimate: height over which a dog bears on the lug
 fork_play = 2;              // estimate: clearance between the lug and each dog of a fork
-transfer_sprocket_diameter = 30; // estimate
+// ADR-0027: each dog sits on its own chain attachment, one on every outer
+// link, so the dogs of a fork are a whole number of attachment spacings
+// apart; the lug fills the space between them less the play.
+fork_dog_spacing = 4 * chain_pitch;
+lug_length = fork_dog_spacing - dog_length - 2 * fork_play;
+transfer_links_per_stroke = 20; // ADR-0027: forks one stroke apart on an 08B chain, an even number of links
+transfer_sprocket_teeth = 10;   // ADR-0027, catalogue sprocket (S-80)
+transfer_sprocket_diameter = chain_pitch / sin(180 / transfer_sprocket_teeth);  // pitch diameter
 
 // --- Side strips, plan view (F1 options A and A2, F2-A) ---
 carcass_width = 600;        // framing, target cabinet table: inner width 564 = 600 - 2 x 18 mm
@@ -68,34 +80,38 @@ shaft_radius = 4;           // estimate: M8 shaft
 // wide (S-76) with two pulley flanges of 1.5 mm (estimate).
 drive_widths = [["08B chain", 17.0 + 3.9], ["T5 or AT5 belt 10 mm", 10 + 2 * 1.5]];
 column_drive = 0;           // index into drive_widths for the column loops
-transfer_drive = 1;         // index into drive_widths for the transfer loops
+transfer_drive = 0;         // index into drive_widths for the transfer loops (maintainer 2026-12-27: 08B chain)
 // Option A2: two loops per side, lugs at two depths and two heights. The
 // front lug is the lower one and drives the bottom transfer; the back lug
 // is the upper one and drives the top transfer.
-a2_lug_front_x = 50;        // estimate: front lug from the tray front
+a2_lug_front_x = 50;        // estimate (ADR-0026): front lug from the tray front
 a2_lug_low = 54;            // estimate: lower (front) lug above the tray bottom
-a2_lug_rise = 24;           // estimate: upper (back) lug above the lower one (diagonal hold)
+a2_lug_rise = 23;           // estimate: upper (back) lug above the lower one (diagonal hold)
 
 // --- Derived ---
 
 usable_height = carcass_height - 2 * board_thickness;
 usable_depth = carcass_depth - back_allowance - front_clearance;
-pitch = (usable_height - gap) / places_per_column;
-tray_height = pitch - gap;
+pitch = links_per_pitch * chain_pitch;
+// The trays fill what the chain pitch leaves: closing gaps of K-05 above
+// the top tray and below the bottom one, the rest of each pitch between.
+tray_height = usable_height - 2 * gap - (places_per_column - 1) * pitch;
 tray_depth = 218;           // D-15 (maintainer 2026-12-26): the reach of K-19 is 255 mm
-back_gap = usable_depth - 2 * tray_depth - 2 * gap;
 // A fork leaves its lug against the pushing dog, so a tray in the front
 // column always sits fork_play behind its loaded strand's reference and a
 // tray in the back column fork_play in front of it, in both directions.
-// The column spacing (stroke of a fork) adds both offsets.
-stroke = tray_depth + gap + 2 * fork_play;
+// The column spacing is the stroke of a fork, a whole number of links of
+// the transfer chain; the gap between the columns takes what is left.
+stroke = transfer_links_per_stroke * chain_pitch;
+column_gap = stroke - tray_depth - 2 * fork_play;
 item_height = tray_height - tray_wall - carrier_allowance;
 loop_length = pins_per_loop * pitch;
 loop_straight = (places_per_column - 1) * pitch;
-sprocket_diameter = (loop_length - 2 * loop_straight) / PI;
+sprocket_teeth = (loop_length - 2 * loop_straight) / chain_pitch;   // links wrapped on the two half sprockets
+sprocket_diameter = chain_pitch / sin(180 / sprocket_teeth);        // pitch diameter
 sprocket_radius = sprocket_diameter / 2;
 lug_x = tray_depth / 2;     // support point measured from the tray front
-fork_half = lug_length / 2 + fork_play + dog_length / 2;  // fork centre to each dog centre
+fork_half = fork_dog_spacing / 2;  // fork centre to each dog centre
 
 // Origins: x from the outer face of the closed front, backwards;
 // y from the floor, upwards.
@@ -106,6 +122,7 @@ usable_front_x = front_inner_x + front_clearance;
 usable_back_x = usable_front_x + usable_depth;   // the back gap ends here
 front_column_x = usable_front_x + gap - fork_play;  // reference of the front column: trays sit fork_play behind it
 back_column_x = front_column_x + stroke;            // reference of the back column: trays sit fork_play in front of it
+back_gap = usable_back_x - (back_column_x - fork_play + tray_depth);
 
 function place_bottom(i) = bottom_y + gap + i * pitch;
 
@@ -124,10 +141,17 @@ a2_lug_back_x = tray_depth - a2_lug_front_x;
 
 assert(gap >= 25, "K-05: the closing gap must be at least 25 mm");
 assert(pitch > gap + tray_wall, "the pitch leaves no room for a tray");
+assert(pitch - tray_height >= gap, "K-05: the chain pitch leaves less than the closing gap between trays");
+assert(links_per_pitch == round(links_per_pitch) && transfer_links_per_stroke == round(transfer_links_per_stroke),
+       "pitch and stroke must be whole numbers of links");
+assert((3 * transfer_links_per_stroke) % 2 == 0, "a transfer loop must have an even number of links");
+assert(sprocket_teeth >= 9 && transfer_sprocket_teeth >= 9, "sprocket below 9 teeth");
+assert(abs(sprocket_teeth - round(sprocket_teeth)) < 1e-6, "the loop does not wrap a whole number of sprocket teeth");
 assert(item_height > 0, "no item height left");
 assert(tray_depth > 2 * sprocket_diameter, "the tray is too shallow for the loops");
 assert(front_clearance >= front_clearance_min, "front clearance below the assembly tolerance");
 assert(back_gap >= gap, "K-05: back gap below 25 mm");
+assert(column_gap >= gap, "K-05: the stroke leaves less than the closing gap between the columns");
 assert(front_wall_height > tray_wall && front_wall_height < tray_height, "front wall height out of range");
 assert(lug_height >= sprocket_radius + chain_half_width + pin_radius - gap,
        "the bottom sprocket would leave the usable height");

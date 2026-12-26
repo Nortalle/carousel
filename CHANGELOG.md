@@ -46,6 +46,10 @@ question (Q-07 in `docs/00-framing/scope.md`).
 - Plan-view model of the side strips (`side-strip-plan-2d.scad`): options A
   and A2 of F1 need 66 to 74 and 48 to 56 mm per side, not 20 mm; F1
   recommendation changed to A2, provisional; sources S-74 to S-77.
+- ADR-0026 accepted: two offset loops per side (F1-A2). ADR-0027 accepted:
+  08B roller chain for the column and transfer loops, stock parts only; the
+  place pitch becomes 13 links (165.1 mm), the stroke 20 links (254 mm), the
+  dogs as short as the lug allows; sources S-78 to S-80.
 - Step 2: `docs/02-design/mechanism.md` with functions F1 to F6, their
   options and recommendations, and its reviewer report; the
   architecture-and-adr skill covers design documents.

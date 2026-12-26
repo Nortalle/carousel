@@ -17,16 +17,16 @@ Every figure is an estimate for the reference cabinet
 
 | Figure | Value | Inputs and formula |
 | --- | --- | --- |
-| Place pitch `p` | 165 mm (164.75) | (684 mm usable height − 25 mm gap) / 4 places |
-| Tray outer depth | 218 mm | [D-15](../00-framing/scope.md#decisions): the reach of K-19; was 222.5 mm, (537 mm usable depth with a 3 mm front clearance − 3 × 25 mm gaps) / 2; the depth left over goes to a 51 mm gap behind the back column |
+| Place pitch `p` | 165 mm (165.1) | 13 links of 08B chain ([ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md)); was (684 mm usable height − 25 mm gap) / 4 places = 164.75 mm |
+| Tray outer depth | 218 mm | [D-15](../00-framing/scope.md#decisions): the reach of K-19; was 222.5 mm, (537 mm usable depth with a 3 mm front clearance − 3 × 25 mm gaps) / 2; the depth left over goes to the gaps: 32 mm between the columns (20-link stroke) and 44 mm behind the back column |
 | Tray outer width | 474 mm | 564 mm − 2 × (20 mm drive strip + 25 mm gap) |
-| Column spacing (transfer stroke) | 247 mm | 218 mm tray + 25 mm gap + 2 × 2 mm fork play (side-view model) |
+| Column spacing (transfer stroke) | 254 mm | 20 links of 08B chain ([ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md)): 218 mm tray + 32 mm gap + 2 × 2 mm fork play; was 247 mm with a 25 mm gap |
 | Column step | 165 mm | one pitch `p` |
-| Item height per tray | 101 mm | `p` − 25 mm gap − 9 mm tray floor − 30 mm left for carriers |
+| Item height per tray | 100 mm (99.7) | tray height 138.7 mm (684 − 2 × 25 − 3 × 165.1; the 1.4 mm the chain pitch adds over 164.75 mm comes off the trays, and the gaps between stacked trays grow to 26.4 mm) − 9 mm tray floor − 30 mm left for carriers; 130 mm (129.7) if the drive stays in the side strips |
 | Worst imbalance in one step | 294 N | 3 trays × 10 kg design load ([K-04](../00-framing/README.md#success-criteria)) × 9.81 m/s², one column loaded and the other empty ([SC-05](../01-scenarios/README.md#scenarios), [R-24](../00-framing/risks.md#register)); tray weights cancel |
 | Work in the worst step | 49 J | 294 N × 0.165 m; it sets the gear ratio. Over three consecutive steps the worst load pattern lifts 81 J in total (all 64 patterns of 6 trays, review of this document) |
 | Work at the handle per turn | 10 J | 20 N ([K-03](../00-framing/README.md#success-criteria)) × 2π × 80 mm crank radius (radius: estimate) |
-| Height left for carriers, turnarounds and transfer loops | 120 mm in total | 4 × 30 mm per place in T-19; using it at the top and bottom changes the pitch: `p` = (684 − 25 − top − bottom) / 4 |
+| Height left for carriers, turnarounds and transfer loops | 120 mm in total | 4 × 30 mm per place in T-19; the side-view model fits the turnarounds and transfer loops in the 25 mm gaps and the side strips, so this room can return to the items |
 
 ## Functions
 
@@ -125,15 +125,19 @@ load, both directions, standard parts.
 
 | Option | How it works | For | Against |
 | --- | --- | --- | --- |
-| **A. Chain or toothed-belt loops with support pins ([Q-09](../00-framing/scope.md#open-questions))** | Each column has a loop on each side, with pins at every pitch on which the tray's side lugs rest; the front and back loops are geared to run in opposite directions; a cross shaft keeps left and right in step. A pin spacing of 165 mm gives a sprocket pitch diameter of 52.5 mm (7 pins per loop) or 105 mm (8 pins): 2 × 495 mm + π × D = n × 165 mm (ISO 606 08B: 13 or 26 teeth) | Continuous rotation, no return stroke, both directions, standard parts ([R-22](../00-framing/risks.md#register)) | One pin per side lets the tray tilt under off-centre load (as in T-17): needs vertical guides that open at the transfer places, or two offset loops per side; see the checks below |
+| **A. Chain or toothed-belt loops with support pins ([Q-09](../00-framing/scope.md#open-questions))** | Each column has a loop on each side, with pins at every pitch on which the tray's side lugs rest; the front and back loops are geared to run in opposite directions; a cross shaft keeps left and right in step. With 08B chain and 13 links per place (165.1 mm), a loop of 7 pins has 91 links: 2 × 3 × 13 links on the strands, 13 on the two half sprockets, so 13-tooth sprockets (53.1 mm pitch diameter); 8 pins would need 26 teeth (105 mm), too large for A2 | Continuous rotation, no return stroke, both directions, standard parts ([R-22](../00-framing/risks.md#register)) | One pin per side lets the tray tilt under off-centre load (as in T-17): needs vertical guides that open at the transfer places, or two offset loops per side; see the checks below |
 | A2. Two offset loops per side (variant of A) | Each column has two loops on each side, offset in depth; the tray has two lugs per side, at two depths and two heights, each resting on a pin of its own loop, so two points per side hold it level without guides | Level by construction, no guides that must open at the transfer places | Twice the loops, sprockets and pins; long pins; the side-view model checks one lug only |
 | B. Walking beam | Trays rest on fixed ledges; a lifting frame raises them, moves one pitch, sets them down and returns empty | Trays rest on fixed ledges when idle; level by construction | Two extra motions per step, retractable supports, more phases |
 | C. Rigid column frames | Each column is a frame of shelves hung over top pulleys, the two frames balancing each other | Simplest to picture | A 3-shelf frame must hand its trays over or travel one more pitch, which the cabinet height does not have (spike review of T-19) |
 
-**Recommendation: A2, provisional**, after the plan view below (it was A
-with vertical guides; that recommendation failed the width check). A2 is
-refuted if the side view with two lugs shows a lug meeting a transfer loop,
-its dogs or its shafts, or if its strip exceeds the width that Q-04 sets.
+**Decided: A2**
+([ADR-0026](../decisions/0026-step-the-columns-with-two-offset-loops-per-side.md)),
+with 08B chains
+([ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md)),
+after the plan view below (the recommendation was first A with vertical
+guides, which failed the width check). ADR-0026 is superseded if the side view
+with two lugs shows a lug meeting a transfer loop, its dogs or its shafts, or
+if its strip exceeds the width that Q-04 sets.
 The checks that tested A:
 
 - The loop plane: parallel to the side panel, a lug moving front to back during
@@ -158,45 +162,48 @@ connecting link, [S-74](../00-framing/risks.md#sources); T5 or AT5 belt 10 mm
 with flanges, [S-76](../00-framing/risks.md#sources)); the other layers are
 estimates.
 
-| Option | Strip per side | Tray width | Volume against the framing, same items (101 mm) / items of 131 mm |
+| Option, all 08B chain | Strip per side | Tray width | Volume against the framing, same items (100 mm) / items of 130 mm |
 | --- | --- | --- | --- |
-| A, 08B columns, belt transfers | 74 mm | 366 mm | −24 % / −1 % |
-| A, belts everywhere | 66 mm | 382 mm | −20 % / +4 % |
-| A2, 08B columns, belt transfers | 56 mm | 402 mm | −16 % / +9 % |
-| A2, belts everywhere | 48 mm | 418 mm | −12 % / +14 % |
+| A | 82 mm | 350 mm | −27 % / −5 % |
+| **A2 (chosen)** | **72 mm** | **370 mm** | **−23 % / +1 %** |
 
-- Neither option fits the 20 mm strip of the framing: the tray loses 56 to
-  108 mm of width, so 12 to 24 % of the volume for the same item height.
-  Items of 131 mm (the 30 mm per place kept for carriers returned, since the
-  whole drive sits in the strips) would win it back. The tray width (474 mm),
-  the strip and the item height are framing figures: their change goes
-  through [Q-04](../00-framing/scope.md#open-questions).
+- Neither option fits the 20 mm strip of the framing: with 08B chains
+  everywhere, A2 needs 72 mm per side, so the tray loses 104 mm of width and
+  23 % of the volume for the same item height. Items of 130 mm (the 30 mm per
+  place kept for carriers returned, since the whole drive sits in the strips)
+  win it back. The tray width (474 mm), the strip and the item height are
+  framing figures: their change goes through
+  [Q-04](../00-framing/scope.md#open-questions). Toothed belts would have
+  saved 8 mm per drive layer (48 to 56 mm for A2, earlier runs); the
+  maintainer chose chain for repairability (ADR-0027).
 - In A2 the two loops of one column are 118 mm apart in depth, so they never
   overlap in the side view and share one width layer; A2 needs no guide
   layer, so it is narrower than A. Its front lug sits 54 mm above the tray
-  bottom and drives the bottom transfer, its back lug 24 mm higher (78 mm)
+  bottom and drives the bottom transfer, its back lug 23 mm higher (77 mm)
   drives the top transfer: both lie in the range where their transfer loop
-  fits (53 to 78.75 mm), and the rise clears the other loop's pins (21 mm
-  needed) and the dogs of the loop that does not drive it.
-- In A the bottom transfer shafts sit inside the column loops in the side
-  view and need brackets from the bottom rail (8 mm more); in A2, with each
-  transfer loop at the lug it drives, no shaft is blocked.
-- Pins reach 10 mm beyond the drive: on a chain they bolt to bent K
-  attachments (06B and up, [S-75](../00-framing/risks.md#sources); no
-  extended-pin chain was found in a European catalogue), which needs a whole
-  number of links per pitch; on a belt they sit on welded cleats
-  ([S-77](../00-framing/risks.md#sources)) or bolted ones, which weaken the
-  belt. The lugs reach 52 mm (A2) to 70 mm (A) across the gap and the inner
-  layers: their bending is checked with the tray design. Guards over the inner
-  layers need slots along the lug paths.
-- Not yet checked: the second lug of A2 moving past the transfer pulleys and
-  shafts (the side view shows one lug), and the strip as a CHECK once Q-04
+  fits (52.1 to 78.6 mm), and the rise clears the other loop's pins (21 mm
+  needed) and the dogs of the loop that does not drive it. The margins are
+  small and rest on estimates: 1.9 mm (lower lug), 1.6 mm (upper lug), 2 mm
+  (rise); the dogs are made as short as the lug allows (19 mm), since they
+  count twice in the height budget.
+- With 08B transfer loops (20-link stroke, 10-tooth sprockets) the bottom
+  transfer shafts sit inside the column loops in the side view, in A and in
+  A2: they take brackets from the bottom rail, under the lug paths (8 mm of
+  the strip). A transfer sprocket on the same axis as a column sprocket would
+  save them; it is worth a look in the side view with two lugs.
+- Pins reach 10 mm beyond the chain: they bolt to bent K attachments
+  ([S-75](../00-framing/risks.md#sources); no extended-pin chain was found in
+  a European catalogue). The lugs reach 68 mm (A2) to 78 mm (A) across the gap
+  and the inner layers: their bending is checked with the tray design. Guards
+  over the inner layers need slots along the lug paths.
+- Not yet checked: the second lug of A2 moving past the transfer sprockets
+  and shafts (the side view shows one lug), and the strip as a CHECK once Q-04
   sets its width.
 
 ## F2: transfers
 
-Criteria: one stroke (247 mm in the working figures, 243 mm with the 218 mm
-trays of [D-15](../00-framing/scope.md#decisions)), room above the top place and below the bottom place,
+Criteria: one stroke (254 mm, 20 links of 08B chain, with the 218 mm trays
+of [D-15](../00-framing/scope.md#decisions)), room above the top place and below the bottom place,
 both directions, no collision with the column pins.
 
 | Option | How it works | For | Against |
@@ -204,7 +211,7 @@ both directions, no collision with the column pins.
 | **A. Loop with forks of two dogs** | At the bottom and top places, a loop carries forks of two dogs that straddle the tray lug; one fork per cycle, forks one stroke apart | Both directions, no empty return | Width layers in the side strips (plan view); loop room |
 | A1. Loop with single pushing dogs | As A, with one dog pushing one face of the lug | Simpler | Cannot run backwards (D-12) |
 | B. Reciprocating carriage | A carriage on rails, driven by a crank-slider, pushes the tray across, then returns empty | One pushing part | Return stroke, passes beside or under the tray |
-| C. Rack and pinion | A pinion drives a rack carrying a pusher | Exact stroke | Return stroke, rack length 247 mm or more |
+| C. Rack and pinion | A pinion drives a rack carrying a pusher | Exact stroke | Return stroke, rack length one stroke (254 mm) or more |
 | D. Swinging arm | An arm pivots and sweeps the tray across | Few parts | Arc length and room; force varies along the stroke |
 | E. Driven rollers | Rubber rollers under the trays at the top and bottom places, driven by a belt | Least height | The tray may slip; set aside by the maintainer |
 
@@ -224,15 +231,15 @@ checks, with the estimates of `cad/lib/parameters.scad`:
   cycles.
 - F1: the column loops fit the usable height and depth, and each lies on the
   far side of its loaded strand, so a lug moving across never crosses a loop.
-- F2: both transfer loops fit when the lug sits 53 to 79 mm above the tray
-  bottom (65 mm chosen); each fork holds its lug on both sides. With 2 mm of
+- F2: both transfer loops fit when the lug sits 52 to 79 mm above the tray
+  bottom (65 mm in this one-lug view); each fork holds its lug on both sides. With 2 mm of
   play on each side of the lug (estimate), a transfer starts with 4 mm of lost
   motion and trays rest 2 mm off their column reference, the same way round
   in both directions; a lug enters and leaves its fork sliding along a dog,
   so the dogs need lead-in chamfers. The tray side walls stand full height
   from about 19 mm behind the tray front, so the forks of the top loop stay
   behind them at the front top place (ADR-0023).
-- K-16: the front top tray floor is at about 666 mm. K-19: with a 3 mm front
+- K-16: the front top tray floor is at about 667 mm. K-19: with a 3 mm front
   clearance and 218 mm trays the reach is 255 mm
   ([D-15](../00-framing/scope.md#decisions), R-25). SC-07: with a 40 mm front
   wall, an item lifts over it with about 4 mm to spare.
@@ -241,11 +248,12 @@ checks, with the estimates of `cad/lib/parameters.scad`:
 
 It reports what the side view cannot settle: the transfer loops cross the
 column sprockets, and the forks cross the support pins, so they need separate
-width layers in the 20 mm strips (plan view, next); if the whole drive fits
-there, the 30 mm per place kept for carriers returns to the items (131 mm
-instead of 101 mm). The pin spacing (164.75 mm, 12.97 links of 08B chain)
-must become a whole number of links. The vertical guides of F1-A are not
-modelled yet.
+width layers in the side strips (plan view below: they do not fit 20 mm);
+with the whole drive in the strips, the 30 mm per place kept for carriers
+returns to the items (130 mm instead of 100 mm). The pin spacing was 164.75 mm
+(12.97 links of 08B chain); it is now 13 links, 165.1 mm (ADR-0027), which
+takes about 1 mm from each tray. The model shows one lug per side; the second
+lug of A2 comes next.
 
 ## F5: front and front tray
 
@@ -291,7 +299,7 @@ guards do not fit in the strip.
 
 ## Next steps
 
-1. The maintainer chooses the F1 option from the plan view (F2 to F6 are
-   decided) and confirms the K-01 value; its ADR follows, and the framing
-   changes (strip width, tray width, item height) go through Q-04.
-2. If A2 is chosen, the side-view model gets the second lug and its loops.
+1. The side-view model gets the second loop and lug, the chain attachments
+   and the pin and dog brackets (ADR-0026 and ADR-0027 confirmation).
+2. The maintainer confirms the K-01 value; the framing changes (strip width,
+   tray width, item height) go through Q-04.

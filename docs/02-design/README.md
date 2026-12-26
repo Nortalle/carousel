@@ -13,6 +13,7 @@ traced to the [scenarios](../01-scenarios/README.md).
 ## Decided
 
 - Trays: 218 mm deep with a 3 mm front clearance, low front wall of 40 mm ([D-15](../00-framing/scope.md#decisions))
+- F1 column step: two offset loops per side, the tray held at two lugs, 08B chain ([ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md); [ADR-0026](../decisions/0026-step-the-columns-with-two-offset-loops-per-side.md))
 - F2 transfers: loops with forks of two dogs, fallback a swinging arm ([ADR-0025](../decisions/0025-transfer-trays-with-fork-dog-loops.md))
 - F3 sequencing: selector lever ([ADR-0021](../decisions/0021-sequence-the-motions-with-a-selector-lever.md))
 - F4 holding: self-locking worm gear ([ADR-0022](../decisions/0022-hold-the-column-load-with-a-self-locking-worm-gear.md)); K-01 about 60 s ([D-13](../00-framing/scope.md#decisions), to confirm)
@@ -21,9 +22,9 @@ traced to the [scenarios](../01-scenarios/README.md).
 
 ## Open choices
 
-| Choice | Recommendation | Leads to |
-| --- | --- | --- |
-| F1: column step | Chain or belt loops with support pins: one loop per side with vertical guides (A), or two offset loops per side holding the tray at two points (A2) ([Q-09](../00-framing/scope.md#open-questions)) | ADR; recommendation A2, provisional: strip 48 to 56 mm per side (plan view) |
+None for the functions. Still open: the framing figures that the side strips
+change (strip, tray width, item height, [Q-04](../00-framing/scope.md#open-questions))
+and the K-01 value.
 
 Parts (`P-xx`), bought items (`H-xx`), parameters and assemblies get their
 documents once the functions are decided by ADRs.

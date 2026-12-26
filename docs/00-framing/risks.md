@@ -7,7 +7,7 @@ listed at the end, all checked 2026-12-25 unless stated. Source IDs are
 grouped by topic (S-01 to S-09 cabinets and standards, S-10 to S-19 open
 hardware and licences, S-20 to S-29 fabrication and products, S-30 to S-39
 other mechanisms, S-40 to S-59 software and bought parts, S-60 to S-69
-accessibility, S-70 to S-79 drive parts); missing numbers
+accessibility, S-70 to S-80 drive parts); missing numbers
 were never used.
 
 ## Register
@@ -106,7 +106,10 @@ image ([R-04](#register), [R-05](#register)), VS Code extension
 | S-71 | SUMA, IR16 Irreversible Locks (same size table as Ringspann; USD 150–170, minimum order 1): https://www.chinasuma.com/sale-13308913-ir16-irreversible-locks-bidirection-custom-made-bearings.html | Checked 2026-12-26 |
 | S-72 | Mädler, precision worm sets datasheet (guide efficiency 0.45 for a single-start worm at 4°6′ lead, 0.30 at 2°9′): https://smarthost.maedler.de/datenblaetter/K43_348.pdf | Checked 2026-12-26 |
 | S-73 | Ganter, GN 3975 worm gear reducers (self-locking depending on the ratio): https://www.ganternorm.com/en/worm-gear-reducers | Checked 2026-12-26 |
-| S-74 | iwis, roller chains to ISO 606, B series table (06B-1: pin length 13.5 mm, +3.3 mm at the connecting link; 08B-1: 17.0 mm, +3.9 mm; 04B-1 3 kN breaking load): https://iwisusa.navigator.traceparts.com/Asset/Roller-Chains---BS.pdf | Checked 2026-12-27 |
+| S-74 | iwis, roller chains to ISO 606, B series table (06B-1: pin length 13.5 mm, +3.3 mm at the connecting link; 08B-1: 17.0 mm, +3.9 mm, 17.8 kN minimum breaking load): https://iwisusa.navigator.traceparts.com/Asset/Roller-Chains---BS.pdf; 08B-1 inner plate height 11.81 mm: https://iwis.com/en-en/print-product/3216 | Checked 2026-12-27 |
 | S-75 | Mädler, roller chain attachments K2 sheet K43_61 (bent attachments from 06B upwards; none found for 04B and 05B): https://static.mercateo.com/dd/6715628f59964c43b03f9b0253534f7a/pdf/K43_61.pdf | Checked 2026-12-27 |
 | S-76 | bea Antriebstechnik, timing belts by the metre (T5 10 mm: 2.2 mm thick, 320 N; AT5 10 mm: 2.7 mm, 640 N): https://www.bea-antriebstechnik.de/datenblaetter/zahnriemen/meterware.pdf | Checked 2026-12-27 |
 | S-77 | Gates, synchronous belts catalogue E2/20054 (welded-on profiles on linear belts; GT2 1.52 mm thick): https://docs.rs-online.com/426e/A700000007255720.pdf | Checked 2026-12-27 |
+| S-78 | Mädler, 08B-1 roller chain with K2 attachment on every outer link, plain steel, by the metre (105 000 21, stock), sheet K43_60: https://www.maedler.de/Article/10500021, https://smarthost.maedler.de/datenblaetter/K43_60.pdf | Checked 2026-12-27 |
+| S-79 | Mädler, 08B-1 offset link 105 004 00 and connecting link 105 003 00 (stock; an offset link costs 20 % of the breaking load), sheet K43_42: https://smarthost.maedler.de/datenblaetter/K43_42.pdf | Checked 2026-12-27 |
+| S-80 | Mädler, 08B-1 sprockets (10 teeth 41.10 mm, 13 teeth 53.07 mm, from 8 teeth; stock), sheet K43_100: https://smarthost.maedler.de/datenblaetter/K43_100.pdf | Checked 2026-12-27 |

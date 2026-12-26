@@ -7,13 +7,14 @@
 //
 // Traces to: SC-01, SC-02, SC-07, SC-08, SC-09, SC-46; F1, F2, F5, F6 of
 // docs/02-design/mechanism.md; ADR-0020, ADR-0021, ADR-0023, ADR-0024,
-// ADR-0025; D-12; K-05, K-16, K-19; R-01, R-13, R-25.
+// ADR-0025, ADR-0026, ADR-0027; D-12; K-05, K-16, K-19; R-01, R-13, R-25.
 //
 // Estimates used (see cad/lib/parameters.scad): back allowance, plinth,
 // front thickness and clearance, worktop, chain, pin, lug, dog and
 // transfer sprocket sizes, part clearance, front wall, hand allowance.
-// Not modelled here: the vertical guides of F1-A and the second lug of
-// F1-A2; the width layers are in side-strip-plan-2d.scad.
+// Not modelled here: the second loop and lug per side of F1-A2
+// (ADR-0026), which the next version adds; the width layers are in
+// side-strip-plan-2d.scad.
 //
 // Render (devcontainer image), one frame:
 //   openscad --hardwarnings -D 'cycle=0' -D 'phase=0.75' \
@@ -138,7 +139,7 @@ module guards() {
 }
 
 module legend() {
-  items = [[colour_tray[0], "trays 1-6, side wall pale (palest: item space)"], [colour_chain, "column loops (F1-A)"],
+  items = [[colour_tray[0], "trays 1-6, side wall pale (palest: item space)"], [colour_chain, "column loops (F1, one per side shown)"],
            [colour_pin, "support pins"], [colour_lug, "tray lugs"], [colour_transfer, "transfer loops (F2-A)"],
            [colour_dog, "forks of two dogs"], [colour_guard, "sprocket guards (ADR-0023)"], [colour_flap, "transparent flap"]];
   x0 = carcass_depth + front_thickness + legend_dx;
@@ -306,9 +307,12 @@ assert(flap_swing_clearance >= 0, str("F5: the flap hits the worktop by ", -flap
 echo("CHECK", "flap swing under the worktop (F5)", flap_swing_clearance, ">=", 0, "ok");
 
 // Information for the design document.
-echo("INFO", "tray depth", tray_depth, "back gap", back_gap, "stroke", stroke, "pitch", pitch);
+echo("INFO", "tray depth", tray_depth, "gap between columns", column_gap, "back gap", back_gap, "stroke", stroke, "=", transfer_links_per_stroke, "links", "pitch", pitch);
+echo("INFO", "transfer sprockets", transfer_sprocket_teeth, "teeth, pitch diameter", transfer_sprocket_diameter, "; transfer loop", transfer_forks_per_loop * transfer_links_per_stroke, "links");
 echo("INFO", "item height", item_height, "item height if the drive stays in the side strips", item_height + carrier_allowance);
-echo("INFO", "pin spacing in 12.7 mm chain links (08B)", pitch / 12.7, ": the pitch must become a whole number of links");
+echo("INFO", "column loops of", pins_per_loop * links_per_pitch, "links: odd, closed with a catalogue offset link (ADR-0027)");
+echo("INFO", "chain attachments (K2, 8.9 mm, S-78) and the pin and dog brackets are not modelled: pins and dogs are drawn on the pitch line; an overhanging pin leaves the pitch path by about 3 mm on a sprocket (to check with the two-lug view)");
+echo("INFO", "pitch", pitch, "=", links_per_pitch, "links of 08B; sprocket", sprocket_teeth, "teeth, pitch diameter", sprocket_diameter, "(ADR-0026)");
 echo("INFO", "open flap stands out from the front face by", front_thickness);
 // Crossings in the side view: pairs that only separate width layers keep apart.
 function box_circle(c, r) = [[c[0] - r, c[1] - r], [2 * r, 2 * r]];
@@ -329,7 +333,7 @@ echo("INFO", "nips and their guards (ADR-0023): 4 column sprockets and 4 transfe
      "overlap the lug paths: they cover the sprockets from the outer side, in their own width layer");
 echo("INFO", "a tray pushed by hand at the front top place could drive the top transfer loop back:",
      "the handle lock of ADR-0023 must also hold the transfers while the flap is open");
-echo("INFO", "vertical guides of F1-A not modelled yet");
+echo("INFO", "this view shows one column loop and one lug per side; the second loop and lug of A2 (ADR-0026) are not modelled yet");
 
 // --- Drawing ---
 layer(0, colour_carcass) carcass();
