@@ -34,6 +34,9 @@ question (Q-07 in `docs/00-framing/scope.md`).
 - Step 1 scenarios: 44 Gherkin scenarios in `features/`, their overview in
   `docs/01-scenarios/README.md`, and their reviewer report; the term "Drive"
   in the glossary.
+- Step 2: `docs/02-design/mechanism.md` with functions F1 to F6, their
+  options and recommendations, and its reviewer report; the
+  architecture-and-adr skill covers design documents.
 - Accessibility: goal G-09, criteria K-16 to K-19, capability IN-16,
   assumption AS-07, OUT-15, risks R-25 and R-26, sources S-60 to S-63, and
   scenarios SC-45 to SC-50 for a seated user.

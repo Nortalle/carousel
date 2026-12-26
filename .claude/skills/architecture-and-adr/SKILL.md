@@ -1,13 +1,16 @@
 ---
 name: architecture-and-adr
 description: >-
-  Writes and reviews architecture decision records (MADR) in docs/decisions/.
+  Writes and reviews architecture decision records (MADR) in docs/decisions/
+  and the Step 2 design documents in docs/02-design/ (functions, options,
+  recommendations).
   Contains a producer guide and a reviewer checklist. Use it whenever a tool,
   software version, material, bought-part family, mechanism, licence,
   hosting or structural choice is made or challenged, when a provisional
   choice gets its ADR, when an ADR is superseded, and to review ADRs.
   Triggers: "ADR", "decision record", "MADR", "record this decision",
-  "why did we choose", "supersede", "review the ADRs",
+  "why did we choose", "supersede", "review the ADRs", "mechanism design",
+  "design options", "conception du mécanisme",
   "décision d'architecture", "enregistrer cette décision", "pourquoi ce choix",
   "remplacer une décision".
 ---
@@ -16,8 +19,7 @@ description: >-
 
 File naming, numbering and the rule for when an ADR is required come from the
 `project-conventions` skill (section 7). This skill covers the content of
-ADRs. The Step 2 design documents (mechanism, parts, interfaces between
-parts, model structure) get their own section here just before Step 2.
+ADRs. The Step 2 design documents follow section 5.
 
 ## Producer guide
 
@@ -81,6 +83,23 @@ parts, model structure) get their own section here just before Step 2.
 
 Keep ADRs short: one page is the norm. A long ADR usually hides two decisions.
 
+### 5. Step 2 design documents (`docs/02-design/`)
+
+- `docs/02-design/README.md` is the index: the design documents, the open
+  design choices and the ADRs they lead to.
+- `mechanism.md` describes the mechanism as functions (what each sub-system
+  must do, traced to `SC-xx`, `K-xx` and `R-xx`), then, for each function
+  still open, the options with a sketch or rough figures, the criteria, a
+  recommendation and what would refute it. A function is decided only by an
+  ADR; the document links it and does not repeat it.
+- Rough figures (forces, strokes, pitches, turns of the handle) show their
+  inputs and formula and say "estimate"; values the framing fixes are cited by
+  ID, not copied without a link.
+- A recommendation that rests on geometry not yet modelled says so and names
+  the model or mock-up that will check it.
+- Parts (`P-xx`), bought items (`H-xx`) and parameters get their documents
+  once the functions are decided; they are not invented in `mechanism.md`.
+
 ## Reviewer checklist
 
 Read the ADRs, `docs/decisions/README.md`, the documents they link to, and the
@@ -117,10 +136,21 @@ repository files their confirmations refer to. Check sources on the web or with
 12. M7 An ADR about a material or a bought part has repairability and
     availability among its drivers, or says why not.
 
+### Major (design documents)
+
+13. M8 Every function of `mechanism.md` traces to at least one `SC-xx`,
+    `K-xx` or `R-xx`, and every open function lists its criteria, at least
+    two options with rough figures, a recommendation and what would refute it.
+14. M9 Every rough figure shows its inputs and formula and is marked as an
+    estimate; framing values are cited by ID; geometry not yet modelled is
+    named with the model or mock-up that will check it; no `P-xx` or `H-xx`
+    is invented before its function is decided; `docs/02-design/README.md`
+    lists the documents, the open choices and the ADRs they lead to.
+
 ### Minor
 
-13. m1 Each ADR fits in about one page.
-14. m2 Names and numbers follow the project-conventions skill.
-15. m3 Each option has its pros and cons.
-16. m4 Claims the outcome does not depend on are sourced; links are canonical
+15. m1 Each ADR fits in about one page.
+16. m2 Names and numbers follow the project-conventions skill.
+17. m3 Each option has its pros and cons.
+18. m4 Claims the outcome does not depend on are sourced; links are canonical
     (no redirects) and dated.

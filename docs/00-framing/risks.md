@@ -95,6 +95,7 @@ image ([R-04](#register), [R-05](#register)), VS Code extension
 | S-56 | ISO 606:2015, roller chains: https://www.iso.org/standard/61232.html                                                          | 2015                       |
 | S-57 | SKF 608 bearing, 8 × 22 × 7 mm (RS Components listing): https://uk.rs-online.com/web/p/ball-bearings/1262352                  | Checked 2026-12-25         |
 | S-58 | VS Code Marketplace, `Antyos.openscad` 1.3.2: https://marketplace.visualstudio.com/items?itemName=Antyos.openscad | 2025-01-30 |
+| S-59 | Google Patents US6955251B2, clutch unit (NTN), a reverse-input blocking clutch for vehicle seat lifters: https://patents.google.com/patent/US6955251B2/en | Read 2026-12-26 |
 | S-60 | 2010 ADA Standards for Accessible Design, §305, §308, §309.3, §309.4, §811.3, §811.4: https://www.access-board.gov/ada/ | Checked 2026-12-26 |
 | S-61 | Hindernisfreie Architektur, Merkblatt 016 "Küchen im Wohnungsbau" (operable zone 0.30–1.20 m, handles, removable plinth; cites SIA 500:2009 chapter 10): https://hindernisfreie-architektur.ch/wp-content/uploads/2026/07/MB016_KuechenImWohnungsbau_2026_07_28_D.pdf | January 2026 edition, file of 2026-07-28 |
 | S-62 | US Access Board, Guide to the ADA Standards, chapter 3, operable parts (U-pulls and levers comply, knobs needing a full grip and turn do not, closed-fist test): https://www.access-board.gov/ada/guides/chapter-3-operable-parts/ | Checked 2026-12-26 |

@@ -503,8 +503,9 @@ cycle, not the volume.
 - Drive: the columns could step through a Geneva drive or a cam; each
   transfer always runs the same way, so a carriage must return empty during
   the other phase (crank-slider or cam), or the transfer is a loop with dogs.
-  Each phase must be locked while the other moves. Up to 4 crank turns;
-  K-01 is to be measured, since it depends on the crank ratio set for K-03.
+  Each phase must be locked while the other moves. Up to 4 cycles; the
+  turns of the handle are far more (14 to over 300 for 3 cycles at 20 N,
+  depending on the sequencing, [mechanism](../02-design/mechanism.md)).
 - The counter-moving columns balance the trays' weight only when the two
   columns carry about the same load (true in K-03's all-loaded case); with
   uneven loads up to (k − 1) × 10 kg, 40 kg for 5 places, is unbalanced.

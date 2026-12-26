@@ -52,7 +52,7 @@ the synonyms listed in the notes.
 | Shelf             | A board of a commercial unit (for example a corner carousel); not used for this design                       |                                                                             |
 | Stock sheet | A sheet of material as sold, before cutting (for example 2440 × 1220 mm birch plywood) | Avoid "board" for it |
 | Tensioner | A part that keeps a belt or chain taut and lets it be adjusted or replaced | |
-| Transfer          | A carriage that moves one tray across between the front and back columns, at the top or at the bottom |  |
+| Transfer          | The parts that move one tray across between the front and back columns, at the top or at the bottom (a loop with dogs, or a carriage; settled in Step 2) |  |
 | Tray              | A removable container on which items are stored and which the mechanism moves                                | Avoid "bin"; see basket and shelf                                           |
 | Tray turn         | The part of a loop where a tray changes direction, at each end of a carousel or a paternoster                | Avoid "curve", "U-turn"                                                     |
 | Unit              | The whole storage system installed in one carcass, without the carcass and front                             | Avoid "module", "device"                                                    |
