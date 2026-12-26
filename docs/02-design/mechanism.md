@@ -86,8 +86,8 @@ directions ([D-12](../00-framing/scope.md#decisions)).
 
 | Option | How it holds | For | Against |
 | --- | --- | --- | --- |
-| A. Self-locking worm gear | The load cannot drive the worm back | One standard part | Efficiency about 0.4 (typical, to confirm): doubles the turns |
-| B. Spur or belt reduction with a reverse-input blocking clutch | Passes torque from the handle, locks torque from the load, both directions; made in series for car seat-height levers ([S-59](../00-framing/risks.md#sources)) | Efficiency about 0.85 (typical, to confirm) | Availability as a separate part to check ([AS-05](../00-framing/scope.md#assumptions)) |
+| A. Self-locking worm gear | The load cannot drive the worm back | One standard part | Guide efficiency 0.30–0.45 ([S-72](../00-framing/risks.md#sources)): about twice the turns |
+| B. Spur or belt reduction with a reverse-input lock | Passes torque from the handle, locks torque from the load, both directions; made in series for car seat-height levers ([S-59](../00-framing/risks.md#sources)); sold as a separate part by Ringspann and SUMA ([S-70](../00-framing/risks.md#sources), [S-71](../00-framing/risks.md#sources)) | Efficiency about 0.85 (typical value, not sourced) | Not suitable where the load drives, per its maker ([S-70](../00-framing/risks.md#sources)); one European maker ([AS-05](../00-framing/scope.md#assumptions)) |
 | C. Crank lock released by gripping the handle | A pawl locks the crank; holding the handle releases it | Simple | Gripping fails K-17 (closed fist) |
 | D. Two ratios | A low ratio for light loads, a high one for heavy loads, chosen by the user | Few turns in daily use | A second selector; the user must judge the load |
 
@@ -101,11 +101,22 @@ directions ([D-12](../00-framing/scope.md#decisions)).
 Relaxing K-01 or lowering K-04 changes the framing and goes through
 [Q-04](../00-framing/scope.md#open-questions).
 
-**Recommendation: F3-D (selector lever) with F4-B (reverse-input blocking
-clutch), and way out 1 (K-01 about 20 s in the worst uneven case).** Refuted
-if no reverse-input blocking clutch can be bought from two suppliers (then
-F4-A, about 40 s), or if users cannot follow the two-step sequence on the
-mock-up.
+**Decided:** F3-D, the selector lever ([ADR-0021](../decisions/0021-sequence-the-motions-with-a-selector-lever.md)), and F4-A, a self-locking worm gear in the column drive ([ADR-0022](../decisions/0022-hold-the-column-load-with-a-self-locking-worm-gear.md)); the transfers keep their own efficient ratio. K-01 becomes about 60 s ([D-13](../00-framing/scope.md#decisions), to confirm). Two interlocked handles are a variant of F3-D. The reverse-input lock (F4-B) was set aside: its maker states it is not suitable where the load drives, which happens in about half of the uneven steps ([S-70](../00-framing/risks.md#sources)).
+
+### Time budget
+
+To bring the farthest tray forward, turning the shorter way (3 cycles, from
+`b3_cycle.py`); at one turn of the handle a second; estimates:
+
+| Part | η = 0.45 | η = 0.30 | Inputs |
+| --- | --- | --- | --- |
+| Column steps | 32 s | 48 s | 3 × 49 J / (η × 10 J per turn) |
+| Transfers | about 4.5 s | about 4.5 s | 3 × about 1.5 turns, own efficient ratio (estimate) |
+| Lever actions | about 6 s | about 6 s | 5 actions at about 1.2 s |
+| **Total** | **about 43 s** | **about 59 s** | |
+
+Turning the longer way takes up to 5 cycles, about 70–100 s, hence a
+tray-position indicator ([R-27](../00-framing/risks.md#register)).
 
 ## F1: column step
 
@@ -179,8 +190,8 @@ K-05 does not make a sprocket nip safe.
 
 ## Next steps
 
-1. The maintainer chooses the F3 and F4 options and the way out of the K-01
-   conflict, then the F1, F2, F5 and F6 options.
+1. The maintainer chooses the F1, F2, F5 and F6 options (F3 and F4 are
+   decided) and confirms the K-01 value.
 2. One ADR per chosen function; the framing changes go through Q-04.
 3. A 2D kinematic model in OpenSCAD of F1, F2 and F5 (the `openscad-modeling`
    skill is created just before it), with the checks listed above, before any

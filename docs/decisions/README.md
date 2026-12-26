@@ -32,6 +32,8 @@ Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
 | [0018](0018-install-openscad-2026-11-from-the-release-appimage.md) | Install OpenSCAD 2026.11 from the release AppImage | accepted |
 | [0019](0019-gate-models-on-openscad-warnings-without-sca2d.md) | Gate models on OpenSCAD warnings, without sca2d | accepted |
 | [0020](0020-use-counter-moving-columns-with-top-and-bottom-transfers.md) | Use a stepwise paternoster with counter-moving columns and top and bottom transfers | accepted |
+| [0021](0021-sequence-the-motions-with-a-selector-lever.md) | Sequence the motions with a selector lever | accepted |
+| [0022](0022-hold-the-column-load-with-a-self-locking-worm-gear.md) | Hold the column load with a self-locking worm gear | accepted |
 
 ## Provisional choices
 

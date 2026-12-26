@@ -34,6 +34,8 @@ question (Q-07 in `docs/00-framing/scope.md`).
 - Step 1 scenarios: 44 Gherkin scenarios in `features/`, their overview in
   `docs/01-scenarios/README.md`, and their reviewer report; the term "Drive"
   in the glossary.
+- K-01 raised to about 60 s, to confirm (D-13); ADR-0021 (selector lever) and
+  ADR-0022 (self-locking worm gear) accepted; risks R-27 and R-28.
 - Step 2: `docs/02-design/mechanism.md` with functions F1 to F6, their
   options and recommendations, and its reviewer report; the
   architecture-and-adr skill covers design documents.

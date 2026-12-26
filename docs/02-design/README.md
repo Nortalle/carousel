@@ -8,11 +8,15 @@ traced to the [scenarios](../01-scenarios/README.md).
 | --- | --- | --- |
 | [mechanism.md](mechanism.md) | Functions F1 to F6, their options and recommendations | Open choices for the maintainer |
 
+## Decided
+
+- F3 sequencing: selector lever ([ADR-0021](../decisions/0021-sequence-the-motions-with-a-selector-lever.md))
+- F4 holding: self-locking worm gear ([ADR-0022](../decisions/0022-hold-the-column-load-with-a-self-locking-worm-gear.md)); K-01 about 60 s ([D-13](../00-framing/scope.md#decisions), to confirm)
+
 ## Open choices
 
 | Choice | Recommendation | Leads to |
 | --- | --- | --- |
-| F3 and F4: sequencing, reduction and holding, and the way out of the K-01 conflict | Selector lever, reverse-input blocking clutch, K-01 about 20 s in the worst uneven case | Two ADRs; a framing change of K-01 through [Q-04](../00-framing/scope.md#open-questions) |
 | F1: column step | Chain or belt loops with support pins and vertical guides ([Q-09](../00-framing/scope.md#open-questions)) | ADR, after the 2D model |
 | F2: transfers | Loop with pushing dogs | ADR, after the 2D model |
 | F5: front | The front top tray as a drawer on rolling runners, with an interlock ([Q-03](../00-framing/scope.md#open-questions)) | ADR |
