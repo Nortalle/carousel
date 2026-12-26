@@ -1,0 +1,35 @@
+# b3.py 10 and b3.py 25: top transfer only
+gap_mm,places_per_column,trays,access,item_height_mm,max_moves,usable_volume
+10,2,2,front top,318,3,35.0%
+10,2,2,any front place,318,3,35.0%
+10,3,3,front top,206,5,33.9%
+10,3,3,any front place,206,5,33.9%
+10,4,4,front top,150,7,32.9%
+10,4,4,any front place,150,7,32.9%
+10,5,5,front top,116,9,31.8%
+10,5,5,any front place,116,9,31.8%
+25,2,2,front top,296,3,27.4%
+25,2,2,any front place,296,3,27.4%
+25,3,3,front top,186,5,25.8%
+25,3,3,any front place,186,5,25.8%
+25,4,4,front top,131,7,24.3%
+25,4,4,any front place,131,7,24.3%
+25,5,5,front top,98,9,22.7%
+25,5,5,any front place,98,9,22.7%
+# b3.py 10 bottom: top and bottom transfers, free order of moves (stopped by its 900 s limit after k = 5, front top; the 25 mm run did not start)
+gap_mm,places_per_column,trays,access,item_height_mm,max_moves,usable_volume
+10,2,2,front top,318,2,35.0%
+10,2,2,any front place,318,1,35.0%
+10,3,4,front top,206,5,45.2%
+10,3,4,any front place,206,3,45.2%
+10,4,6,front top,150,8,49.3%
+10,4,6,any front place,150,4,49.3%
+10,5,8,front top,116,11,50.9%
+# b3_cycle.py: top and bottom transfers driven by one crank (fixed two-phase cycle), cycles to the front top place
+gap_mm,places_per_column,trays,item_height_mm,max_cycles_either_way,usable_volume
+10,3,4,206,2,45.2%
+10,4,6,150,3,49.3%
+10,5,8,116,4,50.9%
+25,3,4,186,2,34.4%
+25,4,6,131,3,36.4%
+25,5,8,98,4,36.3%
