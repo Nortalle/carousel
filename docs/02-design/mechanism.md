@@ -22,7 +22,7 @@ Every figure is an estimate for the reference cabinet
 | Tray outer width | 474 mm | 564 mm − 2 × (20 mm drive strip + 25 mm gap) |
 | Column spacing (transfer stroke) | 254 mm | 20 links of 08B chain ([ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md)): 218 mm tray + 32 mm gap + 2 × 2 mm fork play; was 247 mm with a 25 mm gap |
 | Column step | 165 mm | one pitch `p` |
-| Item height per tray | 100 mm (99.7) | tray height 138.7 mm (684 − 2 × 25 − 3 × 165.1; the 1.4 mm the chain pitch adds over 164.75 mm comes off the trays, and the gaps between stacked trays grow to 26.4 mm) − 9 mm tray floor − 30 mm left for carriers; 130 mm (129.7) if the drive stays in the side strips |
+| Item height per tray | 97 mm (96.7) | tray height 135.7 mm (684 − 2 × 25 − 3 × 165.1 − 3 mm kept for the tilt of a top transfer, [ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md); the 1.4 mm the chain pitch adds over 164.75 mm comes off the trays, and the gaps between stacked trays grow to 29.4 mm) − 9 mm tray floor − 30 mm left for carriers; 127 mm (126.7) if the drive stays in the side strips |
 | Worst imbalance in one step | 294 N | 3 trays × 10 kg design load ([K-04](../00-framing/README.md#success-criteria)) × 9.81 m/s², one column loaded and the other empty ([SC-05](../01-scenarios/README.md#scenarios), [R-24](../00-framing/risks.md#register)); tray weights cancel |
 | Work in the worst step | 49 J | 294 N × 0.165 m; it sets the gear ratio. Over three consecutive steps the worst load pattern lifts 81 J in total (all 64 patterns of 6 trays, review of this document) |
 | Work at the handle per turn | 10 J | 20 N ([K-03](../00-framing/README.md#success-criteria)) × 2π × 80 mm crank radius (radius: estimate) |
@@ -162,16 +162,18 @@ connecting link, [S-74](../00-framing/risks.md#sources); T5 or AT5 belt 10 mm
 with flanges, [S-76](../00-framing/risks.md#sources)); the other layers are
 estimates.
 
-| Option, all 08B chain | Strip per side | Tray width | Volume against the framing, same items (100 mm) / items of 130 mm |
+| Option, all 08B chain | Strip per side | Tray width | Volume against the framing, items of 97 mm / items of 127 mm |
 | --- | --- | --- | --- |
 | A | 82 mm | 350 mm | −27 % / −5 % |
-| **A2 (chosen)** | **72 mm** | **370 mm** | **−23 % / +1 %** |
+| **A2 (chosen)** | **84 mm** | **346 mm** | **−28 % / −6 %** |
 
 - Neither option fits the 20 mm strip of the framing: with 08B chains
-  everywhere, A2 needs 72 mm per side, so the tray loses 104 mm of width and
-  23 % of the volume for the same item height. Items of 130 mm (the 30 mm per
-  place kept for carriers returned, since the whole drive sits in the strips)
-  win it back. The tray width (474 mm), the strip and the item height are
+  everywhere, A2 needs 84 mm per side (with the transfer supports of
+  ADR-0028: the top lug rail in the 8 mm layer of the transfer shaft
+  brackets, and a 10 mm runner layer), so the tray loses 128 mm of width and
+  28 % of the volume for the same item height. Items of 127 mm (the 30 mm
+  per place kept for carriers returned, since the whole drive sits in the
+  strips) win most of it back (−6 %). The tray width (474 mm), the strip and the item height are
   framing figures: their change goes through
   [Q-04](../00-framing/scope.md#open-questions). Toothed belts would have
   saved 8 mm per drive layer (48 to 56 mm for A2, earlier runs); the
@@ -188,15 +190,15 @@ estimates.
   count twice in the height budget.
 - With 08B transfer loops (20-link stroke, 10-tooth sprockets) the bottom
   transfer shafts sit inside the column loops in the side view, in A and in
-  A2: they take brackets from the bottom rail, under the lug paths (8 mm of
-  the strip). A transfer sprocket on the same axis as a column sprocket would
-  save them; it is worth a look in the side view with two lugs.
+  A2: they take brackets from the bottom rail, under the lug paths. In A2
+  that layer also carries the lug rails (ADR-0028), so a transfer sprocket
+  on a column sprocket axis would no longer save width.
 - Pins reach 10 mm beyond the chain: they bolt to bent K attachments
   ([S-75](../00-framing/risks.md#sources); no extended-pin chain was found in
-  a European catalogue). The lugs reach 68 mm (A2) to 78 mm (A) across the gap
+  a European catalogue). The lugs reach 80 mm (A2) to 78 mm (A) across the gap
   and the inner layers: their bending is checked with the tray design. Guards
   over the inner layers need slots along the lug paths.
-- Checked in the side view (2026-12-27): both lugs moving past the pins,
+- Checked in the side view (2026-12-26): both lugs moving past the pins,
   the transfer sprockets and the shaft brackets. Not yet checked: the strip
   as a CHECK once Q-04 sets its width.
 
@@ -260,13 +262,27 @@ checks, with the estimates of `cad/lib/parameters.scad`:
 - F5: the flap swings under the worktop with about 2 mm to spare: the hinge
   axis needs care in Step 2.
 
-Open point (review 02-openscad-modeling-two-lug-side-view, T2): during a
-transfer both lugs of a tray leave their pins and travel the 254 mm stroke
-between the two dogs of their forks, with nothing under them. The forks push
-and pull; something must still carry the tray's weight over the stroke:
-fixed slide rails under the lugs between the columns, a ledge on the forks,
-or another support. This needs a choice by the maintainer and a check in
-the side view before F2 is confirmed.
+- Transfer supports ([ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md)),
+  all in the guarded side strips, outboard of the guard sheet, on a side
+  frame that hangs from the lugs by stems: at the bottom a runner along the
+  tray bottom runs on a runner rail under the whole bottom place (1 mm below
+  the resting height, more than the pin error, so the pins carry at rest); at the top a rail
+  under the back lug, and a lip 1 mm over a tab along the full-height top
+  of the side wall. Over every top transfer the back lug rests on a pin or
+  its rail over at least 5.5 mm (at the hand-over, all seven pin cycles);
+  the runner and the tab keep at least 139 mm on their rail or under their
+  lip; no runner, tab or lug enters a support. The lip play leaves 0.27 mm
+  over the worst pin error (0.73 mm), so a rising tray cannot jam on the
+  lip (limit 0.25 mm, estimate: tight). The top tray tilts forward about its
+  back lug by about 1 degree (atan of 1 mm over 56 mm): its front drops
+  2.9 mm, which the 3 mm kept in the tray height takes (29.4 mm between
+  stacked trays at rest, 26.5 mm tilted), and its front lug arrives 2.6 mm
+  low at its pin, which a 3 mm lead-in chamfer on the lug takes. Sliding
+  forces at the forks, estimates with 12 kg per tray and UHMW-PE strips
+  (friction 0.15): about 18 N at the bottom and 51 N at the top, where the
+  lug rail carries about 1.9 times the tray weight and the lip about 0.9
+  times; to compare with the 20 N handle force of K-03 through the drive
+  ratio.
 
 It reports what the side view cannot settle: the transfer loops cross the
 column sprockets, and the forks cross the support pins, so they need separate

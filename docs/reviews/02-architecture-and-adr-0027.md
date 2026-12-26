@@ -1,6 +1,6 @@
 # Review: ADR-0026 (rewritten) and ADR-0027 (08B chain, stock parts only) (architecture-and-adr)
 
-- Date: 2026-12-27
+- Date: 2026-12-26
 - Reviewer: subagent, skill `architecture-and-adr`
 - Inputs: the uncommitted changes:
   `docs/decisions/0026-step-the-columns-with-two-offset-loops-per-side.md`
@@ -12,7 +12,7 @@
   `02-openscad-modeling-chain-pitch.md` with their "Producer's corrections";
   the logs of `side-view-2d.scad` and `side-strip-plan-2d.scad` gated on this
   day (see `02-openscad-modeling-08b-transfers.md`).
-  Maintainer decisions on 2026-12-27: "A2 en chaîne 08B", then "Chaîne 08B"
+  Maintainer decisions on 2026-12-26: "A2 en chaîne 08B", then "Chaîne 08B"
   for the transfer loops, and no special orders ("On ne peut pas se
   permettre de faire des commande spéciale, il faudra trouver une
   solution.").
@@ -30,7 +30,7 @@
    every link and anchor (`#f1-column-step`, `#decisions`, `#open-questions`,
    `#register`, `#constraints`, `#sources`, `#scenarios`): all resolve;
    ADR-0027 links its own review file, which this report creates.
-2. Sources, downloaded and read with `pdftotext` on 2026-12-27:
+2. Sources, downloaded and read with `pdftotext` on 2026-12-26:
    - Mädler K43_60 (S-78): "Laschenanordnung 2 x p (Befestigungslasche an
      jedem Außenglied)", 08B-1 one-sided K2 = 105 000 21, holes d4 = 4.5 mm,
      h4 = 8.9 mm; K2 closing links "müssen separat bestellt werden"
@@ -78,7 +78,7 @@
 | --- | --- | --- | --- | --- | --- |
 | R1 | B3, M1 | Blocking | ADR-0027 outcome, third bullet ("brackets that span two attachments") | Two consecutive K2 attachments sit on two outer links with one inner link between them. A rigid bracket bolted to both locks the two joints of that inner link, so a 3-pitch section of chain stays straight. The pins go round the 13-tooth column sprockets (27.7° per pitch) and the forks round the 10-tooth transfer sprockets (36° per pitch): a straight 3-pitch section cannot seat on either. The bent attachment faces also turn against each other by 55° to 72° there, so the bolted bracket would be bent or the bolts torn. The no-special-order goal is right, but this solution does not run. | Fix each bracket to one attachment only, with both holes of that K2 (holes 4.5 mm, M4). For a pin over an attachment, the pin sits over that attachment. For a pin between two attachments, the bracket overhangs one pitch (12.7 mm) along the chain from one attachment. On the straight strands the pin is exactly on its 13-link spacing. On the sprocket it moves off the pitch path by about 0.5 p × sin(27.7°) ≈ 3 mm (estimate), which the side view must check. One bracket design, mounted either way round, still serves both cases. Alternatives to weigh in one line each: hollow-pin 08B chain (a bolt through any joint; check that it is a stock item with a second supplier), or a bracket with a pivot and a slot (more parts). Add to the confirmation: "the side view draws the brackets round the sprockets". |
 | R2 | M1 | Major | ADR-0027 outcome (forks); ADR-0025; `parameters.scad` `fork_half` | With R1, each dog of a fork needs its own attachment, since a fork of 54 mm overall (2 × 22 mm + 10 mm) covers about 4 pitches, a third of a 10-tooth sprocket. Attachments are 25.4 mm apart, so the two dog centres must be a multiple of 25.4 mm apart: 50.8 mm instead of 44 mm today. With a 30 mm lug and 10 mm dogs, the play becomes 5.4 mm per side, so 10.8 mm of lost motion instead of 4 mm. Or the lug grows to 36.8 mm to keep 2 mm play. The ADR is silent on this. | State it as a consequence of ADR-0027: dogs one per attachment, 4 pitches apart; the lug length (or the play) follows. Ask the model to derive `fork_half` from the attachment spacing (see the model review). |
-| R3 | B4, M7 | Major | ADR-0027 drivers ("with a second supplier") and outcome | The first driver asks for a second supplier, and S-78 to S-80 are all Mädler. The confirmation defers it to the bill of materials, but the outcome claims the driver is met now. A second source exists: Bearing Boys, 08B-1 K2 every 2nd pitch, 5 m box (Donghua), checked 2026-12-27, stock not shown. Also, the article page cited for "stock" (maedler.de/Article/10500021) was not reachable for the reviewer (HTTP 403). | Add a source row with a second supplier for the K2 chain and the sprockets (for example Bearing Boys or an iwis / Rexnord dealer), dated, or write in the consequences that the second supplier is still to be confirmed. Write "catalogue item" rather than "stock" unless a page shows stock. |
+| R3 | B4, M7 | Major | ADR-0027 drivers ("with a second supplier") and outcome | The first driver asks for a second supplier, and S-78 to S-80 are all Mädler. The confirmation defers it to the bill of materials, but the outcome claims the driver is met now. A second source exists: Bearing Boys, 08B-1 K2 every 2nd pitch, 5 m box (Donghua), checked 2026-12-26, stock not shown. Also, the article page cited for "stock" (maedler.de/Article/10500021) was not reachable for the reviewer (HTTP 403). | Add a source row with a second supplier for the K2 chain and the sprockets (for example Bearing Boys or an iwis / Rexnord dealer), dated, or write in the consequences that the second supplier is still to be confirmed. Write "catalogue item" rather than "stock" unless a page shows stock. |
 | R4 | M1 | Major | ADR-0027 outcome (loops) | Things that follow from the Mädler sheets and that the ADR omits: (a) the attachment chain comes in 5 m units, and a loop of a given length is either cut in the fablab (chain breaker, an outer link lost at each cut) or ordered as a "Sonderlänge", which is a special order; (b) the plain connecting link of the 60-link loops has no attachment, and K2 connecting links (105 003 21) exist; (c) the offset link and the connecting link must not fall under a bracket. | Add one line: "bought in 5 m units (3 units for 968 links) and cut in the fablab; each loop closes at a link with no bracket (offset link 105 004 00 or connecting link 105 003 00, or K2 connecting link 105 003 21 where an attachment is needed)". |
 | R5 | B2 | Minor | ADR-0027 considered options | Variants within 08B that a reader may ask about are not named: hollow-pin chain (see R1), extended-pin chain (said elsewhere to be absent from European catalogues), and attachments on every link (Mädler: "andere Laschenanordnungen" on request, so a special order). The four options listed are real and complete on the chain-or-belt axis. | Add one sentence in the outcome on why K2 every outer link was chosen over these three, with the special-order reason. |
 | R6 | M9 | Major | `docs/02-design/mechanism.md`, next steps item 2 | Says "The maintainer chooses the drive of the transfer loops (chain or belt, the rest of Q-09)", but ADR-0027 already decides 08B for the transfers and Q-09 is answered. Contradiction. | Replace with "The maintainer confirms the K-01 value; the framing changes (strip width, tray width, item height) go through Q-04". |
@@ -113,7 +113,7 @@
 | B5 | pass | pass | 20 mm framing strip contradicted openly, routed through Q-04; consistent with ADR-0020, 0023, 0025 (but see R2 for ADR-0025's forks) |
 | M1 | pass | fail | R1, R2, R4 |
 | M2 | pass | pass with finding | Future confirmations, stated; add the bracket check of R1 |
-| M3 | pass | pass | accepted, 2026-12-27, decision-makers: maintainer, date in context |
+| M3 | pass | pass | accepted, 2026-12-26, decision-makers: maintainer, date in context |
 | M4 | pass | pass | Index rows added; provisional list empty |
 | M5 | pass | pass | R-01, SC-01, SC-05, D-12, Q-04 / C-04, R-22, Q-09, K-05 |
 | M6 | pass | n/a | ADR-0026 was never committed, so the rewrite changes no frozen decision |
@@ -126,13 +126,13 @@
 ## Notes outside the checklist
 
 - The `docs/02-design/README.md` decided list, the empty open-choices table,
-  Q-09 ("Answered on 2026-12-27"), the ADR index and the CHANGELOG agree
+  Q-09 ("Answered on 2026-12-26"), the ADR index and the CHANGELOG agree
   with each other and with the maintainer's words.
 - The producer avoided the obvious special order (attachments on alternate
   inner and outer links), which the Mädler sheet confirms is an order on
   request; the fix of R1 keeps that.
 
-## Producer's corrections (2026-12-27)
+## Producer's corrections (2026-12-26)
 
 - R1: each pin bracket is bolted to one attachment; the overhanging pin and
   its ~3 mm off-path on a sprocket are stated, and the side view will check

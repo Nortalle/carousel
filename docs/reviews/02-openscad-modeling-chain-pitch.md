@@ -1,6 +1,6 @@
 # Review: place pitch from the 08B chain, tray height and sprocket from teeth (openscad-modeling)
 
-- Date: 2026-12-27
+- Date: 2026-12-26
 - Reviewer: subagent, skill `openscad-modeling`
 - Inputs: the uncommitted changes to `cad/lib/parameters.scad` (chain pitch
   12.7 mm, 13 links per place, pitch = 165.1 mm, tray height from the usable
@@ -89,7 +89,7 @@ then `grep ERROR` in the `.echo` and the console log.
 | m2 | pass | `chain_pitch`, `links_per_pitch`, `sprocket_teeth` are all used |
 | m3 | n/a | Render script not changed; the gate runs from an empty `build/rev/` |
 
-## Producer's corrections (2026-12-27)
+## Producer's corrections (2026-12-26)
 
 - C1: chain laid on the sprockets by the polygon length, no jump per turn.
 - C2: the side view says it shows one loop and lug per side; the two-lug

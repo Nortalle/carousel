@@ -1,6 +1,6 @@
 # Review: F1 option A2, the plan view of the side strips and sources S-74 to S-77 (architecture-and-adr)
 
-- Date: 2026-12-27
+- Date: 2026-12-26
 - Reviewer: subagent, skill `architecture-and-adr`
 - Inputs: the uncommitted edits to `docs/02-design/mechanism.md` (F1 table row
   A2, recommendation, section "Plan view of the side strips", next steps),
@@ -51,7 +51,7 @@
 | A-5 | M9 | Minor | `mechanism.md` "Plan view" table, column 4 | The volume column compares A and A2 with 131 mm items against the framing with 101 mm items. The 30 mm returned from carriers applies to any layout that puts the drive in the strips, including the framing's. At equal item height, the honest comparison is −14 % to −20 %. | Lead with the like-for-like loss (−16 % for A2 with 08B to be recomputed). Give the "+9 %" only as the effect of also returning the carrier allowance. |
 | A-6 | M9 | Minor | `mechanism.md` "Plan view" bullet 1 | "The tray loses 72 to 92 mm of width" leaves out the belts-everywhere row, which loses 64 mm. | Say "64 to 92 mm", or name the rows the range covers. |
 | A-7 | M9 | Minor | `docs/02-design/README.md` table | The side-view row is now "Done", but its header still says "Not modelled yet: the vertical guides of F1-A and the width layers". It also does not model A2's second lug, which the next steps acknowledge. | Status: "Done for one lug; A2's second lug to add", and update the side-view header. |
-| A-8 | m4 | Minor | `risks.md` S-74 to S-77 | S-74 matches the source. S-75 to S-77 were not re-checked in this review. S-74's 04B note and S-75's attachments note are not used by the doc. The dates (2026-12-27) are fine. | Keep them. Cite S-75 where the doc argues that no extended-pin B chain exists. Drop the unused 04B note, or use it. |
+| A-8 | m4 | Minor | `risks.md` S-74 to S-77 | S-74 matches the source. S-75 to S-77 were not re-checked in this review. S-74's 04B note and S-75's attachments note are not used by the doc. The dates (2026-12-26) are fine. | Keep them. Cite S-75 where the doc argues that no extended-pin B chain exists. Drop the unused 04B note, or use it. |
 | A-9 | m2 | Minor | `CHANGELOG.md` | The new entry sits above the side-view entry it builds on. Elsewhere in the list each step follows the one before it. | Move the entry below the side-view entry, and update its figures after A-2 and A-3. |
 
 ## Checklist
@@ -67,7 +67,7 @@
 | m2 | Partial (A-9) |
 | m4 | Partial (A-8) |
 
-## Producer's corrections (2026-12-27)
+## Producer's corrections (2026-12-26)
 
 - A-1: A2 recommended as provisional, with its refutation checks; the bullet
   reworded after the model fix (lugs at 54 and 78 mm).

@@ -6,15 +6,15 @@ traced to the [scenarios](../01-scenarios/README.md).
 
 | Document | Content | Status |
 | --- | --- | --- |
-| [mechanism.md](mechanism.md) | Functions F1 to F6, their options, decisions and the side-view model results | F1 open |
-| [side-view-2d.scad](../../cad/assemblies/side-view-2d.scad) | 2D kinematic model, side view, with its checks | Done for one lug per side |
-| [side-strip-plan-2d.scad](../../cad/assemblies/side-strip-plan-2d.scad) | Plan view of the side strips: width layers of options A and A2 | Done; F1 choice for the maintainer |
+| [mechanism.md](mechanism.md) | Functions F1 to F6, their options, decisions and the side-view model results | Functions decided |
+| [side-view-2d.scad](../../cad/assemblies/side-view-2d.scad) | 2D kinematic model, side view, with its checks | Done: two lugs per side, transfer supports |
+| [side-strip-plan-2d.scad](../../cad/assemblies/side-strip-plan-2d.scad) | Plan view of the side strips: width layers of options A and A2 | Done; A2 chosen |
 
 ## Decided
 
 - Trays: 218 mm deep with a 3 mm front clearance, low front wall of 40 mm ([D-15](../00-framing/scope.md#decisions))
 - F1 column step: two offset loops per side, the tray held at two lugs, 08B chain ([ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md); [ADR-0026](../decisions/0026-step-the-columns-with-two-offset-loops-per-side.md))
-- F2 transfers: loops with forks of two dogs, fallback a swinging arm ([ADR-0025](../decisions/0025-transfer-trays-with-fork-dog-loops.md))
+- F2 transfers: loops with forks of two dogs, fallback a swinging arm ([ADR-0025](../decisions/0025-transfer-trays-with-fork-dog-loops.md)); trays carried on rails and a lip in the side strips during a transfer ([ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md))
 - F3 sequencing: selector lever ([ADR-0021](../decisions/0021-sequence-the-motions-with-a-selector-lever.md))
 - F4 holding: self-locking worm gear ([ADR-0022](../decisions/0022-hold-the-column-load-with-a-self-locking-worm-gear.md)); K-01 about 60 s ([D-13](../00-framing/scope.md#decisions), to confirm)
 - F5 front: fixed, with a transparent drop-down flap at the top place ([ADR-0024](../decisions/0024-open-the-top-place-with-a-transparent-drop-down-flap.md)); reach of R-25 settled by [D-15](../00-framing/scope.md#decisions)

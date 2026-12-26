@@ -91,6 +91,40 @@ function front_pins(t, lg, c = 0) = [for (k = [0 : pins_per_loop - 1])
 function back_pins(t, lg, c = 0) = [for (k = [0 : pins_per_loop - 1])
   pin_on(function (s) back_loop_point(s, lg), (k + column_progress(t)) * pitch, pin_overhangs(pin_id(k, c)))];
 
+// --- Transfer supports (ADR-0028). The top lug rail's top is the back
+// lug's resting height at the top place; it stops the running clearance
+// short of that lug's vertical path in each column, so trays step past its
+// ends, and the lug leaving its pin is already on the rail. Only the
+// highest lug gets a rail at the top: no column lug ever crosses it (a rail
+// under the front lug would be). In the runner layer, the runner rail lies
+// under the whole bottom place and the lip over the whole top place, where
+// no tray ever passes; a tray lands on the runner rail and rises under the
+// lip (closing gaps inside the guarded strip, like a lug on its pin).
+// [[x0, y0], [length, height]] like the other rectangles. ---
+function rail_rect(lg, place) =
+  let (x0 = front_strand_x(lg) + fork_play + lug_length / 2 + part_clearance,
+       x1 = back_strand_x(lg) - fork_play - lug_length / 2 - part_clearance,
+       y1 = support_y(place, lg))
+  [[x0, y1 - rail_thickness], [x1 - x0, rail_thickness]];
+rails = [[lugs[1], rail_rect(lugs[1], places_per_column - 1)]];
+// The top lug rail takes a standoff from the shaft plate under its back
+// end, behind the front lug's path in the back column (the back lug slides
+// over the rail, the front lug passes 9 mm under it); the standoff crosses
+// the outboard layers only, as the rail lies outboard of the runner layer.
+post_height = 10;
+rail_post = let (r = rails[0][1], x0 = back_strand_x(lugs[0]) - fork_play + lug_length / 2 + part_clearance,
+                 x1 = r[0][0] + r[1][0], x = (x0 + x1) / 2)
+  [[x - post_width / 2, r[0][1] - post_height], [post_width, post_height]];
+support_span = [front_column_x + fork_play, back_column_x - fork_play + tray_depth];   // depth swept by a transferring tray
+runner_rail = [[support_span[0], place_bottom(0) - runner_rail_drop - runner_rail_height],
+               [support_span[1] - support_span[0], runner_rail_height]];
+// Runner and tab of a tray, relative to its front-left corner; the stems
+// join the runner to the front lug, and the runner to the tab through the
+// back lug.
+tray_runner = [[0, 0], [tray_depth, runner_thickness]];
+tray_stems = [[[lugs[0][0] - stem_width / 2, runner_thickness], [stem_width, lugs[0][1] - runner_thickness]],
+              [[lugs[1][0] - stem_width / 2, runner_thickness], [stem_width, tray_height - 2 * runner_thickness]]];
+
 // --- Transfer loops (F2-A, ADR-0025): horizontal loops carrying forks of
 // two dogs that straddle the lug, so the loop drives the tray in both
 // directions (D-12). One fork per cycle, forks spaced one stroke apart; a
@@ -141,3 +175,9 @@ top_loop_front_x = top_transfer_c[0] - transfer_straight / 2 - transfer_radius -
 side_full_x = max(tray_wall + 1, top_loop_front_x - (front_column_x + fork_play) - part_clearance);
 
 assert(transfer_straight >= stroke + 2 * fork_half, "F2: the straight strand is shorter than the fork travel");
+
+// The tab runs along the full-height top of the side wall; the lip
+// covers it over the whole top place.
+tray_tab = [[side_full_x, tray_height - runner_thickness], [tray_depth - side_full_x, runner_thickness]];
+hold_down = [[support_span[0] + side_full_x, place_bottom(places_per_column - 1) + tray_height + hold_down_gap],
+             [support_span[1] - support_span[0] - side_full_x, hold_down_height]];

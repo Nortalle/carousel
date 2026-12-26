@@ -9,6 +9,7 @@ question (Q-07 in `docs/00-framing/scope.md`).
 ## [Unreleased]
 
 ### Added
+- ADR-0028: transferring trays carried in the side strips, on a runner rail (bottom), a back-lug rail and a lip (top); side-view checks of the supports, tilt, lip play and sliding forces; runner layer in the plan view; tray height keeps 3 mm for the top transfer tilt.
 - Side-view model with two lugs per tray side and four column loops per side (F1-A2), pins on one-attachment brackets followed over seven cycles, and checks of lugs against pins, transfer loops and shaft brackets; review 02-openscad-modeling-two-lug-side-view.
 
 - Repository skeleton: folder layout, community files, CERN-OHL-S-2.0

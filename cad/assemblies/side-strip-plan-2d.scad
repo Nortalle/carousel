@@ -80,7 +80,11 @@ function stack(option) = concat(
   [["shaft plate", shaft_plate, "fixed"], ["column loop", column_w, "chain"], ["", width_clearance, "clear"],
    ["pins under lugs", pin_bearing, "pins"], ["", width_clearance, "clear"],
    ["transfer loop and forks", transfer_w, "transfer"]],
-  needs_bracket(option) ? [["", width_clearance, "clear"], ["transfer shaft brackets", bracket_width, "fixed"]] : [],
+  // A2 (ADR-0028): the top lug rail shares the bracket layer; the runner
+  // layer carries the tray runners and tabs, the runner rail and the lip.
+  option == "A2" ? [["", width_clearance, "clear"], ["shaft brackets and top lug rail", max(bracket_width, rail_width), "fixed"],
+                    ["", width_clearance, "clear"], ["tray runners and tabs, runner rail, lip", runner_width, "fixed"]]
+  : needs_bracket(option) ? [["", width_clearance, "clear"], ["transfer shaft brackets", bracket_width, "fixed"]] : [],
   option == "A" ? [["", width_clearance, "clear"], ["vertical guides", guide_width, "guide"]] : [],
   // ADR-0023: sheet guards over the inner layers, in their own width layer,
   // slotted along the lug paths.
@@ -92,8 +96,10 @@ function tray_width(option) = inner_width - 2 * (strip_needed(option) + gap);
 // --- Checks ---
 for (o = ["A", "A2"]) {
   echo("INFO", str("option ", o, ": transfer shafts blocked by a column loop (bottom front, bottom back, top front, top back)"), shafts_blocked(o));
-  if (needs_bracket(o)) echo("INFO", str("option ", o, ": blocked shafts take brackets from the bottom or top rail, clear of the lug paths;"),
+  if (needs_bracket(o) && o == "A") echo("INFO", str("option ", o, ": blocked shafts take brackets from the bottom or top rail, clear of the lug paths;"),
     "without them the strip is", strip_needed(o) - bracket_width - width_clearance, "mm");
+  if (o == "A2") echo("INFO", "option A2: the bracket layer also carries the top lug rail (ADR-0028), so it stays",
+    "even without shaft brackets;", max(bracket_width, rail_width), "mm wide; the runner layer adds", runner_width + width_clearance, "mm");
 }
 
 // A2: the two loops of one column must not overlap in the side view, so

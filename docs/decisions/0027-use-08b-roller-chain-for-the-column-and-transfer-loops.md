@@ -1,6 +1,6 @@
 ---
 status: accepted
-date: 2026-12-27
+date: 2026-12-26
 decision-makers: maintainer
 ---
 
@@ -8,7 +8,7 @@ decision-makers: maintainer
 
 ## Context and problem statement
 
-The column loops of [ADR-0026](0026-step-the-columns-with-two-offset-loops-per-side.md) and the transfer loops of [ADR-0025](0025-transfer-trays-with-fork-dog-loops.md) carry pins and forks at fixed spacings: one place (about 165 mm) and one stroke (about 250 mm). [Q-09](../00-framing/scope.md#open-questions) asks for belt or chain. On 2026-12-27 the maintainer chose 08B chain for the columns, then for the transfers, and ruled out special orders: every part must be a stock catalogue item or made in the fablab. After review, the maintainer validated one-attachment brackets, the fork spacing on attachments and cutting the chain in the fablab (2026-12-27).
+The column loops of [ADR-0026](0026-step-the-columns-with-two-offset-loops-per-side.md) and the transfer loops of [ADR-0025](0025-transfer-trays-with-fork-dog-loops.md) carry pins and forks at fixed spacings: one place (about 165 mm) and one stroke (about 250 mm). [Q-09](../00-framing/scope.md#open-questions) asks for belt or chain. On 2026-12-26 the maintainer chose 08B chain for the columns, then for the transfers, and ruled out special orders: every part must be a stock catalogue item or made in the fablab. After review, the maintainer validated one-attachment brackets, the fork spacing on attachments and cutting the chain in the fablab (2026-12-26).
 
 ## Decision drivers
 

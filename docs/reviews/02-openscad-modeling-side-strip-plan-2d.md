@@ -1,6 +1,6 @@
 # Review: plan-view model of the side strips (openscad-modeling)
 
-- Date: 2026-12-27
+- Date: 2026-12-26
 - Reviewer: subagent, skill `openscad-modeling`
 - Inputs: the untracked `cad/assemblies/side-strip-plan-2d.scad` and the
   uncommitted change to `cad/lib/parameters.scad` (`git status`, `git diff`);
@@ -95,7 +95,7 @@
 | m2 | Fail (P7) |
 | m3 | n/a (no render script for this model) |
 
-## Producer's corrections (2026-12-27)
+## Producer's corrections (2026-12-26)
 
 - P1: A2 lugs at 54 and 78 mm, inside the 53 to 78.75 mm range; the bottom
   loop drives the lower front lug, the top loop the upper back lug; checks

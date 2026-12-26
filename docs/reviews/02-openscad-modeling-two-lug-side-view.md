@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 
 # Review: two lugs per side and overhanging pins in the side view (openscad-modeling)
 
-- Date: 2026-12-27
+- Date: 2026-12-26
 - Reviewer: subagent, skill `openscad-modeling`
 - Inputs: the uncommitted changes to `cad/lib/kinematics.scad`,
   `cad/lib/parameters.scad`, `cad/assemblies/side-view-2d.scad`,

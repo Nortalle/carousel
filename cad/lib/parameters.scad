@@ -54,6 +54,35 @@ pin_support_error_max = 2.5; // estimate: height error a pin may give a lug
 // pin left there is about 3 to 5 mm off its height at a sprocket tangent.
 pin_offset = 0;              // pin centre off its link's line, to the left of the chain's travel
 pin_level_band = 1;          // a pin within this of the support error limit counts as at the lug's level
+// Transfer supports (ADR-0028), fixed, carrying a tray during a transfer
+// once its lugs leave their pins, all in the guarded side strips: at the
+// bottom, a runner rail under a runner along the tray bottom edge (nothing
+// passes under the bottom place); at the top, a rail under the back lug and
+// a lip over a tab along the full-height top of the side wall (nothing
+// passes above the top place). Runners, tabs, the runner rail and the lip
+// share one width layer outboard of the guard sheet: runner and tab hang
+// from the lugs by stems in that layer (a side frame per tray side), so
+// only the lugs pass the guard slots.
+rail_thickness = 6;          // estimate: lug rail height under the lug
+rail_width = 8;              // estimate: lug rail width layer (plan view)
+rail_support_min = 5;        // estimate: least length of a lug borne by a pin or its rail
+runner_width = 8;            // estimate: runner layer (runner, tab, runner rail, lip), plan view
+runner_thickness = 6;        // estimate: runner along the tray bottom edge and tab along the side wall top
+runner_rail_height = 10;     // estimate: runner rail under the bottom place, within the bottom gap
+runner_rail_drop = 1;        // estimate: runner rail top below the tray's resting height, more than the pin error, so pins carry at rest
+hold_down_gap = 1;           // estimate: play between the tab and the lip
+hold_down_height = 8;        // estimate: lip, within the top gap
+hold_down_margin_min = 0.25; // estimate: play left over the worst pin height error, so a rising tab cannot jam
+stem_width = 8;              // estimate: stems joining runner, lugs and tab
+post_width = 10;             // estimate: standoff from the shaft plate holding the top lug rail
+tray_support_min = 50;       // estimate: least length of runner on its rail, or of tab under its lip
+tilt_allowance = 3;          // estimate: height kept per place for the forward tilt of a top transfer
+lug_lead_in = 3;             // estimate: chamfer on the lugs' leading undersides, to ride onto a pin a little low
+// Sliding (estimates, for the handle force K-03): design load per tray
+// (Q-04), tray mass, friction of UHMW-PE strips on the rails and the lip.
+tray_load = 10;              // kg
+tray_mass = 2;               // kg
+slide_friction = 0.15;
 lug_height = 65;            // option A reference only (plan view): one lug per side
 lug_thickness = 8;          // estimate: lug height
 part_clearance = 5;         // estimate: running clearance between drive parts
@@ -92,7 +121,7 @@ shaft_radius = 4;           // estimate: M8 shaft
 // wide (S-76) with two pulley flanges of 1.5 mm (estimate).
 drive_widths = [["08B chain", 17.0 + 3.9], ["T5 or AT5 belt 10 mm", 10 + 2 * 1.5]];
 column_drive = 0;           // index into drive_widths for the column loops
-transfer_drive = 0;         // index into drive_widths for the transfer loops (maintainer 2026-12-27: 08B chain)
+transfer_drive = 0;         // index into drive_widths for the transfer loops (maintainer 2026-12-26: 08B chain)
 // Option A2: two loops per side, lugs at two depths and two heights. The
 // front lug is the lower one and drives the bottom transfer; the back lug
 // is the upper one and drives the top transfer.
@@ -107,7 +136,7 @@ usable_depth = carcass_depth - back_allowance - front_clearance;
 pitch = links_per_pitch * chain_pitch;
 // The trays fill what the chain pitch leaves: closing gaps of K-05 above
 // the top tray and below the bottom one, the rest of each pitch between.
-tray_height = usable_height - 2 * gap - (places_per_column - 1) * pitch;
+tray_height = usable_height - 2 * gap - (places_per_column - 1) * pitch - tilt_allowance;  // ADR-0028: room for the top transfer tilt
 tray_depth = 218;           // D-15 (maintainer 2026-12-26): the reach of K-19 is 255 mm
 // A fork leaves its lug against the pushing dog, so a tray in the front
 // column always sits fork_play behind its loaded strand's reference and a

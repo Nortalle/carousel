@@ -39,6 +39,7 @@ Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
 | [0025](0025-transfer-trays-with-fork-dog-loops.md) | Transfer trays with fork-dog loops | accepted |
 | [0026](0026-step-the-columns-with-two-offset-loops-per-side.md) | Step the columns with two offset loops per side | accepted |
 | [0027](0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md) | Use 08B roller chain for the column and transfer loops | accepted |
+| [0028](0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md) | Carry transferring trays on rails and a lip in the side strips | accepted |
 
 ## Provisional choices
 

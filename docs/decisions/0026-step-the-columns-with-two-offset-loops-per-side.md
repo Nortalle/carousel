@@ -1,6 +1,6 @@
 ---
 status: accepted
-date: 2026-12-27
+date: 2026-12-26
 decision-makers: maintainer
 ---
 
@@ -8,7 +8,7 @@ decision-makers: maintainer
 
 ## Context and problem statement
 
-Each column of [ADR-0020](0020-use-counter-moving-columns-with-top-and-bottom-transfers.md) steps its three trays by one place per cycle, both ways ([D-12](../00-framing/scope.md#decisions)), keeping them level under an off-centre load (function F1 of the [mechanism](../02-design/mechanism.md#f1-column-step); [SC-01](../01-scenarios/README.md#scenarios), [SC-05](../01-scenarios/README.md#scenarios)). One support pin per side lets a tray tilt, as in spike trial T-17. The plan-view model ([side-strip-plan-2d.scad](../../cad/assemblies/side-strip-plan-2d.scad)) showed that no option fits the 20 mm side strip of the framing. On 2026-12-27 the maintainer chose option A2. The drive element (chain or belt) is recorded in [ADR-0027](0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md).
+Each column of [ADR-0020](0020-use-counter-moving-columns-with-top-and-bottom-transfers.md) steps its three trays by one place per cycle, both ways ([D-12](../00-framing/scope.md#decisions)), keeping them level under an off-centre load (function F1 of the [mechanism](../02-design/mechanism.md#f1-column-step); [SC-01](../01-scenarios/README.md#scenarios), [SC-05](../01-scenarios/README.md#scenarios)). One support pin per side lets a tray tilt, as in spike trial T-17. The plan-view model ([side-strip-plan-2d.scad](../../cad/assemblies/side-strip-plan-2d.scad)) showed that no option fits the 20 mm side strip of the framing. On 2026-12-26 the maintainer chose option A2. The drive element (chain or belt) is recorded in [ADR-0027](0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md).
 
 ## Decision drivers
 
@@ -37,7 +37,7 @@ Chosen option: "A2: two offset loops per side, the tray held at two lugs", becau
 
 ### Confirmation
 
-The side-view model with two lugs per side (2026-12-27) passes all its checks: each lug clears the other loops' pins, the transfer chains, sprockets and shaft brackets over the whole cycle, and an overhanging pin under a lug is at most 0.73 mm off. Still to confirm: what carries a tray during a transfer, when its lugs have left their pins (mechanism.md, open point); the plan-view model checks the strip once Q-04 sets its width; the mock-up of a column pair checks that left and right stay level (SC-05). If the side view shows a lug meeting a transfer part, this record is superseded.
+The side-view model with two lugs per side (2026-12-26) passes all its checks: each lug clears the other loops' pins, the transfer chains, sprockets and shaft brackets over the whole cycle, and an overhanging pin under a lug is at most 0.73 mm off. What carries a tray during a transfer is [ADR-0028](0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md). Still to confirm: the plan-view model checks the strip once Q-04 sets its width; the mock-up of a column pair checks that left and right stay level (SC-05). If the side view shows a lug meeting a transfer part, this record is superseded.
 
 ## Pros and cons of the options
 

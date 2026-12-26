@@ -1,0 +1,71 @@
+---
+status: accepted
+date: 2026-12-26
+decision-makers: maintainer (fixed supports), Claude on its own recommendation (their layout, after review)
+---
+
+# Carry transferring trays on rails and a lip in the side strips
+
+## Context and problem statement
+
+During a transfer ([ADR-0021](0021-sequence-the-motions-with-a-selector-lever.md), [ADR-0025](0025-transfer-trays-with-fork-dog-loops.md)) both lugs of a tray ([ADR-0026](0026-step-the-columns-with-two-offset-loops-per-side.md)) leave their pins and travel the 254 mm stroke between the two dogs of their forks. The forks push and pull the tray; nothing carries its weight (review [02-openscad-modeling-two-lug-side-view](../reviews/02-openscad-modeling-two-lug-side-view.md), T2). What holds a tray up and level over the stroke, at the bottom and at the top?
+
+On 2026-12-26 the maintainer chose fixed supports ("Oui, les rails", then "Oui, ces appuis" for a first layout with a floor rail and an anti-tip guide inside the tray zone). The reviews of that layout ([02-openscad-modeling-transfer-supports](../reviews/02-openscad-modeling-transfer-supports.md), [02-architecture-and-adr-0028](../reviews/02-architecture-and-adr-0028.md)) found closing gaps of 0 and 1 mm against moving trays in the open tray zone, which [D-10](../00-framing/scope.md#decisions) and [K-05](../00-framing/README.md#success-criteria) forbid, a jam risk at the guide and an unchecked tilt. The maintainer then let Claude decide on its own recommendations; this record holds the corrected layout.
+
+## Decision drivers
+
+- No fixed part that a column tray or its lugs crosses while the columns step
+- Every closing gap at least 25 mm or behind a guard ([D-10](../00-framing/scope.md#decisions), [K-05](../00-framing/README.md#success-criteria), [ADR-0023](0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md))
+- No jam when a tray rises against a fixed part ([R-01](../00-framing/risks.md#register))
+- The tray stays near level, and the sliding force stays within the handle force ([K-03](../00-framing/README.md#success-criteria), [R-03](../00-framing/risks.md#register))
+- No moving part added; stock or fablab-made parts only ([ADR-0027](0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md))
+- Width of the side strips, which the tray width pays for
+
+## Considered options
+
+- Supports in the side strips: a runner rail (bottom), a lug rail and a lip (top)
+- Supports in the tray zone: a lug rail plus a floor rail (bottom) or an anti-tip guide (top)
+- A fixed rail under each lug at both transfer places
+- A ledge at the bottom of each fork (a cradle)
+
+## Decision outcome
+
+Chosen option: "Supports in the side strips", because it is the only option whose fixed parts no column tray crosses and whose closing gaps all lie behind the strip guards. Each tray side carries a side frame in a runner layer of the strip, outboard of the guard sheet: a runner along the tray bottom and a tab along the full-height top of the side wall, joined to the lugs by stems, so that only the lugs pass the guard slots. At the bottom, the runner runs on a runner rail under the whole bottom place, where no tray ever goes. At the top, the back lug runs on a rail that stops 5 mm short of that lug's vertical path in each column, and the tab runs 1 mm under a lip over the whole top place, where no tray ever goes. Rails and lip carry UHMW-PE strips (stock sheet) to slide on.
+
+### Consequences
+
+- Good, because nothing added moves, no column tray crosses a support, and the closing gaps (a runner landing on its rail, a tab rising under the lip) are inside the guarded strip, like a lug landing on its pin
+- Good, because at the bottom the tray runs on its whole runner and cannot tip
+- Bad, because at the top the tray bears on one lug per side and tips forward until its tab meets the lip: about 1 degree, the front 2.9 mm down; the tray height gives up 3 mm for it (items of 127 mm instead of 130 mm) and the lugs need a 3 mm lead-in chamfer
+- Bad, because the lip play leaves only 0.27 mm over the worst pin height error (0.73 mm): chain wear or a step overshoot could close it, to measure on the mock-up
+- Bad, because the side strip grows to about 84 mm (the top lug rail shares the shaft-bracket layer, the runner layer adds 10 mm): the tray becomes about 346 mm wide, 28 % less volume than the framing with items of 97 mm, 6 % with items of 127 mm (framing figures, through [Q-04](../00-framing/scope.md#open-questions))
+- Bad, because at the top the lug rail carries about 1.9 times the tray weight and the lip about 0.9 times: about 51 N of sliding force for 12 kg at friction 0.15, against 18 N at the bottom (estimates), to compare with K-03 through the drive ratio
+- Neutral, because the top lug rail stands on a standoff from the shaft plate under its back end, behind the front lug's path (checked in the model); the runner rail stands on posts and the lip hangs from the top rail; the guard islands inside the lug loops need standoffs too (Step 2 part design)
+
+### Confirmation
+
+The side-view model checks over every transfer: the back lug of the top tray rests on a pin or its rail over at least 5 mm (5.5 mm found, all seven pin cycles); the runner and the tab keep at least 50 mm on their rail or under their lip; over the whole cycle no runner, tab or lug enters a support and no lug comes within 5 mm of the top lug rail; the lip play exceeds the worst pin error by at least 0.25 mm; the tilted top tray keeps 25 mm to the tray below; a lug arrives at its pin within its lead-in. The plan view adds the runner layer to the strip. The mock-up of a column pair measures the sliding force, the hand-over from pin to rail and the lip play.
+
+## Pros and cons of the options
+
+### Supports in the side strips: a runner rail (bottom), a lug rail and a lip (top)
+
+- Good, because no crossing, nothing moving, closing gaps guarded
+- Bad, because one more width layer, a small tilt at the top, and a tight lip play
+
+### Supports in the tray zone: a lug rail plus a floor rail (bottom) or an anti-tip guide (top)
+
+- Good, because no extra width layer
+- Bad, because a tray landing on the floor rail or rising under the guide closes a gap of 0 or 1 mm in the open tray zone ([D-10](../00-framing/scope.md#decisions)), and the guide play there would jam a tray lifted by a pin error
+
+### A fixed rail under each lug at both transfer places
+
+- Good, because two bearing points per side at both places
+- Bad, because a column tray's lug crosses two of the four rails: at the bottom the front lug of a rising back-column tray passes through the rail of the back lug, and at the top the back lug of a descending front-column tray passes through the rail of the front lug (side-view model)
+
+### A ledge at the bottom of each fork (a cradle)
+
+- Good, because the bottom loop's chain carries the tray
+- Bad, because the top loop's forks hang over the lug and cannot carry it from below, so the top needs another support anyway; and the lug could not enter its fork from below at the top
+
+Rollers on the lugs instead of sliding strips were set aside: a roller wide enough to bear on a rail would not fit the 36.8 mm lug between the dogs of its fork, and it adds bearings to wear.

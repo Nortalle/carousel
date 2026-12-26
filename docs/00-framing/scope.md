@@ -89,7 +89,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | Q-06 | Apply for OSHWA certification at the first release? Proposal: yes; the chosen licences are on OSHWA's recommended lists ([ADR-0014](../decisions/0014-license-the-hardware-design-under-cern-ohl-s-2-0.md)) | Maintainer | Before the first release | No |
 | Q-07 | What does a version number mean for a hardware design? Proposal: major when built parts stop being interchangeable with the previous release, minor for new compatible parts or options, patch for fixes that change no built part | Maintainer | Before the first release | No |
 | Q-08 | Which preview and which VS Code extension work in the devcontainer? The version, installation, headless rendering and lint are answered by [D-11](#decisions); the editor check ([ADR-0004](../decisions/0004-use-the-openscad-language-support-extension.md)) and the preview check (T-11) remain, by the maintainer | Maintainer | End of the spike | No |
-| Q-09 | Answered on 2026-12-27: see [ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md), 08B roller chain for the column and transfer loops | Maintainer | Step 2 | No |
+| Q-09 | Answered on 2026-12-26: see [ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md), 08B roller chain for the column and transfer loops | Maintainer | Step 2 | No |
 | Q-10 | Answered on 2026-12-25: see [D-07](#decisions) | — | — | — |
 | Q-11 | Which technology-specific documentation criteria (TsDC) of DIN SPEC 3105-1 apply? Proposal: the published TsDC for mechanical parts made by CNC routing, laser cutting and 3D printing, chosen when the documentation is planned in Step 3 | Maintainer | Before the first release | No |
 

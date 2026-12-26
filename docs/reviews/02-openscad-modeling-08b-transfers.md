@@ -1,6 +1,6 @@
 # Review: 08B pitch, 08B transfer loops and derived dogs in the 2D models (openscad-modeling)
 
-- Date: 2026-12-27
+- Date: 2026-12-26
 - Reviewer: subagent, skill `openscad-modeling`
 - Inputs: the uncommitted changes to `cad/lib/parameters.scad`,
   `cad/lib/kinematics.scad`, `cad/assemblies/side-view-2d.scad`,
@@ -108,7 +108,7 @@
 | m2 | pass | `transfer_links_per_stroke`, `transfer_sprocket_teeth`, `chain_pitch`, `column_gap` are all used; `transfer_drive` = 0 is used by the plan view |
 | m3 | n/a | Render script not changed; renders made in a fresh `build/rev27/` |
 
-## Producer's corrections (2026-12-27)
+## Producer's corrections (2026-12-26)
 
 - O1: transfer loops laid by the chain wrap (teeth x pitch / 2).
 - O2: INFO line: attachments and brackets not modelled; next version.
