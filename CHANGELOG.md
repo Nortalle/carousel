@@ -31,6 +31,9 @@ question (Q-07 in `docs/00-framing/scope.md`).
   counter-moving columns and top and bottom transfers (D-08, ADR-0020
   accepted), confirmed after the T-19 review counted carrier room, with 4
   places a column (6 trays).
+- Step 1 scenarios: 44 Gherkin scenarios in `features/`, their overview in
+  `docs/01-scenarios/README.md`, and their reviewer report; the term "Drive"
+  in the glossary.
 - `gherkin-scenarios` skill (producer guide and reviewer checklist) and its
   reviewer report.
 - Answer to Q-02: the project keeps the name "Carousel" (D-09).

@@ -69,6 +69,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | D-09 | The project keeps the name "Carousel", in English (answer to Q-02) | 2026-12-26 | — |
 | D-10 | Every closing gap is at least 25 mm (ISO 13854 finger minimum, [K-05](README.md#success-criteria)), not 10 mm out of reach, for safety and standards; with B3 and 6 trays this sets the usable-volume target [K-02](README.md#success-criteria) to 28 % (36.4 % if the column carriers need no room); part answer to Q-04 | 2026-12-26 | [spike](spike.md#results), [R-13](risks.md#register) |
 | D-11 | OpenSCAD 2026.11-RC1 from the release AppImage, and `openscad --hardwarnings` as the model gate without sca2d (answer to Q-08 except the editor and preview checks) | 2026-12-26 | [ADR-0018](../decisions/0018-install-openscad-2026-11-from-the-release-appimage.md), [ADR-0019](../decisions/0019-gate-models-on-openscad-warnings-without-sca2d.md) |
+| D-12 | The drive runs in both directions; a brake or lock against the columns' imbalance ([R-24](risks.md#register)) must allow both | 2026-12-26 | [SC-02](../01-scenarios/README.md#scenarios) |
 
 ## Open questions
 

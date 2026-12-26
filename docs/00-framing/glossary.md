@@ -19,6 +19,7 @@ the synonyms listed in the notes.
 | Cycle             | One step of the fixed sequence of a stepwise paternoster: the columns step, then both transfers move; it moves every tray one place round the circuit |  |
 | Design load       | The mass a tray must carry in normal use, set in the [framing](README.md#reference-fablab)                   | Avoid "capacity"                                                            |
 | Drawer-type front | A front panel that is not hinged and leaves the whole opening free when open                                 | See front                                                                   |
+| Drive             | The parts that carry the user's motion at the handle to the columns and transfers, and sequence them | Settled in Step 2 ([Q-09](scope.md#open-questions)) |
 | Fablab            | A workshop open to the public with digital fabrication machines (CNC router, laser cutter, 3D printer)       | Reference fablab: the machine set the design assumes                        |
 | Frame             | The moving structure of a pull-out that carries its baskets                                                  | Not the carcass                                                             |
 | Front             | The visible panel that closes the cabinet opening                                                            |                                                                             |
