@@ -31,6 +31,7 @@ Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
 | [0017](0017-declare-licences-per-file-with-reuse.md) | Declare licences per file with the REUSE specification | accepted |
 | [0018](0018-install-openscad-2026-11-from-the-release-appimage.md) | Install OpenSCAD 2026.11 from the release AppImage | proposed |
 | [0019](0019-gate-models-on-openscad-warnings-without-sca2d.md) | Gate models on OpenSCAD warnings, without sca2d | proposed |
+| [0020](0020-use-counter-moving-columns-with-top-and-bottom-transfers.md) | Use a stepwise paternoster with counter-moving columns and top and bottom transfers | proposed |
 
 ## Provisional choices
 
