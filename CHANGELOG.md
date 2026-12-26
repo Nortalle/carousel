@@ -31,6 +31,8 @@ question (Q-07 in `docs/00-framing/scope.md`).
   counter-moving columns and top and bottom transfers (D-08, ADR-0020
   accepted), confirmed after the T-19 review counted carrier room, with 4
   places a column (6 trays).
+- `gherkin-scenarios` skill (producer guide and reviewer checklist) and its
+  reviewer report.
 - Answer to Q-02: the project keeps the name "Carousel" (D-09).
 - 25 mm closing gaps and a 28 % usable-volume target (D-10, K-02).
 - ADR-0018 (OpenSCAD 2026.11-RC1 AppImage) and ADR-0019 (warnings as the
