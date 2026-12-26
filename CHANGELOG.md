@@ -9,6 +9,8 @@ question (Q-07 in `docs/00-framing/scope.md`).
 ## [Unreleased]
 
 ### Added
+- Stiffness requirements of the top transfer supports (support sag, tab give) in the tilt checks; tilt allowance and lug lead-in 4 mm, items of 125.7 mm; review 02-openscad-modeling-transfer-supports-r3 and its producer's corrections.
+- Top lug rail on two standoffs placed clear of every moving part (a post under its back end, a flat bar under its front part), with their check; producer's corrections to review 02-openscad-modeling-transfer-supports-r2; runner layer drawn apart in the plan view.
 - ADR-0028: transferring trays carried in the side strips, on a runner rail (bottom), a back-lug rail and a lip (top); side-view checks of the supports, tilt, lip play and sliding forces; runner layer in the plan view; tray height keeps 3 mm for the top transfer tilt.
 - Side-view model with two lugs per tray side and four column loops per side (F1-A2), pins on one-attachment brackets followed over seven cycles, and checks of lugs against pins, transfer loops and shaft brackets; review 02-openscad-modeling-two-lug-side-view.
 

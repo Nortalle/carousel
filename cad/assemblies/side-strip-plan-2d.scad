@@ -8,12 +8,14 @@
 // width layer, with the parts in it drawn at their depth.
 //
 // Traces to: SC-08 (closing gaps), SC-11 (usable volume, K-02); F1, F2 of
-// docs/02-design/mechanism.md; ADR-0020, ADR-0023, ADR-0025; K-05; Q-04,
+// docs/02-design/mechanism.md; ADR-0020, ADR-0023, ADR-0025, ADR-0026,
+// ADR-0027, ADR-0028 (transfer supports: top lug rail, runner layer); K-05; Q-04,
 // Q-09; R-01, R-22. Sources: S-74, S-76 (drive widths), S-78 to S-80 (chain parts).
 //
 // Estimates used (see cad/lib/parameters.scad): shaft plate, width
 // clearance, pin bearing, guide, bracket and shaft sizes, pulley flanges,
-// lug positions of A2.
+// lug positions of A2, top lug rail width (rail_width), runner layer width
+// (runner_width), lug reach (lug_reach, checked against the stack).
 //
 // Render:
 //   openscad --hardwarnings -o build/side-strip-plan-2d.png --projection=o \
@@ -43,6 +45,9 @@ colour_transfer = "#1f6f3f";
 colour_guard = [0.6, 0.6, 0.6, 0.6];
 colour_guide = "#7a6fb0";
 colour_gap = [0.85, 0.92, 1, 1];
+colour_rail = "#4a6fa5";
+colour_runner = "#8fb0d9";
+colour_standoff = "#2f4f7f";
 
 module layer(z, c) { color(c) translate([0, 0, z * layer_step]) linear_extrude(layer_step) children(); }
 
@@ -82,8 +87,8 @@ function stack(option) = concat(
    ["transfer loop and forks", transfer_w, "transfer"]],
   // A2 (ADR-0028): the top lug rail shares the bracket layer; the runner
   // layer carries the tray runners and tabs, the runner rail and the lip.
-  option == "A2" ? [["", width_clearance, "clear"], ["shaft brackets and top lug rail", max(bracket_width, rail_width), "fixed"],
-                    ["", width_clearance, "clear"], ["tray runners and tabs, runner rail, lip", runner_width, "fixed"]]
+  option == "A2" ? [["", width_clearance, "clear"], ["shaft brackets and top lug rail", max(bracket_width, rail_width), "rail"],
+                    ["", width_clearance, "clear"], ["tray runners and tabs, runner rail, lip", runner_width, "runner"]]
   : needs_bracket(option) ? [["", width_clearance, "clear"], ["transfer shaft brackets", bracket_width, "fixed"]] : [],
   option == "A" ? [["", width_clearance, "clear"], ["vertical guides", guide_width, "guide"]] : [],
   // ADR-0023: sheet guards over the inner layers, in their own width layer,
@@ -153,6 +158,9 @@ for (o = ["A", "A2"]) {
 }
 echo("INFO", "pins reach", width_clearance + pin_bearing, "mm beyond the chain, on fablab brackets bolted each to one K2 attachment",
      "(one on every outer link, S-78; ADR-0027)");
+a2_lug_reach = gap + strip_needed("A2") - shaft_plate - column_w - width_clearance;
+assert(abs(lug_reach - a2_lug_reach) <= 1, str("the lug reach estimate ", lug_reach, " mm differs from the A2 stack's ", a2_lug_reach, " mm"));
+echo("CHECK", "lug reach used by the side view's load lines matches the A2 stack (within 1 mm)", [lug_reach, a2_lug_reach], "ok");
 echo("INFO", "lugs reach across the gap and the inner layers to the pins:",
      gap + strip_needed("A") - shaft_plate - column_w - width_clearance, "mm (A),",
      gap + strip_needed("A2") - shaft_plate - column_w - width_clearance, "mm (A2): bending to check with the tray design");
@@ -161,6 +169,13 @@ echo("INFO", "A2: the motion of both lugs against the pins, transfer loops and s
 
 // --- Drawing: two panels, A above A2 ---
 function band_y(s, i) = i == 0 ? 0 : band_y(s, i - 1) + s[i - 1][1];
+// Label heights: centred on their band, pushed up so that thin bands'
+// labels do not overlap (unnamed bands keep the previous height).
+label_gap = 1.6 * label_size;
+function label_ys(s, i = 0, last = -1e9) = i >= len(s) ? []
+  : let (want = band_y(s, i) + s[i][1] / 2 - label_size / 2,
+         y = s[i][0] == "" ? last : max(want, last + label_gap))
+    concat([y], label_ys(s, i + 1, s[i][0] == "" ? last : y));
 module band_parts(kind, y, w, option) {
   if (kind == "fixed") layer(0, colour_carcass) translate([usable_front_x, y]) square([usable_depth, w]);
   if (kind == "chain") {
@@ -173,6 +188,22 @@ module band_parts(kind, y, w, option) {
     for (p = [0, 2]) let (ts = transfer_sprockets(option))
       layer(1 + p / 10, colour_transfer) translate([ts[p][0] - transfer_radius, y + p / 2 * w / 2])
         square([ts[p + 1][0] - ts[p][0] + 2 * transfer_radius, w / 2]);
+  // Runner layer (ADR-0028): the fixed runner rail over the depth that a
+  // transferring tray sweeps (lower half), and the runners of the two trays
+  // drawn, which move with their trays (upper half); the lip at the top
+  // place lies in the same layer, over the same depth from the tab start.
+  if (kind == "runner") {
+    layer(1, colour_rail) translate([support_span[0], y]) square([support_span[1] - support_span[0], w / 2]);
+    for (x0 = [front_column_x + fork_play, back_column_x - fork_play])
+      layer(1, colour_runner) translate([x0, y + w / 2]) square([tray_depth, w / 2]);
+  }
+  // Bracket and rail layer (A2): the shaft brackets of the bottom transfer
+  // at their depths, and the top lug rail over its depth (at the top place).
+  if (kind == "rail") {
+    for (x = [for (p = transfer_sprockets(option)) if (p[1] < bottom_y + pitch) p[0]])
+      layer(1, colour_carcass) translate([x - bracket_depth / 2, y]) square([bracket_depth, w]);
+    layer(1.2, colour_rail) translate([rails[0][1][0][0], y]) square([rails[0][1][1][0], w]);
+  }
   if (kind == "guard") layer(6, colour_guard) translate([usable_front_x, y]) square([usable_depth, w]);
   if (kind == "guide")
     for (x = [front_column_x, back_column_x]) for (e = [0, tray_depth])
@@ -182,11 +213,18 @@ module panel(option) {
   s = stack(option);
   total = stack_width(s);
   layer(0, colour_carcass) translate([usable_front_x, -board_thickness]) square([usable_depth, board_thickness]);
+  ly = label_ys(s);
   for (i = [0 : len(s) - 1]) {
     y = band_y(s, i);
     band_parts(s[i][2], y, s[i][1], option);
-    if (s[i][0] != "") layer(5, "black") translate([usable_back_x + label_size, y + s[i][1] / 2 - label_size / 2])
+    if (s[i][0] != "") layer(5, "black") translate([usable_back_x + label_size, ly[i]])
       text(str(s[i][0], " ", s[i][1]), size = label_size);
+  }
+  // A2: the standoffs of the top lug rail cross the outer layers to the
+  // shaft plate, at their depths (side-view-2d.scad checks them).
+  if (option == "A2") {
+    rail_band = [for (i = [0 : len(s) - 1]) if (s[i][2] == "rail") i][0];
+    for (q = rail_posts) layer(3, colour_standoff) translate([q[0][0], shaft_plate]) square([q[1][0], band_y(s, rail_band) - shaft_plate]);
   }
   layer(0, colour_gap) translate([usable_front_x, total]) square([usable_depth, gap]);
   layer(5, "black") translate([usable_back_x + label_size, total + gap / 2 - label_size / 2]) text(str("gap K-05 ", gap), size = label_size);
@@ -206,7 +244,9 @@ module panel(option) {
 module legend() {
   items = [[colour_carcass, "fixed: carcass side, shaft plate, brackets"], [colour_chain, "column loops (top view)"],
            [colour_pin, "support pins"], [colour_lug, "tray lugs"], [colour_transfer, "transfer loops: bottom (lower half), top (upper half)"],
-           [colour_guide, "vertical guides (A)"], [colour_guard, "guards"], [colour_gap, "25 mm gap of K-05"], [colour_tray, "tray side wall"]];
+           [colour_guide, "vertical guides (A)"], [colour_rail, "runner rail (A2, ADR-0028; the lip above, same layer)"],
+           [colour_runner, "tray runners, moving with the trays (A2)"],
+           [colour_standoff, "top lug rail and its standoffs to the shaft plate, at the top place (A2; placed clear of moving parts in the side view)"], [colour_guard, "guards"], [colour_gap, "25 mm gap of K-05"], [colour_tray, "tray side wall"]];
   for (j = [0 : len(items) - 1]) {
     layer(7, items[j][0]) translate([usable_back_x + legend_dx, panel_dy + 60 - j * 2 * label_size]) square([label_size, label_size]);
     layer(7, "black") translate([usable_back_x + legend_dx + 2 * label_size, panel_dy + 60 - j * 2 * label_size]) text(items[j][1], size = label_size);

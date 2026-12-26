@@ -107,14 +107,24 @@ function rail_rect(lg, place) =
        y1 = support_y(place, lg))
   [[x0, y1 - rail_thickness], [x1 - x0, rail_thickness]];
 rails = [[lugs[1], rail_rect(lugs[1], places_per_column - 1)]];
-// The top lug rail takes a standoff from the shaft plate under its back
-// end, behind the front lug's path in the back column (the back lug slides
-// over the rail, the front lug passes 9 mm under it); the standoff crosses
-// the outboard layers only, as the rail lies outboard of the runner layer.
-post_height = 10;
-rail_post = let (r = rails[0][1], x0 = back_strand_x(lugs[0]) - fork_play + lug_length / 2 + part_clearance,
-                 x1 = r[0][0] + r[1][0], x = (x0 + x1) / 2)
-  [[x - post_width / 2, r[0][1] - post_height], [post_width, post_height]];
+// The top lug rail takes two standoffs from the shaft plate. Seen from the
+// side, a standoff must lie where no lug, pin, chain or dog ever passes, as
+// it crosses the outboard layers (transfer, pins, column loop) to the
+// shaft plate. Under the rail's back end, the free place is between the
+// top sprocket of the front lug's back loop (whose pins sweep up to the
+// rail) and the back lug's path in the back column, where the rail ends:
+// a post fills that span. Under the rest of the rail, the front lug
+// crosses the top place 9 mm below it, and the transfer dogs come down to
+// the rail top: a flat bar fills the band between, from the rail's front
+// end to the loaded strand of the front lug's back loop. Running clearance
+// is kept on every side (the rail ends already keep it from the back lug).
+rail_posts = let (r = rails[0][1], rail_bottom = r[0][1],
+                  bx0 = back_loop_cx(lugs[0]) + sprocket_radius + max(chain_half_width, pin_radius) + part_clearance,
+                  bx1 = r[0][0] + r[1][0],
+                  fx1 = back_strand_x(lugs[0]) - max(chain_half_width, pin_radius) - part_clearance,
+                  fy0 = support_y(places_per_column - 1, lugs[0]) + lug_thickness + part_clearance)
+  [[[bx0, rail_bottom - post_height], [bx1 - bx0, post_height]],
+   [[r[0][0], fy0], [fx1 - r[0][0], rail_bottom - fy0]]];
 support_span = [front_column_x + fork_play, back_column_x - fork_play + tray_depth];   // depth swept by a transferring tray
 runner_rail = [[support_span[0], place_bottom(0) - runner_rail_drop - runner_rail_height],
                [support_span[1] - support_span[0], runner_rail_height]];

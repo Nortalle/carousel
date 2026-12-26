@@ -148,3 +148,20 @@
 | m1 | Pass: rail and runner colours added to the legend; the plan view uses the fixed colour |
 | m2 | R8 |
 | m3 | n/a (`scripts/render-side-view.sh` not run, as the brief said); R9 |
+
+## Producer's corrections
+
+The maintainer let Claude decide on its own recommendations (ADR-0028).
+
+| Finding | Action |
+| --- | --- |
+| R1 | The runner and the tab form a side frame per tray side in the runner layer, hung from the lugs by stems (`tray_stems` in `kinematics.scad`): a stem down from the front lug to the runner, a stem up from the back lug through to the tab. Only the lugs pass the guard slots. The side view draws the stems and checks them, with the lugs, against the runner rail and the lip (7 mm ≥ 5 mm). ADR-0028 and mechanism.md describe the frame. Lug bending under the frame is left to the lug design (R10). |
+| R2 | The guarded-gap list now names every closing gap of the supports and its guard: the runner landing on the runner rail, the tab rising under the lip and passing the lip ends, the back lug reaching the top lug rail ends, and the front lug passing under the rail's flat-bar standoff. All lie in the strip layers outboard of the guard sheet, which covers them. The "nips and their guards" line refers to that list. |
+| R3 | `runner_rail_drop` is now 1 mm, and a new check asserts that it exceeds the worst pin height error by `hold_down_margin_min` (0.27 mm ≥ 0.25 mm), so the pins carry at rest. This also rules out a zero or negative drop. The usable-height bound has its own condition. The breaking run `-D 'runner_rail_drop=0.5'` is recorded in the header and fails as expected. |
+| R4 | The single standoff under the rail's back end touched a pin (0 mm). A probe (`build/probe/post.scad`, not committed) found it was a pin of the front lug's back loop on its top sprocket: that loop lies behind its loaded strand and sweeps up to the rail. The rail now stands on two standoffs from the shaft plate, placed where no lug, pin, chain or dog passes in the side view. A post under the back end runs from x 418 to 435, between that sprocket and the back lug's path. A 4 mm flat bar under the front part runs from x 231 to 343, between the front lug crossing 9 mm below and the dogs that come down to the rail top. Both are derived in `kinematics.scad` (`rail_posts`). One check covers them against lugs, pins (all seven pin cycles), dogs, column chains, transfer chains and sprockets: 5 mm ≥ 5 mm, post 16.5 mm ≥ 10 mm, flat bar 4 mm ≥ 3 mm. Breaking runs: `post_width=20`, `post_flat_min=5`. A second standoff was added because a rail held at its back end only would overhang about 180 mm under about 115 N. ADR-0028 and mechanism.md are updated. The guard islands still need their own standoffs (part design, Step 2). |
+| R5 | Added a check that the back lug bears, on a pin or its rail, whenever the front lug is off its pin during a top transfer (11.5 mm ≥ 5 mm). |
+| R6 | The support CHECK prints the runner and the tab apart ([218, 139.3]). mechanism.md now says "the runner keeps its whole 218 mm on its rail and the tab at least 139 mm under its lip", and gives the loads as 1.95 and 0.95 times the tray weight (229 N on the lug rails, about 115 N per side). |
+| R7 | The plan-view header cites ADR-0026, ADR-0027 and ADR-0028 and lists `rail_width` and `runner_width`. The runner layer has its own kind: the fixed runner rail is drawn over the swept depth, and the runners of the two trays are drawn apart in their own colour, both in the legend. |
+| R8 | The check of rails against the shaft brackets was removed: the only lug rail left is at the top, and the brackets are at the bottom. |
+| R9 | The plan view was rendered again with the header's command (`build/side-strip-plan-2d.png`). |
+| R10 | The INFO line gives about 115 N per back lug on its 80 mm cantilever at the top transfer. mechanism.md states this load where the lug bending is deferred to the lug design. |

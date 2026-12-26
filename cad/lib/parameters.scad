@@ -74,10 +74,19 @@ hold_down_gap = 1;           // estimate: play between the tab and the lip
 hold_down_height = 8;        // estimate: lip, within the top gap
 hold_down_margin_min = 0.25; // estimate: play left over the worst pin height error, so a rising tab cannot jam
 stem_width = 8;              // estimate: stems joining runner, lugs and tab
-post_width = 10;             // estimate: standoff from the shaft plate holding the top lug rail
+post_width = 10;             // estimate: least length along the depth of a standoff holding the top lug rail
+post_flat_min = 3;           // estimate: least thickness of a flat-bar standoff under the top lug rail
+post_height = 10;            // estimate: height of the post under the top lug rail's back end (the free strip runs the column height)
+// Stiffness requirements (ADR-0028), for part design and the mock-up: the
+// largest give allowed under the top transfer loads. Each 0.1 mm at the
+// back lug adds about 0.39 mm to the front drop of the tilted tray, each
+// 0.1 mm at the tab or the lip about 0.29 mm.
+top_support_sag = 0.15;      // estimate: sag of the back lug's support path (rail, standoffs, lug) under the rail load
+tab_give = 0.15;             // estimate: give of the tab, the lip and its hangers under the lip load
+lug_reach = 80;              // estimate: lug from the tray side wall to the pins, gap included (side-strip-plan-2d.scad derives it for A2 and checks it)
 tray_support_min = 50;       // estimate: least length of runner on its rail, or of tab under its lip
-tilt_allowance = 3;          // estimate: height kept per place for the forward tilt of a top transfer
-lug_lead_in = 3;             // estimate: chamfer on the lugs' leading undersides, to ride onto a pin a little low
+tilt_allowance = 4;          // estimate: height kept per place for the forward tilt of a top transfer (front drop with the support give below)
+lug_lead_in = 4;             // estimate: chamfer on the lugs' leading undersides, to ride onto a pin a little low
 // Sliding (estimates, for the handle force K-03): design load per tray
 // (Q-04), tray mass, friction of UHMW-PE strips on the rails and the lip.
 tray_load = 10;              // kg
