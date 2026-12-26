@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 date: 2026-12-26
 decision-makers: maintainer
 ---
@@ -8,7 +8,7 @@ decision-makers: maintainer
 
 ## Context and problem statement
 
-Open question [Q-01](../00-framing/scope.md#open-questions) asks which mechanism stores the trays in the base cabinet. The feasibility spike modelled the horizontal carousel, the paternoster and several variants (trials T-01 to T-19, [spike report](../00-framing/spike.md#results)). None of the continuous mechanisms reaches the 50 % usable volume of [K-02](../00-framing/README.md#success-criteria); drawers reach about 76 % on paper but need room in front. This decision serves goals K-01 (any tray at the front quickly), K-02 (usable volume) and K-03 (handle force), under constraint [C-04](../00-framing/README.md#constraints) and decision [D-07](../00-framing/scope.md#decisions) (driven by hand). The maintainer chose this mechanism on 2026-12-26. The review of trial T-19 then found that its volume counted no room for whatever moves the columns, where B2 (T-14) counted 30 mm a place; with the same 30 mm, B3 falls to 38–39 % with 10 mm gaps, below A2 and B2. This record stays proposed until the maintainer confirms the choice with these figures. After seeing them, the maintainer ruled out the stepwise carousel (A2), the stepwise front-to-back paternoster (B2) and drawers (C) on 2026-12-26, which leaves B3 and the continuous paternoster (B, T-17).
+Open question [Q-01](../00-framing/scope.md#open-questions) asks which mechanism stores the trays in the base cabinet. The feasibility spike modelled the horizontal carousel, the paternoster and several variants (trials T-01 to T-19, [spike report](../00-framing/spike.md#results)). None of the continuous mechanisms reaches the 50 % usable volume of [K-02](../00-framing/README.md#success-criteria); drawers reach about 76 % on paper but need room in front. This decision serves goals K-01 (any tray at the front quickly), K-02 (usable volume) and K-03 (handle force), under constraint [C-04](../00-framing/README.md#constraints) and decision [D-07](../00-framing/scope.md#decisions) (driven by hand). The maintainer chose this mechanism on 2026-12-26. The review of trial T-19 then found that its volume counted no room for whatever moves the columns, where B2 (T-14) counted 30 mm a place; with the same 30 mm, B3 falls to 38–39 % with 10 mm gaps, below A2 and B2. This record stays proposed until the maintainer confirms the choice with these figures. After seeing them, the maintainer ruled out the stepwise carousel (A2), the stepwise front-to-back paternoster (B2) and drawers (C) on 2026-12-26, which leaves B3 and the continuous paternoster (B, T-17). Between those two, the maintainer confirmed B3 on 2026-12-26 with these figures, and chose 4 places a column, so 6 trays.
 
 ## Decision drivers
 
@@ -32,13 +32,13 @@ The continuous carousel (A1, at most 31 %, only as a turntable) and the inverted
 
 ## Decision outcome
 
-Chosen option: "Stepwise paternoster with counter-moving columns and transfers at the top and the bottom", because the two columns, moving in opposite directions, balance each other's weight when their loads are even, so the hand lifts far less than with B2's single loaded tray; and a fixed two-phase cycle (columns step, then both transfers) brings every tray to the front top in at most k − 1 cycles, which suggests that one crank can drive it without control (modelled as a sequence of states in `b3_cycle.py` at `spike/mechanism` 5be251d, not as a mechanism). Its volume is not its strength: 45–51 % with 10 mm gaps only if the column carriers need no room, 38–39 % with 30 mm a place as counted for B2 (B2 47.5 %, A2 47.3 %), and 25–36 % with 25 mm gaps. The maintainer chose it on 2026-12-26.
+Chosen option: "Stepwise paternoster with counter-moving columns and transfers at the top and the bottom", because the two columns, moving in opposite directions, balance each other's weight when their loads are even, so the hand lifts far less than with B2's single loaded tray; and a fixed two-phase cycle (columns step, then both transfers) brings every tray to the front top in at most k − 1 cycles, which suggests that one crank can drive it without control (modelled as a sequence of states in `b3_cycle.py` at `spike/mechanism` 5be251d, not as a mechanism). Its volume is not its strength: 45–51 % with 10 mm gaps only if the column carriers need no room, 38–39 % with 30 mm a place as counted for B2 (B2 47.5 %, A2 47.3 %), and 25–36 % with 25 mm gaps. The maintainer chose it on 2026-12-26 and confirmed it after the carrier room was counted, with 4 places a column (6 trays): 49.3 % with 10 mm gaps and no carrier room, 39.4 % with 30 mm, 28.0–36.4 % with 25 mm gaps.
 
 These arguments rest on models only: no physical check of jamming, force or carriage room has been made. A mock-up of one column pair with both transfers is a condition of this decision; if it fails on jamming or force, Q-01 is reopened.
 
 The drive (one crank with Geneva drives, cams or gears with partial teeth, belt or chain) is not decided here: it is left to a Step 2 ADR, with [Q-09](../00-framing/scope.md#open-questions).
 
-The number of places a column (3, 4 or 5), the closing gap (10 or 25 mm), and with them the K-02 value, are not decided here: they are settled with [Q-04](../00-framing/scope.md#open-questions) before Step 2.
+The closing gap (10 or 25 mm), and with it the K-02 value, is not decided here: it is settled with [Q-04](../00-framing/scope.md#open-questions) before Step 2.
 
 ### Consequences
 

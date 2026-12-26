@@ -29,4 +29,6 @@ question (Q-07 in `docs/00-framing/scope.md`).
   0019 (warnings as the model gate, without sca2d).
 - Answer to Q-01: the mechanism is a stepwise paternoster with
   counter-moving columns and top and bottom transfers (D-08, ADR-0020
-  proposed), to confirm after the T-19 review counted carrier room.
+  accepted), confirmed after the T-19 review counted carrier room, with 4
+  places a column (6 trays).
+- Answer to Q-02: the project keeps the name "Carousel" (D-09).
