@@ -9,7 +9,7 @@ checks its own strength, stiffness and fit against the shared parameters.
 
 ## Slice 1: tray lugs, side frames and transfer rails
 
-Status: proposed, on hold. Its reviews found problems in how the tray is held (removal, tipping, lug root); [ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md) proposes a way out for the maintainer, and the slice is corrected once it is decided.
+Status: proposed, being corrected. Its reviews found problems in how the tray is held (removal, tipping, lug root). [ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md) (accepted) keeps the tray in the unit, so the slice is corrected with permanent lug fixings, the tipping checks and the lug root of [tray-support.md](tray-support.md).
 
 Materials and processes: [ADR-0031](../decisions/0031-make-the-lugs-side-frames-and-transfer-rails-from-stock-steel-and-plywood.md).
 The assembled tray side: [`tray-side-3d.scad`](../../cad/assemblies/tray-side-3d.scad).

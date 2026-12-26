@@ -33,7 +33,7 @@ Scenarios that depend on size use three cabinets of the [range](../00-framing/RE
 | SC-05 | The handle force stays low with uneven loads | [bring-a-tray-to-the-front.feature](../../features/bring-a-tray-to-the-front.feature) | `@manual` | K-03, IN-02, R-24 | Manual protocol on a prototype |
 | SC-06 | The unit does not drift while a tray is loaded or unloaded | [hold-a-tray-at-the-front.feature](../../features/hold-a-tray-at-the-front.feature) | `@manual` | IN-03, R-24 | Manual protocol on a prototype |
 | SC-07 | A tray at the front opening can be loaded and unloaded | [hold-a-tray-at-the-front.feature](../../features/hold-a-tray-at-the-front.feature) | `@manual` | IN-05 | Manual protocol on a prototype |
-| SC-08 | Every closing gap stays wide enough during each motion | [move-safely.feature](../../features/move-safely.feature) | `@automated` | K-05, IN-06, IN-12, R-13 | CI check |
+| SC-08 | Every closing gap stays wide enough during each motion | [move-safely.feature](../../features/move-safely.feature) | `@automated` | K-05, IN-12, R-13 | CI check |
 | SC-09 | No moving parts collide during each motion | [move-safely.feature](../../features/move-safely.feature) | `@automated` | IN-12, R-01 | CI check |
 | SC-10 | The mechanism does not jam | [move-safely.feature](../../features/move-safely.feature) | `@manual` | IN-13, R-01 | Manual protocol on a prototype |
 | SC-11 | The usable volume reaches its target | [store-items.feature](../../features/store-items.feature) | `@automated` | K-02 | CI check |
@@ -42,7 +42,8 @@ Scenarios that depend on size use three cabinets of the [range](../00-framing/RE
 | SC-52 | Items stay in a moving tray | [store-items.feature](../../features/store-items.feature) | `@manual` | IN-01, R-29 | Manual protocol on a prototype |
 | SC-14 | A loaded tray stays in place when bumped or pulled | [store-items.feature](../../features/store-items.feature) | `@manual` | IN-03, R-14 | Manual protocol on a prototype |
 | SC-15 | The front flap opens and closes | [use-the-front-and-the-trays.feature](../../features/use-the-front-and-the-trays.feature) | `@manual` | IN-04, R-21 | Manual protocol on a prototype |
-| SC-16 | A tray comes out and goes back without tools | [use-the-front-and-the-trays.feature](../../features/use-the-front-and-the-trays.feature) | `@manual` | K-06, IN-06 | Manual protocol on a prototype |
+| SC-16 | A tray's mat comes out and goes back without tools | [use-the-front-and-the-trays.feature](../../features/use-the-front-and-the-trays.feature) | `@manual` | K-06, IN-06, R-34 | Manual protocol on a prototype |
+| SC-53 | A spill is wiped from a tray in place | [use-the-front-and-the-trays.feature](../../features/use-the-front-and-the-trays.feature) | `@manual` | IN-06, R-16 | Manual protocol on a prototype |
 | SC-17 | Every sheet part has its cut file | [build-the-unit.feature](../../features/build-the-unit.feature) | `@automated` | IN-07, IN-12 | CI check |
 | SC-18 | The sheet parts nest on few stock sheets | [build-the-unit.feature](../../features/build-the-unit.feature) | `@automated` | K-11 | CI check |
 | SC-19 | The bill of materials offers an alternative for each bought item | [build-the-unit.feature](../../features/build-the-unit.feature) | `@automated` | IN-07, R-22 | CI check |
@@ -75,7 +76,7 @@ Scenarios that depend on size use three cabinets of the [range](../00-framing/RE
 | SC-46 | The front tray is shallow enough for a side reach | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@automated` | K-19, IN-16, R-25 | CI check |
 | SC-47 | The handle works with a closed fist | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@manual` | K-17, IN-16, R-26 | Manual protocol on a prototype |
 | SC-48 | The flap opens with a low force | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@manual` | K-18, IN-16 | Manual protocol on a prototype |
-| SC-49 | A seated user brings a tray forward, loads, unloads and removes it from the side | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@manual` | IN-16, K-06 | Manual protocol on a prototype |
+| SC-49 | A seated user brings a tray forward, loads, unloads and removes its mat from the side | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@manual` | IN-16, K-06 | Manual protocol on a prototype |
 | SC-50 | The flap works with a closed fist | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@manual` | K-17, IN-16 | Manual protocol on a prototype |
 | SC-51 | Nothing moves while the cabinet is open | [move-safely.feature](../../features/move-safely.feature) | `@manual` | IN-03, R-13 | Manual protocol on a prototype |
 
@@ -113,7 +114,7 @@ Every success criterion and in-scope capability of the framing, with the scenari
 | IN-03 | SC-06, SC-14, SC-51 |  |
 | IN-04 | SC-15 |  |
 | IN-05 | SC-07 |  |
-| IN-06 | SC-08, SC-16 |  |
+| IN-06 | SC-16, SC-53 | SC-16 takes the mat out and back, SC-53 wipes the tray in place |
 | IN-07 | SC-17, SC-19, SC-24, SC-38 |  |
 | IN-08 | SC-25, SC-42 |  |
 | IN-09 | SC-26, SC-27 |  |
@@ -125,7 +126,7 @@ Every success criterion and in-scope capability of the framing, with the scenari
 | IN-15 | SC-34, SC-35, SC-43 |  |
 | IN-16 | SC-45, SC-46, SC-47, SC-48, SC-49, SC-50 | |
 
-Risks whose mitigation is a check: R-01 (SC-09, SC-10); R-03 (SC-04); R-11 (SC-41); R-12 (SC-27); R-13 (SC-08, SC-39, SC-51); R-14 (SC-14); R-15 (SC-42); R-19 (SC-43); R-21 (SC-15); R-22 (SC-19); R-24 (SC-05, SC-06); R-25 (SC-46); R-26 (SC-47, SC-50).
+Risks whose mitigation is a check: R-01 (SC-09, SC-10); R-03 (SC-04); R-11 (SC-41); R-12 (SC-27); R-13 (SC-08, SC-39, SC-51); R-14 (SC-14); R-15 (SC-42); R-16 (SC-53); R-19 (SC-43); R-21 (SC-15); R-22 (SC-19); R-24 (SC-05, SC-06); R-25 (SC-46); R-26 (SC-47, SC-50).
 
 ## Open points
 

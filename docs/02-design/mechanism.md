@@ -381,7 +381,7 @@ guards do not fit in the strip.
    ([ADR-0024](../decisions/0024-open-the-top-place-with-a-transparent-drop-down-flap.md)), with the handle lock ([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md)) and within
    [K-16](../00-framing/README.md#success-criteria).
 3. How a tray is held, cleaned and kept from tipping: [tray-support.md](tray-support.md),
-   [ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md) (proposed, for the maintainer).
+   [ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md) (accepted: the tray stays in the unit, a mat comes out to clean it).
 4. Parts (`P-xx`), bought items (`H-xx`) and the bill of materials: slice 1
    (lugs, side frames, frame brackets, top lug rail, runner rail) is in
    [parts.md](parts.md) ([ADR-0031](../decisions/0031-make-the-lugs-side-frames-and-transfer-rails-from-stock-steel-and-plywood.md)); next, the standoffs and the shaft

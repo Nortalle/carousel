@@ -62,11 +62,12 @@ Feature: Use the unit seated
     Then the peak force is at most the 22.2 N of K-18
 
   @SC-49 @manual
-  Scenario Outline: A seated user brings a tray forward, loads, unloads and removes it from the side
+  Scenario Outline: A seated user brings a tray forward, loads, unloads and removes its mat from the side
     Given a prototype installed in a carcass whose bottom is <plinth> mm above the floor
     And a seated user in a wheelchair parked parallel to the cabinet front
-    When the seated user opens the flap, brings the tray farthest from the front opening forward, puts the item set by the manual protocol at the back of that tray, takes it out again, then removes the tray and puts it back
+    When the seated user opens the flap, brings the tray farthest from the front opening forward, puts the item set by the manual protocol at the back of that tray, takes it out again, then removes the tray's mat and puts it back
     Then the seated user does all of it with one hand from the wheelchair
+    And removing the mat and putting it back each take at most the 10 s of K-06
 
     Examples:
       | plinth |

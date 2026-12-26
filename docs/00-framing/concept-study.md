@@ -95,7 +95,7 @@ Taken from the goals and success criteria.
 | Clearance in front     | [G-01](README.md#goals)                                     | Free floor depth needed in front of the cabinet to use it                 |
 | Handle effort          | [G-03](README.md#goals), [K-03](README.md#success-criteria) | Mass moved per operation × rolling or sliding friction                    |
 | Safety                 | [G-03](README.md#goals), [K-05](README.md#success-criteria) | Places where moving parts close on each other or on the carcass           |
-| Cleaning               | [G-03](README.md#goals), [K-06](README.md#success-criteria) | Whether trays lift out without tools                                      |
+| Cleaning               | [G-03](README.md#goals), [K-06](README.md#success-criteria) | Whether trays lift out without tools (since [D-18](scope.md#decisions), whether a tray is cleaned in place with its mat taken out) |
 | Repairability          | [G-05](README.md#goals), [K-07](README.md#success-criteria) | Number and kind of wear parts                                             |
 | Fabrication difficulty | [G-04](README.md#goals)                                     | Number of made parts, tolerances needed, moving parts to adjust           |
 | Cost                   | [G-04](README.md#goals), [K-12](README.md#success-criteria) | Main bought items                                                         |

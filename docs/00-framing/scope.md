@@ -13,7 +13,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | IN-03 | Hold a tray at the front opening without drifting while it is loaded or unloaded                              | [G-01](README.md#goals), [G-03](README.md#goals)       |
 | IN-04 | Open and close the front flap ([D-14](#decisions))                                                                          | [G-01](README.md#goals)             |
 | IN-05 | Load and unload a tray at the front opening                                                                   | [G-01](README.md#goals)             |
-| IN-06 | Remove a tray without tools to clean it, and put it back                                                      | [G-03](README.md#goals)             |
+| IN-06 | Remove a tray's mat without tools to clean it, wipe the tray in place, and put the mat back (the tray stays in the unit; [D-18](#decisions)) | [G-03](README.md#goals)             |
 | IN-07 | Build the unit from the published files: one cut file per sheet part, print files, a bill of materials with at least one alternative per bought item, and illustrated step-by-step assembly instructions in the style of Instructables | [G-04](README.md#goals), [G-07](README.md#goals), [G-08](README.md#goals) |
 | IN-08 | Install the unit in an empty standard carcass, fixed with screws only                                         | [G-04](README.md#goals), [G-05](README.md#goals)       |
 | IN-09 | Adapt the unit to another cabinet of the range, and to the real thickness of the sheets, by changing parameters | [G-06](README.md#goals)           |
@@ -23,7 +23,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | IN-13 | Test a prototype manually with a written protocol: friction, jamming, load, repair                            | [G-03](README.md#goals), [G-05](README.md#goals)       |
 | IN-14 | Publish the project site: animation, 3D view, files of each release to download                               | [G-07](README.md#goals)             |
 | IN-15 | Publish the documentation of each release as DIN SPEC 3105-1 section 5 requires, and an Open Know-How manifest | [G-07](README.md#goals)            |
-| IN-16 | Use the unit seated in a wheelchair beside the front, parallel to it, or with limited hand function: bring a tray to the front, open the front, load and unload the tray, remove and put back a tray | [G-09](README.md#goals) |
+| IN-16 | Use the unit seated in a wheelchair beside the front, parallel to it, or with limited hand function: bring a tray to the front, open the front, load and unload the tray, remove and put back the tray's mat | [G-09](README.md#goals) |
 
 ## Out of scope
 
@@ -38,7 +38,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | OUT-07 | Building the carcass itself                                                  | The unit goes into an existing or bought standard carcass                                       |
 | OUT-08 | Hinged doors over the whole front | The front is fixed except the top flap ([D-14](#decisions)) |
 | OUT-09 | Laboratory testing against EN 14749 or EN 15338                              | No test lab; the manual protocol ([IN-13](#in-scope)) borrows their test ideas instead           |
-| OUT-10 | Storing unpackaged food directly on the trays                                | No food-contact certification of materials; items are stored packaged or in containers          |
+| OUT-10 | Storing unpackaged food directly on the trays                                | The trays themselves are plywood without food-contact certification (only the mat has a declaration, [D-18](#decisions)); items are stored packaged or in containers |
 | OUT-11 | Imperial fasteners | Fasteners are metric only ([D-07](#decisions)); imperial sheet sizes fit through parameters anyway |
 | OUT-12 | Community-based assessment under DIN SPEC 3105-2                             | Needs external reviewers appointed by an assessment body; reconsider after the first release   |
 | OUT-13 | Publishing the instructions on instructables.com                             | The site hosts them ([IN-07](#in-scope)); a mirror can be added later                            |
@@ -78,6 +78,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | D-15 | Trays are 218 mm deep with a 3 mm front clearance, so that the reach of [K-19](README.md#success-criteria) is 255 mm ([R-25](risks.md#register)); their front wall is 40 mm high (15 mm since D-16) and the side walls slope up from it to full height at the lugs | 2026-12-26 | [Side-view model](../02-design/mechanism.md#side-view-model-results) |
 | D-16 | Decided by Claude on its own recommendation under the maintainer's delegation (the maintainer may challenge it): the side strip is 84 mm per side (at most 88 mm in part design), so trays are about 346 mm wide; items are about 126 mm high, with no room per place for carriers since the drive sits in the strips; the tray front wall is 15 mm high so that a full-height item lifts out at the front top place (reverses the 40 mm of D-15, a maintainer decision); [K-02](README.md#success-criteria) becomes 24 % of the reference cabinet's 0.201 m³ (replaces the 28 % of D-10; the model gives 24.7 %); the 25 mm gaps of D-10 stay; part answer to Q-04 | 2026-12-26 | [ADR-0029](../decisions/0029-widen-the-side-strips-lower-the-front-wall-and-the-volume-target.md) |
 | D-17 | Decided by Claude on its own recommendation under the maintainer's delegation (the maintainer may challenge it): the columns run through a 1:15 single-start worm of module 2, the handle has a 125 mm crank and the transfers a 1:1.5 chain ratio, so that each motion needs at most 85 % of the 20 N of K-03 in the worst case; [K-01](README.md#success-criteria) is 70 s (the model gives 61.2 s; replaces "about 60 s, to confirm" of D-13); part answer to Q-04 | 2026-12-26 | [ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md) |
+| D-18 | Each tray stays in the unit, and only a repairer removes it, with the tools of [K-08](README.md#success-criteria); to clean it, the user pulls out a food-contact silicone mat cut to size, washes it, and wipes the tray in place; [IN-06](#in-scope), [IN-16](#in-scope), [K-06](README.md#success-criteria), SC-16 and SC-49 name the mat (answer to Q-12, decided by the maintainer) | 2026-12-26 | [ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md), [tray-support.md](../02-design/tray-support.md) |
 
 ## Open questions
 
@@ -94,7 +95,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | Q-09 | Answered on 2026-12-26: see [ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md), 08B roller chain for the column and transfer loops | Maintainer | Step 2 | No |
 | Q-10 | Answered on 2026-12-25: see [D-07](#decisions) | — | — | — |
 | Q-11 | Which technology-specific documentation criteria (TsDC) of DIN SPEC 3105-1 apply? Proposal: the published TsDC for mechanical parts made by CNC routing, laser cutting and 3D printing, chosen when the documentation is planned in Step 3 | Maintainer | Before the first release | No |
-| Q-12 | How does a user clean a tray, given that its lugs pass through its walls and the guard, so that it cannot come out without tools ([K-06](README.md#success-criteria), [IN-06](#in-scope))? Proposal: the tray stays in the unit; the user pulls out a food-contact silicone mat cut to size, washes it, and wipes the tray in place; K-02 at about 24.5 % ([ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md), proposed). Alternatives: a rimmed polypropylene liner, a whole bin (K-02 at 22.0 to 22.4 %), or cleaning in place with nothing removable; study: [tray-support.md](../02-design/tray-support.md) | Maintainer | Before the parts of Step 2 go on | No |
+| Q-12 | Answered on 2026-12-26: see [D-18](#decisions) | — | — | — |
 
 ## References used as examples
 

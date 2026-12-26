@@ -38,6 +38,7 @@ the synonyms listed in the notes.
 | Loop              | The closed path along which trays travel in a carousel or a paternoster                                      |                                                                             |
 | Made part         | A part the maker produces from the published files: cut from a sheet or 3D printed                           | ID `P-xx`                                                                   |
 | Maker             | The person who builds the unit in a fablab                                                                   |                                                                             |
+| Mat               | The flat food-contact silicone mat, about 1 mm thick and cut to size, on each tray floor; the user pulls it out to wash it ([ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md)) | Avoid "liner" and "bin" |
 | Mock-up           | A quick physical model (cardboard, offcuts, printed parts) built to test one question                        | Avoid "prototype" for it                                                    |
 | Paternoster       | A mechanism whose trays travel around a circuit in a vertical plane, staying level, continuously on a loop or in steps between places | Vertical paternoster in the brief; the chosen mechanism is a stepwise paternoster with counter-moving columns (B3, ADR-0020) |
 | Phase             | One part of a cycle: the column step, or the transfers |  |
@@ -60,7 +61,7 @@ the synonyms listed in the notes.
 | Stock sheet | A sheet of material as sold, before cutting (for example 2440 × 1220 mm birch plywood) | Avoid "board" for it |
 | Tensioner | A part that keeps a belt or chain taut and lets it be adjusted or replaced | |
 | Transfer          | The parts that move one tray across between the front and back columns, at the top or at the bottom (a loop with dogs, or a carriage; settled in Step 2) |  |
-| Tray              | A removable container on which items are stored and which the mechanism moves                                | Avoid "bin"; see basket and shelf                                           |
+| Tray              | A container on which items are stored and which the mechanism moves; it stays in the unit, and only its mat comes out to clean it ([D-18](scope.md#decisions))| Avoid "bin"; see basket and shelf                                           |
 | Tray turn         | The part of a loop where a tray changes direction, at each end of a carousel or a paternoster                | Avoid "curve", "U-turn"                                                     |
 | Unit              | The whole storage system installed in one carcass, without the carcass and front                             | Avoid "module", "device"                                                    |
 | Usable volume     | The sum of the inner volumes of all trays, up to the height items can have on each level                    | Compared with the reference cabinet's inner volume ([K-02](README.md#success-criteria)) |

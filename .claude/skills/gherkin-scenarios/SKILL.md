@@ -127,7 +127,8 @@ pass, fail or n/a.
    the reference, smallest and largest cabinets, as the overview defines
    them, where the criterion depends on size.
 7. M2 Safety scenarios cover every motion of the chosen mechanism (column
-   step, top and bottom transfers, front, tray removal).
+   step, top and bottom transfers, front; the trays stay in the unit since
+   D-18, so taking out the mat is no motion of the mechanism).
 8. M3 Scenarios describe behaviour, not design: no part, material or
    dimension that Step 2 has not chosen, apart from framing values and the
    ADR-0020 mechanism.

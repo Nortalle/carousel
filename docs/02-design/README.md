@@ -9,7 +9,7 @@ traced to the [scenarios](../01-scenarios/README.md).
 | [mechanism.md](mechanism.md) | Functions F1 to F6, their options, decisions and the side-view model results | Functions decided |
 | [side-view-2d.scad](../../cad/assemblies/side-view-2d.scad) | 2D kinematic model, side view, with its checks | Done: two lugs per side, transfer supports |
 | [side-strip-plan-2d.scad](../../cad/assemblies/side-strip-plan-2d.scad) | Plan view of the side strips: width layers of options A and A2 | Done; A2 chosen |
-| [tray-support.md](tray-support.md) | Study: tray cleaning, tipping and the lug root, with options | Cleaning proposed in ADR-0032, for the maintainer; tipping and the lug root for the parts slice |
+| [tray-support.md](tray-support.md) | Study: tray cleaning, tipping and the lug root, with options | Cleaning decided in ADR-0032 (D-18); tipping and the lug root for the parts slice |
 | [parts.md](parts.md) | Parts (`P-xx`), bought items (`H-xx`), their models and the bill of materials | Slice 1: lugs, side frames, transfer rails (proposed, on hold) |
 | [drive-train-2d.scad](../../cad/assemblies/drive-train-2d.scad) | Drive ratios, handle forces and the time budget, with their checks | Done |
 
@@ -29,7 +29,7 @@ None for the functions. The framing figures that the side strips change
 (strip, tray width, item height, K-02) are set by [D-16](../00-framing/scope.md#decisions), K-01 by
 [D-17](../00-framing/scope.md#decisions); still open: the other values of [Q-04](../00-framing/scope.md#open-questions).
 
-How a tray is held, cleaned and kept from tipping is open: [Q-12](../00-framing/scope.md#open-questions), [ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md) (proposed). Parts (`P-xx`) and bought items (`H-xx`) come slice by slice in
+Each tray stays in the unit and only its mat comes out to clean it ([D-18](../00-framing/scope.md#decisions), [ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md)); tipping and the lug root are settled in the parts slice ([tray-support.md](tray-support.md)). Parts (`P-xx`) and bought items (`H-xx`) come slice by slice in
 [parts.md](parts.md): slice 1 (lugs, side frames, transfer rails) is proposed in
 [ADR-0031](../decisions/0031-make-the-lugs-side-frames-and-transfer-rails-from-stock-steel-and-plywood.md)
-and on hold until ADR-0032 is decided.
+and being corrected now that ADR-0032 is decided.

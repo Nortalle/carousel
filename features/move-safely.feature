@@ -3,7 +3,7 @@ Feature: Move safely
   I want the moving parts to leave no gap that can trap a finger,
   so that operating the unit cannot pinch or crush a finger.
 
-  Traces to: IN-06, IN-12, IN-13, K-05, R-01, R-13, ADR-0023
+  Traces to: IN-12, IN-13, K-05, R-01, R-13, ADR-0023
 
   @SC-08 @automated
   Scenario Outline: Every closing gap stays wide enough during each motion
@@ -17,25 +17,22 @@ Feature: Move safely
       | reference | top transfer                     |
       | reference | bottom transfer                  |
       | reference | opening and closing of the flap |
-      | reference | removal and refitting of a tray  |
       | reference | handle                           |
       | smallest  | column step                      |
       | smallest  | top transfer                     |
       | smallest  | bottom transfer                  |
       | smallest  | opening and closing of the flap |
-      | smallest  | removal and refitting of a tray  |
       | smallest  | handle                           |
       | largest   | column step                      |
       | largest   | top transfer                     |
       | largest   | bottom transfer                  |
       | largest   | opening and closing of the flap |
-      | largest   | removal and refitting of a tray  |
       | largest   | handle                           |
 
   @SC-09 @automated
   Scenario Outline: No moving parts collide during each motion
     Given the model of the unit in the <cabinet> cabinet
-    When every motion of a whole cycle, the opening and closing of the flap and the removal and refitting of a tray run through their travel
+    When every motion of a whole cycle and the opening and closing of the flap run through their travel
     Then at every sampled position no two parts intersect
 
     Examples:

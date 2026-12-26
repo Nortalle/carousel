@@ -14,10 +14,10 @@ through the gap and the guard
 ([ADR-0026](../decisions/0026-step-the-columns-with-two-offset-loops-per-side.md)),
 and the side frame sits outboard of the guard
 ([ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md)).
-This study gives the figures and the options for each question. Only cleaning needs
+This study gives the figures and the options for each question. Only cleaning needed
 the maintainer, because it changes the framing:
 [ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md)
-proposes an answer ([Q-12](../00-framing/scope.md#open-questions)). Tipping
+records the maintainer's answer ([D-18](../00-framing/scope.md#decisions)). Tipping
 and the lug root are design questions; the parts slice settles them
 (sections 2 and 3).
 
@@ -30,9 +30,11 @@ figures were rechecked in
 ## 1. Cleaning: the tray cannot come out without tools
 
 [IN-06](../00-framing/scope.md#in-scope) and [K-06](../00-framing/README.md#success-criteria)
-ask that a user removes a tray without tools, to clean it, in at most
-10 s. [SC-16](../01-scenarios/README.md#scenarios) and [SC-49](../01-scenarios/README.md#scenarios)
-(seated, from the side) test it. No ADR has worked out how so far.
+asked, when this study was written, that a user removes a tray without
+tools, to clean it, in at most 10 s; [SC-16](../01-scenarios/README.md#scenarios)
+and [SC-49](../01-scenarios/README.md#scenarios) (seated, from the side) tested
+it. No ADR had worked out how. Since [D-18](../00-framing/scope.md#decisions)
+they name the mat.
 
 - **Each lug passes through the tray's side wall.** A lug can leave the wall only along its own axis, across the width. Moving one side's lugs out pushes the other side's deeper in. Lifting or sliding the tray frees no lug unless its slot is open to an edge of the wall:
   - open at the top edge, the tray must drop 58 to 81 mm;
@@ -85,8 +87,8 @@ catalogue bin.
 
 R5 would hold a small spill only with sealed corners, and it costs either
 volume or SC-07's margin. R6, R5, R1 and R4 all change the scope: IN-06
-and K-06 would read "the mat" or "the liner". So ADR-0032 is proposed, for
-the maintainer.
+and K-06 would read "the mat" or "the liner". The maintainer accepted R6 on
+2026-12-26 ([ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md), [D-18](../00-framing/scope.md#decisions)).
 
 ## 2. Tipping: the lip and the runner rail already hold the trays the user reaches
 

@@ -1,11 +1,12 @@
 ---
-status: proposed
+status: accepted
 date: 2026-12-26
+decision-makers: the maintainer
 ---
 
 # Clean the trays with a removable food-contact mat, the tray staying in the unit
 
-Proposed by Claude after the reviews of the first parts slice. It is not decided: it changes the capability [IN-06](../00-framing/scope.md#in-scope) and the criterion [K-06](../00-framing/README.md#success-criteria), so the maintainer chooses. [Q-12](../00-framing/scope.md#open-questions) records the question.
+Proposed by Claude after the reviews of the first parts slice, and accepted by the maintainer on 2026-12-26 ([D-18](../00-framing/scope.md#decisions), the answer to [Q-12](../00-framing/scope.md#open-questions)). It changes the capability [IN-06](../00-framing/scope.md#in-scope) and the criterion [K-06](../00-framing/README.md#success-criteria).
 
 The figures are in section 1 of the design study [tray-support.md](../02-design/tray-support.md). They were rechecked in [02-architecture-and-adr-0032](../reviews/02-architecture-and-adr-0032.md) and [02-architecture-and-adr-0032-r2](../reviews/02-architecture-and-adr-0032-r2.md).
 
@@ -45,7 +46,7 @@ What should the user take out to clean, and how?
 
 ## Decision outcome
 
-Proposed option: **R6, a removable food-contact mat.**
+Chosen option: **R6, a removable food-contact mat.**
 
 **What the mat is.**
 - A flat silicone mat about 1 mm thick, cut with scissors to about 326 × 197 mm.
@@ -66,7 +67,7 @@ Proposed option: **R6, a removable food-contact mat.**
 - It takes 1 of the 125.7 mm item height: K-02 goes from 24.7 % to about 24.5 %.
 - Items are 124.7 mm high, and SC-07 keeps its 3 mm margin.
 
-**If the maintainer refuses R6:**
+**The other options, as they compared:**
 - R5 holds a small spill only with sealed corners. It costs either volume (K-02 at 22.6 % if items stand inside the rim) or SC-07's margin (a 10 mm front rim).
 - R4 costs nothing, but nothing goes to the sink.
 - R1 costs 2.2 to 2.7 points of K-02.
@@ -79,8 +80,8 @@ Proposed option: **R6, a removable food-contact mat.**
   - The tray, its lugs and its side frames stay assembled. Nobody takes apart the guard, the fixed front or the lug fixings to clean.
   - The tray's structure can be made stiff with bolts and steel. Tipping and the lug root are then plain design questions for the parts slice ([tray-support.md](../02-design/tray-support.md), sections 2 and 3).
 - **Bad:**
-  - **IN-06 and K-06 change.** IN-06 would read "remove a tray's mat without tools to clean it, and wipe the tray in place". SC-16 and SC-49 would test the mat.
-    - SC-08 also traces to IN-06. It checks closing gaps while the trays move in the unit, so its trace stays.
+  - **IN-06 and K-06 change** ([D-18](../00-framing/scope.md#decisions)). IN-06 now reads "remove a tray's mat without tools to clean it, wipe the tray in place, and put the mat back". SC-16 and SC-49 test the mat.
+    - SC-08 also traces to IN-06. Its rows for removing a tray are dropped, and with them its trace to IN-06; SC-53 now tests wiping the tray in place.
   - **A liquid spill is not held.** It runs to the mat's edges and is wiped from the tray floor and walls in place. [R-16](../00-framing/risks.md#register) (spills soak into the wood) then rests on the tray's washable finish, still to settle in Step 2, and no longer on taking the tray to the sink.
   - **The front wall is lower above the mat.** It holds 14 mm instead of 15 ([R-29](../00-framing/risks.md#register)).
   - **The K-02 margin is 0.5 point.** It is taken by the mat, so the thicker-wall option for the lug root (S4, −1.8 %) would bring K-02 to about 24.0 %, at the target's edge.
@@ -143,4 +144,4 @@ Proposed option: **R6, a removable food-contact mat.**
 ## More information
 
 - Design study: [tray-support.md](../02-design/tray-support.md).
-- Until the maintainer decides, ADR-0031 stays proposed and the parts slice waits.
+- ADR-0031 and the parts slice are corrected next, with the tray staying in the unit.
