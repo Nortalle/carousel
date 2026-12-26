@@ -7,16 +7,16 @@
 // Axes: x along the depth from the tray's front, y across the width from
 // the inner face of the tray side wall outwards, z up from the tray bottom.
 //
-// Traces to: P-01, P-02, P-05; ADR-0023, ADR-0026, ADR-0028, ADR-0031.
+// Traces to: P-01, P-02, P-05; SC-09, SC-10; ADR-0023, ADR-0026,
+// ADR-0028, ADR-0029, ADR-0031; R-01, R-12.
 //
 // Breaking runs (each must stop with ERROR):
 //   -D 'frame_bracket_thickness=4'  (the stack no longer fits the side strip)
 //
-// Render (devcontainer image):
-//   openscad --hardwarnings -o build/tray-side-3d.png --imgsize=1600,1000 \
-//     --colorscheme=Tomorrow --camera=110,60,60,62,0,235,520 cad/assemblies/tray-side-3d.scad
+// Render: scripts/render-parts.sh (build/parts/tray-side-3d.png).
 
 include <../lib/kinematics.scad>   // includes parameters.scad
+include <../lib/colours.scad>
 use <../parts/lug.scad>
 use <../parts/frame-bracket.scad>
 use <../parts/side-frame.scad>
@@ -36,16 +36,19 @@ echo("INFO", "width positions from the wall's inner face: guard", y_guard, "fram
 // Part frames (u, v, w) to assembly axes (y, x, z).
 module at_lug(x0, z0, y0 = 0) multmatrix([[0, 1, 0, x0], [1, 0, 0, y0], [0, 0, 1, z0], [0, 0, 0, 1]]) children();
 
-// Tray side wall with its lug slots.
-color([0.91, 0.53, 0.37, 0.45]) difference() {
-  rotate([90, 0, 0]) translate([0, 0, -tray_wall]) linear_extrude(tray_wall) polygon(tray_frame_outline);
+// Tray side wall with its lug slots and the boss over the front slot.
+color(colour_tray_wall) difference() {
+  rotate([90, 0, 0]) translate([0, 0, -tray_wall]) linear_extrude(tray_wall) intersection() {
+    union() { polygon(tray_frame_outline); for (b = wall_bosses) translate(b[0]) square(b[1]); }
+    square([tray_depth, tray_height]);
+  }
   for (lg = lugs) translate([lg[0] - lug_length / 2 - lug_slot_play, -1, lg[1] - lug_slot_play])
     cube([lug_length + 2 * lug_slot_play, tray_wall + 2, lug_thickness + 2 * lug_slot_play]);
 }
 // Lugs.
 for (lg = lugs) at_lug(lg[0] - lug_length / 2, lg[1]) lug();
 // Guard, with slots along the lug paths (drawn short around the lugs).
-color([0.6, 0.75, 0.9, 0.35]) difference() {
+color(colour_guard) difference() {
   translate([-10, y_guard, -5]) cube([tray_depth + 20, guard_thickness, tray_height + 10]);
   for (lg = lugs) translate([lg[0] - lug_length / 2 - part_clearance, y_guard - 1, lg[1] - part_clearance])
     cube([lug_length + 2 * part_clearance, guard_thickness + 2, lug_thickness + 2 * part_clearance]);
@@ -54,4 +57,12 @@ color([0.6, 0.75, 0.9, 0.35]) difference() {
 translate([0, y_frame + side_frame_thickness, 0]) rotate([90, 0, 0]) side_frame();
 for (lg = lugs) at_lug(lg[0] - frame_bracket_length / 2, lg[1], y_frame + side_frame_thickness) frame_bracket();
 // Pins under the lugs.
-color("#555555") for (lg = lugs) translate([lg[0], y_pins, lg[1] - pin_radius]) rotate([-90, 0, 0]) cylinder(r = pin_radius, h = pin_bearing, $fn = 24);
+color(colour_pin) for (lg = lugs) translate([lg[0], y_pins, lg[1] - pin_radius]) rotate([-90, 0, 0]) cylinder(r = pin_radius, h = pin_bearing, $fn = 24);
+
+// Legend (review N11).
+legend = [["tray side wall", colour_tray_wall], ["guard", colour_guard], ["lug (P-01)", colour_lug],
+          ["side frame (P-05)", colour_runner], ["frame bracket (P-02)", colour_bracket], ["pin", colour_pin]];
+for (k = [0 : len(legend) - 1]) translate([tray_depth, -40, tray_height + 40 - k * 12]) rotate([90, 0, 180]) {
+  color(legend[k][1]) square([8, 8]);
+  color("#333333") translate([12, 0]) text(legend[k][0], size = 7);
+}

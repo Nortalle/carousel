@@ -37,6 +37,7 @@ tray_count = 6;             // D-08
 tray_wall = 9;              // T-19 tray wall and floor
 front_wall_height = 15;     // ADR-0029 (was 40, maintainer 2026-12-26, D-15): low front wall, from the tray bottom, so that items of the full height lift over it at the front top place (SC-07; estimate to test)
 carrier_allowance = 0;      // ADR-0029: the drive sits in the side strips; T-19 kept 30 mm per place for carriers
+mat_thickness = 1;           // ADR-0032: food-contact silicone mat on each tray floor (H-12, S-87)
 
 // --- Column loops, function F1-A2 (ADR-0026, two offset loops per side; ADR-0027, 08B chain) ---
 chain_pitch = 12.7;         // ISO 606 08B-1 (S-74)
@@ -61,22 +62,23 @@ pin_level_band = 1;          // a pin within this of the support error limit cou
 // bottom, a runner rail under a runner along the tray bottom edge (nothing
 // passes under the bottom place); at the top, a rail under the back lug and
 // a lip over a tab along the full-height top of the side wall (nothing
-// passes above the top place). Runners, tabs, the runner rail and the lip
-// share one width layer outboard of the guard sheet: runner and tab hang
-// from the lugs by stems in that layer (a side frame per tray side), so
-// only the lugs pass the guard slots.
-rail_bar = 6;                // ADR-0031: top lug rail (P-03), bright steel square bar 6 mm (H-02, S-84)
-slide_tape = 0.3;            // ADR-0031: UHMW-PE film tape on the rails and the lip (H-04, S-85)
-rail_thickness = rail_bar + slide_tape;  // lug rail height under the lug
+// passes above the top place). The runner (bottom edge) and the tab (top
+// edge) belong to a side frame per tray side, a plate held on the lugs in
+// one width layer outboard of the guard sheet, with the runner rail and
+// the lip (ADR-0031), so only the lugs pass the guard slots. Sliding faces
+// (ADR-0033): the back lug on the bare steel top lug rail, both greased
+// with the chain's food-grade lubricant; the runner on a UHMW-PE runner rail.
+rail_bar = 6;                // ADR-0033: top lug rail (P-03), bright steel square bar 6 mm (H-02, S-84)
+rail_thickness = rail_bar;   // lug rail height under the lug
 rail_width = rail_bar;       // lug rail width layer (plan view)
-rail_support_min = 5;        // estimate: least length of a lug borne by a pin or its rail
+rail_support_min = 2.5;      // estimate: least length of a lug's flat underside borne by a pin, its rail or both (review N5); more than the fork play, which may shift the lug along the depth (was 5 mm, counting the lead-in chamfers)
+rail_end_chamfer = 0.5;      // estimate: the top lug rail's ends deburred, not bearing
 side_frame_thickness = 6.5;  // ADR-0031: side frame (P-05), birch plywood 6.5 mm (S-23)
 frame_bracket_thickness = 3; // ADR-0031: frame bracket (P-02), steel angle L 20 x 20 x 3 (H-03)
 runner_width = side_frame_thickness + frame_bracket_thickness;  // runner layer (side frame with its brackets, runner rail, lip), plan view
 runner_thickness = 6;        // estimate: runner along the tray bottom edge and tab along the side wall top
-runner_rail_height = 10;     // estimate: runner rail under the bottom place, within the bottom gap
-runner_rail_drop = 1;        // estimate: runner rail top below the tray's resting height, more than the pin error, so pins carry at rest
-hold_down_gap = 1;           // estimate: play between the tab and the lip
+runner_rail_drop = 1.2;      // estimate: runner rail top below the tray's resting height, more than the pin error, the frame's fit play, the lugs' sag at rest and the strip's growth, so pins carry at rest
+hold_down_gap = 1.05;        // estimate: play between the tab and the lip, more than the pin error and the frame's fit play
 hold_down_height = 8;        // estimate: lip, within the top gap
 hold_down_margin_min = 0.25; // estimate: play left over the worst pin height error, so a rising tab cannot jam
 frame_edge_min = 6;          // ADR-0031: least plywood around a side frame window
@@ -92,13 +94,17 @@ top_support_sag = 0.15;      // estimate: sag of the back lug's support path (ra
 tab_give = 0.15;             // estimate: give of the tab, the lip and its hangers under the lip load
 lug_reach = 80;              // estimate: lug from the tray side wall to the pins, gap included (side-strip-plan-2d.scad derives it for A2 and checks it)
 tray_support_min = 50;       // estimate: least length of runner on its rail, or of tab under its lip
-tilt_allowance = 4;          // estimate: height kept per place for the forward tilt of a top transfer (front drop with the support give below)
+tilt_allowance = 4.1;        // estimate: height kept per place for the forward tilt of a top transfer (front drop with the support give below)
 lug_lead_in = 4;             // estimate: chamfer on the lugs' leading undersides, to ride onto a pin a little low
 // Sliding (estimates, for the handle force K-03): design load per tray
-// (Q-04), tray mass, friction of UHMW-PE strips on the rails and the lip.
+// (Q-04), tray mass, friction of the sliding faces (ADR-0033, R-30): greased
+// steel on steel where the back lug slides on the top lug rail; plywood on
+// dry UHMW-PE where the runner slides on the runner rail and the tab under
+// the lip.
 tray_load = 10;              // kg
-tray_mass = 2;               // kg
-slide_friction = 0.15;
+tray_mass = 3;               // kg, estimate: plywood box about 1.1 (0.18 m2 of 9 mm birch), four lugs 1.3 (P-01, 0.32 each), side frames, brackets and screws 0.4, mat 0.1
+slide_friction = 0.15;       // estimate: greased steel on steel, boundary lubrication (lug on the top lug rail)
+uhmw_friction = 0.18;        // estimate: plywood on dry UHMW-PE (runner on the runner rail, tab under the lip); the transfers reach the K-03 margin near 0.19 (ADR-0033)
 load_cog_front = 50;         // estimate: nearest the load's centre of gravity comes to the tray front (a row of jars against the front wall); the worst case for the top transfer
 gravity = 9.81;              // m/s2
 
@@ -121,7 +127,7 @@ worm_guide_efficiency = 0.45; // S-72: ...has a guide efficiency of 0.45 running
 worm_friction_start = 0.18;  // estimate: effective flank friction at start under load, steel on bronze, lubricated
 column_drive_efficiency = 0.97 * 0.99 * 0.97; // estimates: spur pair to the back column, cross shaft bearings, link to the offset loops
 chain_friction = 0.03;       // estimate: chain and sprocket-bearing losses of the column loops, as a fraction of the weight they carry
-transfer_ratio = 1.5;        // ADR-0030: handle turns per transfer sprocket turn (for example a 10-tooth sprocket driving a 15-tooth one)
+transfer_ratio = 2;          // ADR-0033 (was 1.5, ADR-0030): handle turns per transfer sprocket turn (for example a 10-tooth sprocket driving a 20-tooth one)
 transfer_efficiency = 0.85;  // estimate: dog clutch, chain stages and bearings from the handle to the transfer shafts
 lever_action_time = 1.2;     // estimate: one move of the selector lever, s
 k01_target = 70;             // K-01 (ADR-0030; was about 60 s, D-13), s
@@ -131,17 +137,32 @@ part_clearance = 5;         // estimate: running clearance between drive parts
 guard_thickness = 2;        // estimate: sheet guard
 
 // --- Parts and materials (ADR-0031) ---
-steel_yield = 235;           // S235JR (EN 10025-2), least yield strength, N/mm2
-steel_modulus = 210000;      // N/mm2
+steel_yield = 235;           // S235 (EN 10025-2, EN 10277), least yield strength, N/mm2; the grade named for H-01, H-02 and H-03
+steel_modulus = 210000;      // EN 1993-1-1, 3.2.6, N/mm2
 plywood_bearing = 5;         // estimate: allowed bearing stress on a birch plywood face or edge, N/mm2
 load_factor = 1.5;           // estimate: shocks when a lug lands on its pin or a tray is loaded roughly
 yield_safety = 1.5;          // estimate: margin on the yield strength after the load factor
 // The back lug's support sag of ADR-0028 (top_support_sag), shared out:
-sag_share_lug = 0.05;        // estimate: the lug, its root in the tray wall included
+sag_share_lug = 0.03;        // estimate: the lug, its root in the tray wall included (was 0.05; the rail and frame loads together give 0.023 mm, review N2)
 sag_share_rail = 0.08;       // estimate: the top lug rail between its standoffs
-sag_share_standoffs = 0.02;  // estimate: the standoffs from the shaft plate
-tab_give_share_frame = 0.08; // estimate: the frame's fit play and the back lug's bending; the lip and its hangers get the rest of tab_give
-laser_bed = [610, 305];      // reference fablab: Epilog Mini 24 working area
+sag_share_standoffs = top_support_sag - sag_share_lug - sag_share_rail;  // the standoffs from the shaft plate get the rest (next slice)
+tab_give_share_frame = 0.08; // estimate: the frame's fit play and both lugs' give, as a lever; the lip and its hangers get the rest of tab_give
+laser_bed = [610, 305];      // framing, reference fablab table (S-20): laser working area
+saw_kerf = 2;                // estimate: hand or band saw kerf when cutting stock to length
+plywood_density = 680;       // birch plywood, kg/m3 (S-23)
+plywood_modulus_across = 900;  // estimate: birch plywood pressed across its plies, a tenth of the in-plane modulus, N/mm2
+// Screws (K-08: at most 3 sizes in the unit): M4 and M8 countersunk
+// machine screws (ISO 10642, hex key) and 4 mm wood screws (screwdriver)
+// into the carcass. Later slices keep to these three.
+screw_small = 4;             // M4, ISO 10642
+screw_large = 8;             // M8, ISO 10642
+screw_large_head = 16;       // estimate: M8 countersunk head diameter (ISO 10642 nominal)
+wood_screw = 4;              // 4 mm countersunk wood screw, carcass fixings
+screw_small_hole = 4.5;      // ISO 273 medium series, clearance hole for M4
+screw_large_hole = 9;        // ISO 273 medium series, clearance hole for M8
+tap_drill_small = 3.3;       // ISO 2306, tap drill for M4
+tap_drill_large = 6.8;       // ISO 2306, tap drill for M8
+thread_engagement_min = 0.8; // estimate: least thread engaged in steel, in screw diameters
 // Lug (P-01): a slice of unequal steel angle (H-01, S-83), lug_length
 // long. Its long leg is the lug: it passes through a slot in the tray side
 // wall and reaches the pins; its short leg hangs down inside the tray,
@@ -151,11 +172,17 @@ laser_bed = [610, 305];      // reference fablab: Epilog Mini 24 working area
 lug_angle_long = 100;        // H-01: L 100 x 50 x 8
 lug_angle_short = 50;
 lug_angle_thickness = lug_thickness;  // H-01
-lug_screw = 6;               // H-05: M6 x 16 countersunk screws (ISO 10642)
-lug_screw_near = 10;         // estimate: near screw centre below the lug's underside
-lug_screw_far = 32;          // estimate: far screw centre below the lug's underside
+lug_screw = screw_large;     // H-05: M8 countersunk screws (ISO 10642), the head bearing in the tray wall
+lug_screw_length = 16;       // H-05: through the tray wall into the short leg, the tip not past the leg
+lug_screw_near = 12;         // estimate: near screw centre below the lug's underside, its countersink clear of the slot
+lug_screw_far = 28;          // estimate: far screw centre below the lug's underside
 lug_bearing_band = 10;       // estimate: band at the lower end of the short leg bearing on the wall
 lug_slot_play = 0.5;         // estimate: play around the lug in the tray wall slot, each side
+lug_slot_chamfer = 5;        // estimate: 45 degree chamfer on the slot's lower inner edge, clearing the angle's root fillet
+lug_root_fillet = 8;         // EN 10056-1, L 100 x 50 x 8: root radius (to confirm against S-83)
+lug_toe_fillet = 4;          // EN 10056-1, L 100 x 50 x 8: toe radius
+wall_above_slot_min = 6;     // estimate: least plywood left above a lug slot, so the wall does not break out
+groove_fit_play = 0.1;       // estimate: the groove's width over the frame's real thickness, each side (R-12, SC-27)
 // Side frame (P-05) and frame bracket (P-02): each lug passes through a
 // window of the side frame. The window's top edge sits in a groove sawn
 // and filed across the lug's top face, which locates the frame across the
@@ -164,21 +191,39 @@ lug_slot_play = 0.5;         // estimate: play around the lug in the tray wall s
 // (two M4 countersunk screws from the guard side, tapped into the leg, H-06).
 lug_groove_depth = 2;        // ADR-0031: groove across the lug's top face
 frame_window_play = 1;       // ADR-0031: the window passes the lug with this play while the frame slides on
-frame_window_side = 0.25;    // estimate: play of the window along the lug length, each end
+frame_window_side = 1;       // estimate: play of the window along the lug length, each end, for hand-sawn lugs and slot play (R-12)
 frame_fit_play = 0.05;       // estimate: vertical play left in the window once the bracket's leg is filed to a push fit
 frame_bracket_leg = 20;      // H-03: L 20 x 20 x 3
 frame_bracket_length = 30;   // ADR-0031: along the depth, within the lug length
-frame_screw = 4;             // H-06: M4 x 10 countersunk screws (ISO 10642)
-// Runner rail (P-04): a strip of 9 mm birch plywood (the tray board) on
-// edge, standing on the carcass bottom over its whole length, its top
-// edge the rail under UHMW-PE tape; three small angle brackets (H-07) hold
-// it to the carcass bottom.
-runner_rail_board = 9;       // ADR-0031: birch plywood 9 mm, as the trays (T-19, S-23)
-runner_rail_brackets = 3;    // H-07
+frame_screw = screw_small;   // H-06: M4 x 10 countersunk screws (ISO 10642)
+frame_screw_spacing = 16;    // estimate: the two screws along the bracket
+frame_screw_length = 10;     // H-06
+frame_screw_sink = 0.5;      // estimate: the head sits this far under the frame's face
+frame_bracket_root_fillet = 3.5;  // EN 10056-1, L 20 x 20 x 3: root radius
+frame_window_chamfer = 4;    // estimate: filed on the window's lower outer edge, at least the bracket's root radius, so the fillet touches nothing
+frame_screw_drop = frame_bracket_thickness + (frame_bracket_leg - frame_bracket_thickness) / 2 + 1;  // frame screws below the lug's underside: the middle of the leg's free part, 1 mm lower to clear the root fillet
+lug_slot_relief = 0.6;       // estimate: depth of a pocket routed on the wall's inner face under each slot, where the angle's root fillet stands proud of the short leg
+wall_strip_width = 100;      // estimate: width of tray wall that bends with a lug's root couple (tray-support.md, section 3)
+// Runner rail (P-04): a strip of 8 mm UHMW-PE sheet on edge (ADR-0033),
+// its top edge the sliding face, standing in a stopped groove routed in a
+// runner rail base (P-06), a strip of 12 mm birch plywood lying on the
+// carcass bottom and screwed to it through the groove's floor (H-08), the
+// kitchen cabinet itself left uncut. The strip takes no screw: it is free
+// to grow along its groove and lifts out to be replaced (K-07).
+runner_rail_board = 8;       // ADR-0033: UHMW-PE sheet 8 mm (S-88)
+uhmw_bearing = 4;            // estimate: allowed bearing stress on UHMW-PE under a load held for a transfer, N/mm2 (S-88)
+runner_base_thickness = 12;  // P-06: birch plywood of AS-04 (S-23)
+runner_base_wall_min = 2.5;  // estimate: least plywood beside the groove
+runner_overhang_max = 1;     // estimate: the side frame's runner edge may overhang the strip by this, on the guard side
+runner_base_screws = 3;      // H-08 in the groove's floor, under the strip
+wood_screw_length = 20;      // H-08: 4 x 20, through the base's floor into the carcass bottom
+runner_rail_groove = 5;      // estimate: depth of the groove in the base
+runner_groove_play = 0.1;    // estimate: the groove routed to the sheet's measured thickness plus this, each side (R-12)
+runner_groove_end_play = 2;  // estimate: room at each end of the stopped groove for the strip's growth
+uhmw_expansion = 0.0002;     // estimate: linear expansion of UHMW-PE, 1/K (S-88)
+temperature_swing = 10;      // estimate: kitchen temperature away from the assembly temperature, K
+top_rail_screw_inset = 10;   // estimate: the top lug rail's screws, from below, from the ends of its standoffs
 plywood_modulus = 9000;      // estimate: birch plywood, in-plane, N/mm2
-// 08B chain: least breaking load (S-74) and the margin kept for a slow hand drive.
-chain_breaking = 17800;      // N
-chain_safety = 8;            // estimate
 
 // --- Transfer loops, function F2-A (loop with forks of two dogs, ADR-0025) ---
 // Dogs as short as the lug allows: lug height, running clearance, and the
@@ -239,7 +284,7 @@ tray_depth = 218;           // D-15 (maintainer 2026-12-26): the reach of K-19 i
 // the transfer chain; the gap between the columns takes what is left.
 stroke = transfer_links_per_stroke * chain_pitch;
 column_gap = stroke - tray_depth - 2 * fork_play;
-item_height = tray_height - tray_wall - carrier_allowance;
+item_height = tray_height - tray_wall - carrier_allowance - mat_thickness;  // items stand on the mat (ADR-0032)
 loop_length = pins_per_loop * pitch;
 loop_straight = (places_per_column - 1) * pitch;
 sprocket_teeth = (loop_length - 2 * loop_straight) / chain_pitch;   // links wrapped on the two half sprockets
@@ -308,7 +353,7 @@ function top_lip_force(load_x, v) =
   let (mg = tray_load * gravity * load_x + tray_mass * gravity * tray_depth / 2,
        hp = lugs[1][1] + lug_thickness / 2,
        a = lugs[1][0] + v * slide_friction * (lugs[1][1] - hp),
-       b = tray_depth - v * slide_friction * (tray_height - hp))
+       b = tray_depth - v * uhmw_friction * (tray_height - hp))
   (tray_weight * a - mg) / (b - a);
 function top_rail_force(load_x, v) = top_lip_force(load_x, v) + tray_weight;
 // The worst case puts the load at the front and moves the tray backwards
@@ -316,20 +361,54 @@ function top_rail_force(load_x, v) = top_lip_force(load_x, v) + tray_weight;
 rail_force_max = max(top_rail_force(load_cog_front, 1), top_rail_force(load_cog_front, -1));
 lip_force_max = max(top_lip_force(load_cog_front, 1), top_lip_force(load_cog_front, -1));
 // Both transfers run at once (ADR-0020): sliding force on the forks.
-bottom_slide_force = slide_friction * tray_weight;
-top_slide_force = slide_friction * (rail_force_max + lip_force_max);
+bottom_slide_force = uhmw_friction * tray_weight;
+top_slide_force = slide_friction * rail_force_max + uhmw_friction * lip_force_max;
 // A tray resting on its pins (or stepping): each side carries half the
 // tray, shared between the front and the back lug by the centre of
 // gravity; the worst puts the load against the front or the back wall.
 function tray_cog_x(load_x) = (tray_load * load_x + tray_mass * tray_depth / 2) / (tray_load + tray_mass);
 function lug_share(load_x, k) = let (c = tray_cog_x(load_x), f = (lugs[1][0] - c) / (lugs[1][0] - lugs[0][0])) k == 0 ? f : 1 - f;
 lug_rest_load = tray_weight / 2 * max(lug_share(load_cog_front, 0), lug_share(tray_depth - load_cog_front, 1));
+// One tray side at the worst top transfer, as one load case (review N2):
+// the back lug's rail pushes it up; the lip pushes the tab down at the
+// tray's back end, and the side frame hands that to the lugs as a lever
+// about the back groove, down on the back lug, up on the front one (whose
+// pin has left it). Forces per side, N.
+lug_span = lugs[1][0] - lugs[0][0];
+lug_u_rail = tray_wall + a2_centre("rail");          // across the width, from the tray wall's inner face
+lug_u_pin = tray_wall + a2_centre("pins");
+lug_u_groove = tray_wall + a2_start("runner") + side_frame_thickness / 2 + groove_fit_play;
+transfer_rail_side = rail_force_max / 2;
+transfer_lip_side = (rail_force_max - tray_weight) / 2;
+transfer_tab_lever = tray_depth - lugs[1][0];        // tab's back end behind the back groove
+groove_down_back = transfer_lip_side * (lug_span + transfer_tab_lever) / lug_span;
+groove_up_front = transfer_lip_side * transfer_tab_lever / lug_span;
+// A lug as a steel cantilever from the tray wall's inner face (EI of its
+// section), its short leg held by the near screw and the bearing band:
+// under a root moment m the corner turns by m (a + l / 3) / EI_leg, a the
+// near screw's depth below the corner, l the lever from it to the band
+// (review N1). Loads are [force up, distance from the wall's inner face].
+lug_band = lug_bearing_band - lug_toe_fillet;                       // band left by the toe radius
+lug_band_centre = lug_angle_short - lug_angle_thickness - lug_toe_fillet - lug_band / 2;
+lug_leg_lever = lug_band_centre - lug_screw_near;
+lug_ei = steel_modulus * lug_length * pow(lug_angle_thickness, 3) / 12;  // the long leg; the short leg has the same section
+function lug_root_moment(loads) = sum_widths([for (l = loads) l[0] * l[1]]);
+function lug_bend(loads, u) = sum_widths([for (l = loads) let (a = l[1]) l[0] * (a <= u ? a * a * (3 * u - a) : u * u * (3 * a - u)) / 6]) / lug_ei;
+function lug_turn(loads) = lug_root_moment(loads) * (lug_screw_near + lug_leg_lever / 3) / lug_ei;
+function lug_root_give(loads) = abs(lug_root_moment(loads)) / lug_leg_lever / (lug_length * lug_band) / plywood_modulus_across * tray_wall / lug_leg_lever;
+// Deflection at u, up positive, of the steel alone, and the root's give in the plywood (as a turn).
+function lug_steel_deflection(loads, u) = lug_bend(loads, u) + lug_turn(loads) * u;
+lug_rest_sag = let (l = [[lug_rest_load, lug_u_pin]]) lug_steel_deflection(l, lug_u_pin) + lug_root_give(l) * lug_u_pin;  // a lug on its pin, tray at rest
+function lug_wall_estimate(loads, u) = abs(lug_root_moment(loads)) * (lugs[1][1] - tray_wall) / (plywood_modulus * wall_strip_width * pow(tray_wall, 3) / 12) * u;
 // Column step: the worst imbalance, one column with its trays at the
 // design load and the other empty (SC-05, R-24); tray weights cancel.
 column_imbalance = (places_per_column - 1) * tray_load * gravity;
 column_carried = tray_count * tray_weight;   // every tray loaded, for the chain losses
 
 assert(gap >= 25, "K-05: the closing gap must be at least 25 mm");
+assert(rail_support_min > fork_play, "a lug borne over less than the fork play could slip off its support");
+assert(sag_share_standoffs > 0, "the lug and rail shares take the whole support sag of ADR-0028");
+assert(tab_give_share_frame < tab_give, "the frame's share takes the whole tab give of ADR-0028");
 assert(pitch > gap + tray_wall, "the pitch leaves no room for a tray");
 assert(pitch - tray_height >= gap, "K-05: the chain pitch leaves less than the closing gap between trays");
 assert(links_per_pitch == round(links_per_pitch) && transfer_links_per_stroke == round(transfer_links_per_stroke),

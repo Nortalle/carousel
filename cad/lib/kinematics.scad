@@ -126,8 +126,10 @@ rail_posts = let (r = rails[0][1], rail_bottom = r[0][1],
   [[[bx0, rail_bottom - post_height], [bx1 - bx0, post_height]],
    [[r[0][0], fy0], [fx1 - r[0][0], rail_bottom - fy0]]];
 support_span = [front_column_x + fork_play, back_column_x - fork_play + tray_depth];   // depth swept by a transferring tray
-runner_rail = [[support_span[0], place_bottom(0) - runner_rail_drop - runner_rail_height],
-               [support_span[1] - support_span[0], runner_rail_height]];
+runner_rail = [[support_span[0], bottom_y],                 // the runner rail stands on the carcass bottom (P-04)
+               [support_span[1] - support_span[0], place_bottom(0) - runner_rail_drop - bottom_y]];
+runner_strip_height = runner_rail[1][1] - runner_base_thickness + runner_rail_groove;   // the UHMW-PE strip in its base (P-04, P-06)
+runner_growth = uhmw_expansion * runner_strip_height * temperature_swing;
 // Runner and tab of a tray, relative to its front-left corner: the bottom
 // and top edges of the side frame (below).
 tray_runner = [[0, 0], [tray_depth, runner_thickness]];
@@ -149,6 +151,10 @@ function bottom_transfer_c_for(lg) = [front_strand_x(lg) + stroke / 2,
 function top_transfer_c_for(lg) = [back_strand_x(lg) - stroke / 2,
                                    support_y(places_per_column - 1, lg) + dog_height + transfer_radius];
 bottom_transfer_c = bottom_transfer_c_for(lugs[0]);
+// The bottom transfer's shaft brackets stand on the carcass bottom in the
+// rail layer, under each shaft.
+bottom_shaft_brackets = [for (e = [-1, 1]) let (c = bottom_transfer_c + [e * transfer_straight / 2, 0])
+  [[c[0] - bracket_depth / 2, bottom_y], [bracket_depth, c[1] - bottom_y]]];
 top_transfer_c = top_transfer_c_for(lugs[1]);
 
 // Local frame: centre at the origin, upper strand at +radius moving +x.
@@ -190,6 +196,13 @@ tray_tab = [[side_full_x, tray_height - runner_thickness], [tray_depth - side_fu
 // full height at side_full_x.
 function side_wall_height(x) = x >= side_full_x ? tray_height
   : front_wall_height + (tray_height - front_wall_height) * max(0, x - tray_wall) / (side_full_x - tray_wall);
+// ADR-0031: where a lug slot comes near the sloping edge, the side wall
+// rises in a boss over the slot, so that wall_above_slot_min of plywood
+// stays above it.
+wall_bosses = [for (lg = lugs) [[lg[0] - lug_length / 2 - lug_slot_play - wall_above_slot_min, lg[1] - lug_slot_play],
+                                [lug_length + 2 * lug_slot_play + 2 * wall_above_slot_min, lug_thickness + 2 * lug_slot_play + wall_above_slot_min]]];
+function boss_top(x) = max(concat([0], [for (b = wall_bosses) if (x >= b[0][0] && x <= b[0][0] + b[1][0]) b[0][1] + b[1][1]]));
+function wall_top(x) = min(tray_height, max(side_wall_height(x), boss_top(x)));
 // ADR-0031: the side frame is one plywood plate (P-05) with the tray side's
 // outline, its bottom edge the runner, its top edge behind the slope the
 // tab. Each lug passes through a window whose top edge sits in the lug's

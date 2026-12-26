@@ -1,0 +1,18 @@
+// Colours by kind of part, shared by the side view and the part models
+// (review P19 of the first parts slice), so that a kind of part keeps its
+// colour from one model to the next.
+colour_item = [1, 1, 1, 0.6];
+colour_chain = "#333333";
+colour_pin = "#000000";
+colour_lug = "#a0522d";
+colour_transfer = "#1f6f3f";
+colour_dog = "#c0392b";
+colour_guard = [0.6, 0.6, 0.6, 0.35];
+colour_rail = "#4a6fa5";      // fixed transfer supports: top lug rail, runner rail, lip
+colour_runner = "#8fb0d9";    // the side frame (P-05)
+colour_bracket = "#7f8c8d";   // small steel parts: frame brackets
+colour_screw = "#555555";
+colour_tray_wall = [0.91, 0.53, 0.37, 0.35];   // the tray wall, cut away, for context
+colour_carcass_cut = [0.6, 0.6, 0.6, 0.3];   // the carcass, cut away, for context in a part model
+colour_context = [0.5, 0.5, 0.5, 0.4];       // neighbouring parts of a later slice, for context (the standoffs)
+colour_base = "#c8a165";      // plywood parts on the carcass bottom: the runner rail base (P-06)

@@ -36,16 +36,22 @@
 // -D 'pin_offset=8.9' (pin left on the attachment face, ADR-0027),
 // -D 'gap=20' (K-05), -D 'a2_lug_low=45' (bottom transfer loop),
 // -D 'a2_lug_rise=17' (lugs against the other loop's pins),
-// -D 'front_wall_height=19' (front access, SC-07: 18 mm is the highest wall that passes),
+// -D 'front_wall_height=20' (front access, SC-07: 19 mm is the highest wall that passes with the mat's 1 mm off the item height),
 // -D 'hold_down_gap=0.5' (lip play under the pin error, ADR-0028),
 // -D 'tilt_allowance=1' (tilted top tray, K-05),
-// -D 'runner_rail_height=30' (runner rail below the usable bottom),
+// -D 'runner_thickness=3' (the side frame body between runner and tab reaches the runner rail),
 // -D 'runner_rail_drop=0.5' (runner rail drop under the pin error, ADR-0028),
 // -D 'post_width=20' and -D 'post_flat_min=5' (standoff sizes, ADR-0028),
 // -D 'rail_posts=[[[400, 719.3], [16.5, 10]], [[231.4, 725.3], [111.6, 4]]]'
 // (the first standoff position, against a pin, ADR-0028),
-// -D 'top_support_sag=0.3' (support give over the tilt allowance, ADR-0028). The K-19 reach holds by construction: the tray depth is
-// derived from it in parameters.scad, so its check guards that derivation.
+// -D 'top_support_sag=0.3' (support give over the tilt allowance, ADR-0028),
+// -D 'wall_above_slot_min=60' (a boss over a lug slot rises past the tray height, ADR-0031),
+// -D 'rail_support_min=3' (the lug's flat borne over less than asked, review N5),
+// -D 'temperature_swing=40' (the runner rail's growth eats the runner margin, ADR-0033).
+// The K-19 reach holds by construction: the tray depth is derived from it
+// in parameters.scad, so its check guards that derivation. So does the
+// plywood above each lug slot: the boss is built from wall_above_slot_min,
+// and its check fails only when the boss would rise past the tray height.
 
 include <../lib/kinematics.scad>   // includes parameters.scad
 
@@ -72,15 +78,7 @@ colour_front = "#6f5a44";
 colour_flap = [0.45, 0.75, 0.95, 0.85];
 colour_tray = [[0.91, 0.53, 0.37], [0.89, 0.69, 0.29], [0.56, 0.75, 0.35],
                [0.31, 0.64, 0.65], [0.42, 0.50, 0.82], [0.71, 0.44, 0.77]];
-colour_item = [1, 1, 1, 0.6];
-colour_chain = "#333333";
-colour_pin = "#000000";
-colour_lug = "#a0522d";
-colour_transfer = "#1f6f3f";
-colour_dog = "#c0392b";
-colour_guard = [0.6, 0.6, 0.6, 0.35];
-colour_rail = "#4a6fa5";
-colour_runner = "#8fb0d9";
+include <../lib/colours.scad>
 
 module layer(z, c) { color(c) translate([0, 0, z * layer_step]) linear_extrude(layer_step) children(); }
 module rect(p, size) { translate(p) square(size); }
@@ -106,8 +104,14 @@ module flap() { translate([0, flap_bottom_y]) rotate(flap_angle) square([front_t
 // --- Trays: side wall full height at the back, sloping down to the low
 // front wall; floor, back and front walls drawn solid. ---
 module tray_side() {
-  polygon([[0, 0], [tray_depth, 0], [tray_depth, tray_height], [side_full_x, tray_height],
-           [tray_wall, front_wall_height], [0, front_wall_height]]);
+  intersection() {
+    union() {
+      polygon([[0, 0], [tray_depth, 0], [tray_depth, tray_height], [side_full_x, tray_height],
+               [tray_wall, front_wall_height], [0, front_wall_height]]);
+      for (b = wall_bosses) translate(b[0]) square(b[1]);
+    }
+    square([tray_depth, tray_height]);
+  }
 }
 module tray_walls() {
   square([tray_depth, tray_wall]);
@@ -123,11 +127,24 @@ module trays(c, t) {
     layer(2.5, k) translate(p) tray_walls();
     layer(2.6, colour_item) translate(p + [tray_wall + line_width, tray_wall + line_width])
       square([tray_depth - 2 * tray_wall - 2 * line_width, item_height]);
+    // The side frame (P-05) as an outline, so that the tray colour and the
+    // strands behind it stay visible.
     layer(4.2, colour_runner) translate(p) difference() {
-      intersection() { union() { polygon(tray_frame_outline); for (b = frame_bosses) translate(b[0]) square(b[1]); } square([tray_depth, tray_height]); }
-      for (w = frame_windows) translate(w[0]) square(w[1]);
+      side_frame_shape();
+      offset(delta = -2 * line_width) side_frame_shape();
+    }
+    layer(4.2, colour_runner) translate(p) for (w = frame_windows) difference() {
+      translate(w[0] - [line_width, line_width]) square(w[1] + [2, 2] * line_width);
+      translate(w[0]) square(w[1]);
     }
     for (lg = lugs) layer(4, colour_lug) translate(p + [lg[0] - lug_length / 2, lg[1]]) square([lug_length, lug_thickness]);
+  }
+}
+
+module side_frame_shape() {
+  difference() {
+    intersection() { union() { polygon(tray_frame_outline); for (b = frame_bosses) translate(b[0]) square(b[1]); } square([tray_depth, tray_height]); }
+    for (w = frame_windows) translate(w[0]) square(w[1]);
   }
 }
 
@@ -309,12 +326,17 @@ echo("INFO", "a lug enters and leaves its fork sliding along a dog face: lead-in
 // moving tray is borne by a pin or its rail over at least rail_support_min;
 // over the whole cycle the rail keeps the running clearance from every lug
 // not at its level (a lug at its level slides on it or rests beside its end).
+// Only the flat of the lug's underside bears: its lead-in chamfers, and the
+// rail's deburred ends, do not (review N5). At the hand-over the lug's flat
+// may lie on its pin and on the rail at once, bridging them: it is then
+// borne over both lengths together.
 function lug_on_rail(l, r) = abs(l[0][1] - (r[0][1] + r[1][1])) < 0.01
-  ? overlap_1d(l[0][0], l[0][0] + l[1][0], r[0][0], r[0][0] + r[1][0]) : 0;
+  ? max(0, overlap_1d(l[0][0] + lug_lead_in, l[0][0] + l[1][0] - lug_lead_in, r[0][0] + rail_end_chamfer, r[0][0] + r[1][0] - rail_end_chamfer)) : 0;
 function lug_on_pin(l, t, lg, c) = max(concat([0], [for (p = all_pins(t, lg, c))
-  if (abs(p[1] + pin_radius - l[0][1]) <= pin_support_error_max) lug_length / 2 - abs(p[0] - (l[0][0] + lug_length / 2))]));
+  if (abs(p[1] + pin_radius - l[0][1]) <= pin_support_error_max) lug_length / 2 - lug_lead_in - abs(p[0] - (l[0][0] + lug_length / 2))]));
+function borne(a, b) = a > 0 && b > 0 ? a + b : max(a, b);
 bearing = [for (c = [0 : run_checks ? pins_per_loop - 1 : 0]) for (t = transfer_samples)
-  let (l = lug_rect(moving_slots[1], t, lugs[1])) max(lug_on_pin(l, t, lugs[1], c), lug_on_rail(l, rails[0][1]))];
+  let (l = lug_rect(moving_slots[1], t, lugs[1])) borne(lug_on_pin(l, t, lugs[1], c), lug_on_rail(l, rails[0][1]))];
 assert(min(bearing) >= rail_support_min - 0.01, str("ADR-0028: the back lug is borne over only ", min(bearing), " mm"));
 echo("CHECK", "back lug of the top moving tray rests on a pin or its rail over the whole transfer, all pin cycles (ADR-0028)",
      min(bearing), ">=", rail_support_min, "ok");
@@ -352,7 +374,7 @@ echo("INFO", "top lug rail standoffs: post x", [rail_posts[0][0][0], rail_posts[
 // lug has left its pin during a top transfer.
 tilt_order = min(concat([99], [for (c = [0 : run_checks ? pins_per_loop - 1 : 0]) for (t = transfer_samples)
   let (l0 = lug_rect(moving_slots[1], t, lugs[0]), l1 = lug_rect(moving_slots[1], t, lugs[1]))
-  if (lug_on_pin(l0, t, lugs[0], c) <= 0) max(lug_on_pin(l1, t, lugs[1], c), lug_on_rail(l1, rails[0][1]))]));
+  if (lug_on_pin(l0, t, lugs[0], c) <= 0) borne(lug_on_pin(l1, t, lugs[1], c), lug_on_rail(l1, rails[0][1]))]));
 assert(tilt_order >= rail_support_min - 0.01, str("ADR-0028: the front lug leaves its pin before the back lug bears (", tilt_order, " mm)"));
 echo("CHECK", "top transfer: the back lug bears whenever the front lug is off its pin, all pin cycles (ADR-0028)", tilt_order, ">=", rail_support_min, "ok");
 echo("CHECK", "the top lug rail clears every lug it does not bear, over the whole cycle (ADR-0028)", min(rail_lug), ">=", part_clearance, "ok");
@@ -409,14 +431,19 @@ assert(min_runner_gap >= runner_rail_drop - 0.01 && min_tab_gap >= hold_down_gap
        str("ADR-0028: a runner or tab enters its rail or lip, or they leave the usable height (", min_runner_gap, ", ", min_tab_gap, ")"));
 echo("CHECK", "no runner or tab enters the runner rail or the lip, both within the usable height (ADR-0028)", [min_runner_gap, min_tab_gap],
      ">=", [runner_rail_drop, hold_down_gap], "ok");
-assert(runner_rail_drop - worst_pin_error >= hold_down_margin_min,
-       str("ADR-0028: the runner rail drop ", runner_rail_drop, " mm is not over the pin error: the runner would carry at rest"));
-echo("CHECK", "runner rail drop over the worst pin height error, so the pins carry at rest (ADR-0028)", runner_rail_drop - worst_pin_error,
-     ">=", hold_down_margin_min, "ok");
-assert(min_tab_gap - worst_pin_error >= hold_down_margin_min,
-       str("ADR-0028: the lip play ", min_tab_gap, " mm leaves only ", min_tab_gap - worst_pin_error, " mm over the pin error: a rising tray could jam"));
-echo("CHECK", "lip play over the worst pin height error, so a rising tray cannot jam (ADR-0028, R-01)", min_tab_gap - worst_pin_error,
-     ">=", hold_down_margin_min, "ok");
+// The side frame sits on its lugs with frame_fit_play of vertical play
+// (ADR-0031), which eats into both margins. At rest the runner also comes
+// down by the lugs' sag on their pins, and the UHMW-PE strip grows with the
+// kitchen's warmth (review N2c, ADR-0033).
+runner_margin = runner_rail_drop - worst_pin_error - frame_fit_play - lug_rest_sag - runner_growth;
+assert(runner_margin >= hold_down_margin_min,
+       str("ADR-0028: the runner rail drop ", runner_rail_drop, " mm leaves ", runner_margin, " mm over the pin error, the frame's play, the lugs' sag and the strip's growth: the runner would carry at rest"));
+echo("CHECK", "runner rail drop over the worst pin height error, the side frame's fit play, the lugs' sag at rest and the strip's growth, so the pins carry at rest (ADR-0028, ADR-0031, ADR-0033)",
+     [worst_pin_error, frame_fit_play, lug_rest_sag, runner_growth], runner_margin, ">=", hold_down_margin_min, "ok");
+assert(min_tab_gap - worst_pin_error - frame_fit_play >= hold_down_margin_min,
+       str("ADR-0028: the lip play ", min_tab_gap, " mm leaves only ", min_tab_gap - worst_pin_error - frame_fit_play, " mm over the pin error and the frame's play: a rising tray could jam"));
+echo("CHECK", "lip play over the worst pin height error and the side frame's fit play, so a rising tray cannot jam (ADR-0028, ADR-0031, R-01, R-31)",
+     min_tab_gap - worst_pin_error - frame_fit_play, ">=", hold_down_margin_min, "ok");
 lug_layer = min([for (t = samples) for (i = occupied_slots) let (p = slot_position(i, t))
   for (r = concat([for (lg = lugs) lug_rect(i, t, lg)], [placed(tray_frame_body, p)])) min(rects_gap(r, runner_rail), rects_gap(r, hold_down))]);
 assert(lug_layer >= part_clearance - 0.01, str("ADR-0028: a lug passes ", lug_layer, " mm from the runner rail or the lip"));
@@ -454,10 +481,15 @@ echo("INFO", "top transfer tilt", tilt, "degrees (lip play", hold_down_gap, "mm,
 // they need is checked in drive-train-2d.scad (K-03).
 echo("INFO", "sliding force at the forks, N: bottom transfer", bottom_slide_force,
      "; top transfer", top_slide_force, "(rail", rail_force_max, "N, lip", lip_force_max, "N), with",
-     tray_load + tray_mass, "kg per tray, the load's centre of gravity", load_cog_front, "mm from the tray front, friction", slide_friction);
+     tray_load + tray_mass, "kg per tray, the load's centre of gravity", load_cog_front, "mm from the tray front, friction", slide_friction,
+     "(greased steel, top lug rail) and", uhmw_friction, "(plywood on UHMW-PE, runner rail and lip)");
 echo("INFO", "each back lug carries up to", rail_force_max / 2, "N on its", lug_reach, "mm cantilever at the top transfer (per side), and its joint the side frame's tipping moment,",
      lip_force_max / 2 * tilt_arm / 1000, "N m per side (lip reaction on the tab arm): lug design, Step 2");
-echo("INFO", "mountings: runner rail on posts from the floor and lip hung from the top rail, in the runner layer;",
+// Tipping (R-32, review N9): a lug share outside 0 to 1 means the tray
+// tips off its pins; reported, not asserted, since the lip and the runner
+// rail stop it at the places a hand reaches (tray-support.md section 2).
+echo("INFO", "tipping (R-32): front lug's share with the load at the front wall", lug_share(0, 0), "; back lug's share with the load at the back wall", lug_share(tray_depth, 1), "; shares outside 0 to 1 tip the tray");
+echo("INFO", "mountings: runner rail in its base on the carcass bottom (P-04, P-06) and lip hung from the top rail, in the runner layer;",
      "top lug rail on two standoffs from the shaft plate, a post under its back end and a flat bar under its front part (checked);",
      "the guard islands inside the lug loops",
      "take standoffs through the gap between the columns too, at mid height (part design, Step 2)");
@@ -476,8 +508,7 @@ transfer_band = [for (lp = transfer_loops_cs)
   [[lp[0][0] - transfer_straight / 2, lp[0][1] - transfer_radius - chain_half_width], [transfer_straight, 2 * (transfer_radius + chain_half_width)]]];
 function disc_rect_gap(c, r, l) = let (dx = max(l[0][0] - c[0], c[0] - (l[0][0] + l[1][0]), 0),
                                       dy = max(l[0][1] - c[1], c[1] - (l[0][1] + l[1][1]), 0)) sqrt(dx * dx + dy * dy) - r;
-bracket_rects = [for (e = [-1, 1]) let (c = bottom_transfer_c + [e * transfer_straight / 2, 0])
-  [[c[0] - bracket_depth / 2, bottom_y], [bracket_depth, c[1] - bottom_y]]];
+bracket_rects = bottom_shaft_brackets;
 lug_transfer = [for (t = samples) for (i = occupied_slots) for (lg = lugs) let (l = lug_rect(i, t, lg))
   min(concat([for (b = transfer_band) rects_gap(b, l)], [for (c = transfer_sprockets) disc_rect_gap(c, transfer_radius + chain_half_width, l)],
              [for (b = bracket_rects) rects_gap(b, l)]))];
@@ -488,9 +519,15 @@ assert(min(lug_transfer) >= part_clearance - 0.01, str("F2: a lug passes ", min(
 echo("CHECK", "lugs clear the transfer chains, sprockets and shaft brackets (F2, ADR-0026)", min(lug_transfer), ">=", part_clearance, "ok");
 
 // ADR-0026: each lug stands on the tray side wall, below its sloping edge.
-lug_wall_margin = min([for (lg = lugs) side_wall_height(lg[0] - lug_length / 2) - (lg[1] + lug_thickness)]);
-assert(lug_wall_margin >= 0, "ADR-0026: a lug stands above the tray side wall");
-echo("CHECK", "lugs stand on the tray side walls (ADR-0026)", lug_wall_margin, ">=", 0, "ok");
+// The plywood above each lug slot, slot play included, across the slot's
+// length: the wall's sloping edge, or its boss over the slot, which must
+// stay within the tray height (ADR-0031, review P5). The boss is built to
+// give wall_above_slot_min, so this guards the construction: it fails when
+// the boss would rise past the tray height (review N10).
+lug_wall_margin = min([for (lg = lugs) for (x = [lg[0] - lug_length / 2 - lug_slot_play, lg[0], lg[0] + lug_length / 2 + lug_slot_play])
+  wall_top(x) - (lg[1] + lug_thickness + lug_slot_play)]);
+assert(lug_wall_margin >= wall_above_slot_min - 0.01, str("ADR-0031: only ", lug_wall_margin, " mm of tray wall above a lug slot"));
+echo("CHECK", "plywood above every lug slot, with its boss on the sloping edge, at least the least wall edge (ADR-0026, ADR-0031)", lug_wall_margin, ">=", wall_above_slot_min, "ok");
 
 
 // K-16, K-19, R-25, SC-07: the tray at the front top place.
