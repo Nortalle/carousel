@@ -5,13 +5,13 @@ non-negotiable unless the maintainer changes them here.
 
 ## Project
 
-Carousel (working name, to confirm in the framing) is an open-source hardware
-storage system for a kitchen base cabinet, built in a fablab. Starting idea: a
-horizontal carousel. Trays lie flat and travel around an oval loop, going to
-the back on one side and coming back to the front on the other, driven by hand
-through a belt or chain lying flat. This is a hypothesis to validate, not a
-fixed decision; the alternatives are a vertical paternoster and full-extension
-drawers. The goal is both a practical object and a fine fabrication project.
+Carousel is an open-source hardware storage system for a kitchen base
+cabinet, built in a fablab. The starting idea was a horizontal carousel; the
+feasibility spike and the maintainer chose instead a stepwise paternoster with
+counter-moving columns: two columns of 4 places, 6 full-width trays, one
+column moving up while the other moves down, with a transfer at the top and
+one at the bottom, driven by hand (ADR-0020). The goal is both a practical
+object and a fine fabrication project.
 
 ## Language
 
@@ -84,8 +84,8 @@ Keep design "just enough": no feature outside the stated scope.
 - Static checks and automated tests wherever feasible.
 - Project site on GitHub Pages.
 - All development inside the devcontainer, with a VS Code extension for
-  OpenSCAD. The OpenSCAD version and how it is installed are chosen by the
-  spike; until then the devcontainer installs no OpenSCAD.
+  OpenSCAD. OpenSCAD 2026.11-RC1 from the release AppImage (ADR-0018),
+  `openscad --hardwarnings` as the model gate (ADR-0019).
 - Scenarios in Gherkin.
 
 ## Proposed, to confirm in the framing or an ADR
