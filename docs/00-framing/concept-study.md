@@ -132,7 +132,11 @@ A2 and B:
   from tipping and takes them 230 mm deep, for 23.5–32.5 % (T-17); an
   inverted-U track with a sliding train does no better as a mechanism: its
   best top-row layout is two fixed bins (42 %), the back one out of reach,
-  and with front access 21.7 % (T-18);
+  and with front access 21.7 % (T-18); stepwise columns moving in
+  opposite directions with transfers at the top and the bottom, driven by
+  one crank (B3), reach 45–51 % with 10 mm gaps if their column carriers
+  need no room, 38–39 % with 30 mm a place as counted for B2, and 25–36 %
+  with 25 mm gaps (T-19);
 - B2, the same front-to-back layout moved in steps with one empty place (the
   A2 grid stood on its side), reaches 37 % with 25 mm gaps and 47.5 % with
   10 mm gaps, but each step lifts a loaded tray.
@@ -151,7 +155,7 @@ measures the real value ([R-03](risks.md#register)).
 
 | Criterion              | A1 continuous carousel                 | A2 stepwise carousel                          | B paternoster                         | C drawers                              | D pull-out                          |
 | ---------------------- | -------------------------------------- | --------------------------------------------- | ------------------------------------- | -------------------------------------- | ----------------------------------- |
-| Usable volume          | 24–31 % (spike)                        | 39–47 % (spike)                               | 20–33 % continuous, 37–48 % stepwise (spike) | about 76 %                             | about 65 %                          |
+| Usable volume          | 24–31 % (spike)                        | 39–47 % (spike)                               | 20–33 % continuous, 25–51 % stepwise (spike) | about 76 %                             | about 65 %                          |
 | Access at the front    | One tray at a time comes to the front | One tray at a time comes to the front          | One tray at a time, at one height     | Whole drawer pulled out, seen from above | Whole frame pulled out, seen from the side |
 | Clearance in front     | None beyond the open front             | None beyond the open front                     | None beyond the open front            | About 500 mm to pull a drawer out       | About 500 mm                         |
 | Handle effort          | 3.4–17 N per level, plus tray-turn losses | One or two trays per step: lower than A1    | Lifts trays: unbalanced loads can make it hard | One drawer on ball runners: low | Whole content on runners: low to medium |
@@ -171,9 +175,10 @@ front of the cabinet, and the project is a richer fabrication project
 of [K-02](README.md#success-criteria): A2 comes close; A1 is well below, because its loop must stay short to fit
 the depth, but it is the maintainer's idea and moves continuously.
 
-Open question [Q-01](scope.md#open-questions) stays open and blocks Step 1;
-the spike's results and proposal are in the
-[spike report](spike.md#proposals).
+Open question [Q-01](scope.md#open-questions) is answered: the maintainer
+chose the stepwise paternoster with counter-moving columns and top and
+bottom transfers (B3, to confirm after T-19's review, [D-08](scope.md#decisions), [ADR-0020](../decisions/0020-use-counter-moving-columns-with-top-and-bottom-transfers.md));
+the spike's results are in the [spike report](spike.md#results).
 The spike tests these hypotheses before it is answered:
 
 1. A1 or A2 trays pass every tray turn or cross move without collision or

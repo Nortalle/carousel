@@ -24,6 +24,9 @@ question (Q-07 in `docs/00-framing/scope.md`).
   licences for documentation and scripts.
 - Per-file licence declarations: `REUSE.toml` and `LICENSES/`.
 - `feasibility-spike` skill, and the feasibility spike plan.
-- Feasibility spike results (trials T-01 to T-18), with their evidence, and
+- Feasibility spike results (trials T-01 to T-19), with their evidence, and
   the proposed ADRs 0018 (OpenSCAD 2026.11 from the release AppImage) and
   0019 (warnings as the model gate, without sca2d).
+- Answer to Q-01: the mechanism is a stepwise paternoster with
+  counter-moving columns and top and bottom transfers (D-08, ADR-0020
+  proposed), to confirm after the T-19 review counted carrier room.

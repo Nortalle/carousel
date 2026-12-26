@@ -11,10 +11,12 @@ the synonyms listed in the notes.
 | Carcass           | The box of the kitchen base cabinet: sides, bottom, back and top rails, without the front                   | Avoid "cabinet body"; "frame" only in product names such as IKEA's METOD frame |
 | Carousel          | A mechanism whose trays travel around a loop lying flat in the carcass, continuously or in steps            | Horizontal carousel in the brief; working name of the project               |
 | Closing gap | A gap between two parts that narrows while the mechanism moves, where a finger could be crushed | See [K-05](README.md#success-criteria) |
-| Column            | One of the two straight rows of places of a carousel                                                         |                                                                             |
+| Column            | One of the two straight rows of places of a carousel, or one of the two vertical stacks of places of a paternoster |                                                                             |
 | Concept           | One candidate mechanism of the [concept study](concept-study.md)                                             |                                                                             |
+| Counter-moving columns | The two columns of a stepwise paternoster moving together by one place in opposite directions, one up and one down |  |
 | Cross move        | In a stepwise carousel, the sideways move of a tray from one column to the other at an end of the loop       | See tray turn                                                               |
 | Cut file          | A DXF or SVG file with the outline of one sheet part, for the CNC router or the laser cutter                 |                                                                             |
+| Cycle             | One step of the fixed sequence of a stepwise paternoster: the columns step, then both transfers move; it moves every tray one place round the circuit |  |
 | Design load       | The mass a tray must carry in normal use, set in the [framing](README.md#reference-fablab)                   | Avoid "capacity"                                                            |
 | Drawer-type front | A front panel that is not hinged and leaves the whole opening free when open                                 | See front                                                                   |
 | Fablab            | A workshop open to the public with digital fabrication machines (CNC router, laser cutter, 3D printer)       | Reference fablab: the machine set the design assumes                        |
@@ -32,8 +34,9 @@ the synonyms listed in the notes.
 | Made part         | A part the maker produces from the published files: cut from a sheet or 3D printed                           | ID `P-xx`                                                                   |
 | Maker             | The person who builds the unit in a fablab                                                                   |                                                                             |
 | Mock-up           | A quick physical model (cardboard, offcuts, printed parts) built to test one question                        | Avoid "prototype" for it                                                    |
-| Paternoster       | A mechanism whose trays travel around a loop in a vertical plane, staying level                              | Vertical paternoster in the brief                                           |
-| Place             | A position a tray can occupy on a level of a carousel; a stepwise carousel has one empty place               |                                                                             |
+| Paternoster       | A mechanism whose trays travel around a circuit in a vertical plane, staying level, continuously on a loop or in steps between places | Vertical paternoster in the brief; the chosen mechanism is a stepwise paternoster with counter-moving columns (B3, ADR-0020) |
+| Phase             | One part of a cycle: the column step, or the transfers |  |
+| Place             | A position a tray can occupy: on a level of a carousel, or in a column of a stepwise paternoster; a stepwise mechanism keeps one or two places empty |                                                                             |
 | Prototype         | A full unit built from the design files, used for the manual protocol                                        | See mock-up                                                                 |
 | Pull-out          | A frame on runners that comes out of the carcass with its baskets (concept D)                                |                                                                             |
 | Real thickness    | The measured thickness of a sheet, as opposed to its nominal thickness                                       |                                                                             |
@@ -46,6 +49,7 @@ the synonyms listed in the notes.
 | Shelf             | A board of a commercial unit (for example a corner carousel); not used for this design                       |                                                                             |
 | Stock sheet | A sheet of material as sold, before cutting (for example 2440 × 1220 mm birch plywood) | Avoid "board" for it |
 | Tensioner | A part that keeps a belt or chain taut and lets it be adjusted or replaced | |
+| Transfer          | A carriage that moves one tray across between the front and back columns, at the top or at the bottom |  |
 | Tray              | A removable container on which items are stored and which the mechanism moves                                | Avoid "bin"; see basket and shelf                                           |
 | Tray turn         | The part of a loop where a tray changes direction, at each end of a carousel or a paternoster                | Avoid "curve", "U-turn"                                                     |
 | Unit              | The whole storage system installed in one carcass, without the carcass and front                             | Avoid "module", "device"                                                    |

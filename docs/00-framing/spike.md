@@ -7,8 +7,8 @@ never merged; raw measurements are in [`spike/`](spike/README.md).
 
 ## Summary
 
-Trials run on 2026-12-25 on [`spike/toolchain`](https://github.com/Nortalle/carousel/tree/spike-toolchain-final/spike)
-(`d84de5b`) and [`spike/mechanism`](https://github.com/Nortalle/carousel/tree/spike-mechanism-final/spike) (`068dcbb`; T-18 top-row runs at `6856f4a`, T-15 outputs at `eb70a25`, T-16 at `dc881c8`, T-17 best layouts at `87d0fa8`, T-17 tray counts at `7ce2b7e`).
+Trials run on 2026-12-25 and 2026-12-26 on [`spike/toolchain`](https://github.com/Nortalle/carousel/tree/spike-toolchain-final/spike)
+(`d84de5b`) and [`spike/mechanism`](https://github.com/Nortalle/carousel/tree/spike-mechanism-final/spike) (`5be251d`; T-19 free-order runs at `4b95666`, T-18 at `068dcbb`, its top-row runs at `6856f4a`, T-15 outputs at `eb70a25`, T-16 at `dc881c8`, T-17 best layouts at `87d0fa8`, T-17 tray counts at `7ce2b7e`).
 
 | Trial | Verdict | In one line |
 | ----- | ------- | ----------- |
@@ -30,18 +30,22 @@ Trials run on 2026-12-25 on [`spike/toolchain`](https://github.com/Nortalle/caro
 | T-16 | Refuted for 50 %, best continuous layout | Hanging each tray from pins at the top of its side walls instead of a hanger above it raises the continuous paternoster to 28–29 % with 10 mm gaps and 22–23 % with 25 mm gaps (3 trays of 209–221 mm items), if an anti-tilt guide keeps the trays level; lower trays give more trays but less volume (8 trays of 61 mm: 16 %) |
 | T-17 | Refuted for 50 %, best continuous layout with level trays | A rounded-rectangle loop with one chain a side, each tray hung at diagonally opposite corners (back on one side, front on the other), so the two loops are identical and offset by the tray depth, keeps trays from tipping by construction and takes them 230 mm deep instead of 200: 32.5 % with 10 mm gaps (3 trays of 211 mm items), 25.8 % with 25 mm gaps (2 trays); rocking about the diagonal needs guided chains and stiff attachments, or four pins (29.8 % / 23.5 %); 5 and 7 trays give 26.0 % and 22.6 % |
 | T-18 | Refuted | An inverted-U track (no bottom run, the trays slide as a train) does better only if the back top place counts as accessible, and then the best layout is two fixed 391 mm bins with no motion (42 %); with access at the front, 21.7 %; with 4 trays, 16.8 % |
+| T-19 | Descriptive (criterion written after the run); refuted for 50 % once carrier room is counted | Two columns that move in opposite directions by one place, with a separate transfer at the top, use only half the places (31.8–33.9 % with 3 to 5 places a column, 35 % with 2); with a second transfer at the bottom, a fixed two-phase cycle brings every tray to the front top in at most k − 1 cycles: 45.2–50.9 % with 10 mm gaps and no room for the column carriers, 37.7–39.4 % with the 30 mm a place T-14 counted for B2 (25–29 % with 25 mm gaps), below B2 on the same basis |
 
 What the spike proposes:
 
-- **[Q-01 (mechanism)](scope.md#open-questions):** by the decision rule, the trade-off goes to
-  the maintainer: nothing modelled reaches 50 % usable volume. The two best,
-  equal within a point, are the stepwise carousel (A2, flat 2 × 2 grid, 3
-  trays per level on two levels) and the stepwise front-to-back paternoster
-  (B2, 3 full-width trays): about 47 % with 10 mm gaps kept out of a
-  finger's reach, 37–39 % with 25 mm gaps. Drawers (C) are estimated at
-  about 76 % on paper (concept study, not modelled). The continuous carousel
-  (A1) and the continuous paternoster (B) stay at or under 31 %. The carousel
-  and paternoster figures rest on models only.
+- **[Q-01 (mechanism)](scope.md#open-questions):** by the decision rule, the trade-off went to
+  the maintainer: no continuous mechanism reaches 50 % usable volume (at
+  most 33 %, T-17). Among the stepwise ones, on the same basis (30 mm a
+  place for whatever lifts the trays, 10 mm gaps kept out of a finger's
+  reach): B2 (3 full-width trays) 47.5 %, A2 (flat 2 × 2 grid) 47.3 %, B3
+  (counter-moving columns with top and bottom transfers) 38–39 %, or
+  45–51 % if its column carriers need no room; with 25 mm gaps 37–39 %,
+  25–29 % for B3. Drawers (C) are estimated at about 76 % on paper. The
+  maintainer chose B3 on 2026-12-26 for its balanced columns and fixed
+  cycle ([D-08](scope.md#decisions), [ADR-0020](../decisions/0020-use-counter-moving-columns-with-top-and-bottom-transfers.md), proposed), before its
+  carrier room was counted; the choice is to confirm. All carousel and
+  paternoster figures rest on models only.
 - **Q-08 (toolchain):** OpenSCAD 2026.11 (RC1 until the final release) from
   the release AppImage in the devcontainer, which CI also builds
   ([ADR-0018](../decisions/0018-install-openscad-2026-11-from-the-release-appimage.md));
@@ -138,6 +142,7 @@ depth, which T-01 to T-03 did not model (concept B of the
 | T-16 | A continuous paternoster (B) whose trays hang from side pivots, on the chain axis at the top of the side walls, reaches 50 % usable volume | [R-01](risks.md#register), [R-02](risks.md#register), [Q-01](scope.md#open-questions) | The T-13 model and checks with the 30 mm hanger allowance removed (the envelope is the tray, the pin carried on a lug outside the side wall), and a case with 12 mm of material kept above a pin through the wall; best layouts for 10 and 25 mm gaps, and the most trays for tray envelopes of 70 to 210 mm (10 mm gaps, the T-15 search); `spike/mechanism` | Same as T-13 | 1 h |
 | T-17 | A continuous paternoster (B) on a rounded-rectangle loop (corner radius 30–130 mm, loop width 160–360 mm, so stadiums wider than 260 mm are not searched), each tray carried by two loops offset horizontally, so it only translates and stays level, reaches 50 % usable volume | [R-01](risks.md#register), [R-02](risks.md#register), [Q-01](scope.md#open-questions) | Model in the depth-height section: loop width, loop height and corner radius searched with the tray depth and height; envelope as T-16 (pins on lugs outside the side walls); 20 mm of chain a side (one loop a side, diagonal attachment) and 40 mm (two loops a side); checks as T-13 with a cheap pre-check on 48 positions; then the best layouts for 5 and 7 trays; `spike/mechanism` | Same as T-13 | 2 h |
 | T-18 | A paternoster on an inverted-U track (up at the back, across the top with rounded corners, down at the front, no bottom run), whose trays slide as a train at a fixed pitch, holds more trays than the loop if each tray only has to reach the top row (front or back top place), and reaches 50 % usable volume | [R-02](risks.md#register), [Q-01](scope.md#open-questions) | Model in the depth-height section: track width and column length as large as fit; grid: 2–8 trays, tray depth 150–250 mm in 10 mm steps, envelope height 60–400 mm in 5 mm steps, corner radius 20, 30, 40, 60, 90 or 130 mm, pitch in 5 mm steps; every tray must reach a point of the track at most 25 mm below the top run (top row), or, second rule, within 25 mm of both the front column and the top run (front place); train positions at most 5 mm apart; 20 and 40 mm of chain a side; then 3 and 4 trays imposed; `spike/mechanism` | Same clearance as T-13; more trays than T-17 with usable volume ≥ 50 % | 2 h |
+| T-19 | Stepwise paternoster with counter-moving columns (B3): two columns of k places, full-width trays; the columns move together in opposite directions by one place (front down and back up, or the reverse); a separate transfer moves one tray between the front top and back top places; variant with a second transfer at the bottom. Every tray reaches the front top place and the usable volume reaches 50 % | [R-01](risks.md#register), [R-02](risks.md#register), [Q-01](scope.md#open-questions) | State search over all arrangements of n trays in the 2k places (moves in any order), k = 2 to 5; then the bottom-transfer variant run as a fixed cycle (columns step, then both transfers); tray depth (520 − 3 gaps) / 2, tray height the largest that fits k places; 20 mm of chain a side; `spike/mechanism` | Every tray reaches the front top place; usable volume ≥ 50 % | 2 h |
 
 T-14 was added on the same day after the spike report's review pointed out
 that T-13 covered only a continuous paternoster. The pass criteria of T-13
@@ -168,6 +173,12 @@ T-18 was added on 2026-12-26 after the maintainer proposed an inverted U
 with a full front column and a tray at the top of the back column, the two
 top places being accessible; its row and pass criterion were written after its
 run, so it is descriptive only; the clearance is that of T-13.
+
+T-19 was added on 2026-12-26 after the maintainer proposed that only the up
+and down motions be synchronised, one column going up while the other goes
+down, with the top transfer moving on its own; the bottom-transfer variant
+was added by the producer. Its row and criterion were written after its
+run, so it is descriptive only.
 
 The decision rule for Q-01 applies to T-13 and T-14 as to T-01 and T-02.
 
@@ -451,6 +462,63 @@ The best top-row layouts sit at the smallest corner radius searched, 20 mm.
   and corner, but is another mechanism, close to the stepwise paternoster
   B2 of T-14.
 
+### T-19, counter-moving columns with transfers (B3)
+
+`b3.py` searches every arrangement of trays in two columns of k places
+(moves in any order); `b3_cycle.py` runs the bottom-transfer variant as a
+fixed cycle ([t19-counter-columns.csv](spike/t19-counter-columns.csv)).
+Trays are 245 mm deep with 10 mm gaps. The volumes are given with no room
+for whatever moves the columns, and with 30 mm a place, as T-14 counted
+for B2's lifting carrier:
+
+| Places a column | Top transfer only (no carrier room) | Top and bottom transfers, no carrier room | Same, 30 mm carrier room |
+| --------------- | ----------------------------------- | ----------------------------------------- | ------------------------ |
+| 3               | 3 trays, 206 mm items, 33.9 %       | 4 trays, 206 mm, 45.2 %                   | 176 mm, 38.6 %           |
+| 4               | 4 trays, 150 mm, 32.9 %             | 6 trays, 150 mm, 49.3 %                   | 120 mm, 39.4 %           |
+| 5               | 5 trays, 116 mm, 31.8 %             | 8 trays, 116 mm, 50.9 %                   | 86 mm, 37.7 %            |
+
+With 25 mm gaps (trays 222 mm deep): 22.7–27.4 % with the top transfer
+only; with both transfers 34.4–36.4 % (no carrier room) or 25.2–28.9 %
+(30 mm). On the same basis, B2 (T-14) gives 47.5 % with 30 mm of carrier
+room (about 52 % with none) and 37.0 % with 25 mm gaps, so B3 holds less
+than B2 in every case; its merits are the balanced columns and the fixed
+cycle, not the volume.
+
+- Top transfer only: the exhaustive search over 2 to 5 places a column
+  finds that at most k trays can all reach the front top place, half the
+  places.
+- With a bottom transfer, at most 2k − 2 trays. A fixed cycle (1: front
+  down and back up; 2: the bottom transfer front to back and the top
+  transfer back to front at the same time) returns the two empty places to
+  their start, so every tray goes round the circuit; turning back runs it
+  backwards, and no control is needed. A tray reaches the front top only at
+  the end of a cycle, so the crank needs a rest detent there. To the front
+  top place, free-order moves need at most 5, 8 and 11 moves for 3, 4 and 5
+  places, against 2, 3 and 4 cycles of three motions (one column step, two
+  transfers); to any front place the cycle needs 1, 2 and 2 cycles. Move
+  counts do not depend on the gap.
+- Margin to 50 % with 10 mm gaps and no carrier room: +0.9 point (5 places),
+  −0.7 (4 places); 11 mm gaps give 49.8 %, 22 mm of chain a side 50.5 %.
+  With 30 mm of carrier room: −10.6 points at best.
+- Drive: the columns could step through a Geneva drive or a cam; each
+  transfer always runs the same way, so a carriage must return empty during
+  the other phase (crank-slider or cam), or the transfer is a loop with dogs.
+  Each phase must be locked while the other moves. Up to 4 crank turns;
+  K-01 is to be measured, since it depends on the crank ratio set for K-03.
+- The counter-moving columns balance the trays' weight only when the two
+  columns carry about the same load (true in K-03's all-loaded case); with
+  uneven loads up to (k − 1) × 10 kg, 40 kg for 5 places, is unbalanced.
+  Forces are not modelled.
+- Not modelled: how a column steps (a rigid frame needs one pitch of
+  overtravel, which the cabinet does not have; a chain loop per column needs
+  turnarounds at the top and bottom places and a return strand in the side
+  strip; a walking beam needs a lift stroke and retractable supports), the
+  height of the transfers, and the locking of each phase. The figures depend
+  on one of these fitting in the gaps and side strips, or in the 30 mm a
+  place of the second case. The free-order search stopped at its 900 s
+  limit for 5 places (any front place) and did not run with 25 mm gaps;
+  the fixed-cycle run covers both gaps.
+
 ### T-06 to T-08, OpenSCAD candidates
 
 | Candidate | Version | T-06 render, STL, DXF | T-07 exit codes | T-08 PNG | Evidence |
@@ -525,7 +593,16 @@ Docker Hub's tag retention for the snapshot images is **unconfirmed**
      deep (5 trays: 26 %, 7 trays: 22.6 %, 10 mm gaps), kept from tipping by
      construction; a continuous motion, two chains to keep in step, and K-02
      lowered to about 23–25 %;
-  5. not proposed: the continuous carousel (A1, at most 31 %, only as a
+  5. stepwise paternoster with counter-moving columns and transfers at
+     the top and the bottom (B3, T-19): 45–51 % with 10 mm gaps if the
+     column carriers need no room, 38–39 % with 30 mm a place as for B2,
+     25–36 % with 25 mm gaps; balanced columns and a fixed cycle that one
+     crank could drive, but two transfer carriages, a column drive and a
+     sequencing drive to design; K-02 about 35–39 % unless 10 mm gaps and
+     no carrier room. Chosen by the maintainer on 2026-12-26 (D-08,
+     [ADR-0020](../decisions/0020-use-counter-moving-columns-with-top-and-bottom-transfers.md)),
+     before the carrier room was counted; to confirm;
+  6. not proposed: the continuous carousel (A1, at most 31 %, only as a
      turntable).
   Options 1 and 2 need [K-02](README.md#success-criteria) lowered to about
   40 %, option 4 to about 23–25 %, decided with Q-01. Jamming and handle force rest on models only until
@@ -546,7 +623,12 @@ and [concept-study.md](concept-study.md) in the same commit:
   models (T-01, T-02, T-13, T-14, T-16, T-17; for B only with level trays,
   which T-17's offset loops provide, with guided chains or four pins); likelihood stays high until the loaded
   mock-up (T-04).
-- [R-02](risks.md#register): realised in the models (T-03, T-13 to T-18);
+- [R-02](risks.md#register): closed by the maintainer's choice of B3
+  (T-19, D-08); the K-02 value moves to Q-04;
+- New [R-24](risks.md#register): uneven loads unbalance B3's columns;
+- [R-01](risks.md#register): B3 added; a new mock-up of one column pair
+  with both transfers replaces the A2 mock-up;
+- [R-21](risks.md#register): reworded for a paternoster;
   closed when Q-01 is answered.
 - [R-04](risks.md#register): rewritten and re-rated from high/medium to
   medium/low, since RC1 passes every toolchain trial (ADR-0018).
@@ -562,13 +644,14 @@ and [concept-study.md](concept-study.md) in the same commit:
 - New [R-23](risks.md#register): the AppImage depends on unpinned Debian
   libraries.
 - Concept study: A1 usable volume 24–31 %, A2 39–47 %, B 20–33 %
-  continuous (T-13, T-16, T-17) and B2 37–48 %, from T-03 and T-13 to T-17; the paper estimates are marked as
+  continuous (T-13, T-16, T-17), B2 37–48 % and B3 25–51 % (T-19, depending
+  on carrier room and gap), from T-03 and T-13 to T-19; the paper estimates are marked as
   replaced; T-15 (taller cabinets) changes no figure for the reference
   cabinet.
-- [Q-01](scope.md#open-questions): its proposal points to the choice above.
-- [Q-04](scope.md#open-questions): split: the usable-volume target (K-02) is
-  settled with Q-01 at the end of the spike; the other values are re-dated
-  to before Step 2.
+- [Q-01](scope.md#open-questions): answered by D-08 (B3), to confirm;
+  [Q-02](scope.md#open-questions): the rename condition is met;
+- [Q-04](scope.md#open-questions): now also asks the number of places a
+  column and the closing gap, which set K-02, before Step 2.
 - [Q-08](scope.md#open-questions): its proposal points to ADR-0018 and
   ADR-0019; it becomes a decision at the freeze once they are accepted.
 
