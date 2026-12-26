@@ -34,6 +34,9 @@ question (Q-07 in `docs/00-framing/scope.md`).
 - Step 1 scenarios: 44 Gherkin scenarios in `features/`, their overview in
   `docs/01-scenarios/README.md`, and their reviewer report; the term "Drive"
   in the glossary.
+- Accessibility: goal G-09, criteria K-16 to K-19, capability IN-16,
+  assumption AS-07, OUT-15, risks R-25 and R-26, sources S-60 to S-63, and
+  scenarios SC-45 to SC-50 for a seated user.
 - `gherkin-scenarios` skill (producer guide and reviewer checklist) and its
   reviewer report.
 - Answer to Q-02: the project keeps the name "Carousel" (D-09).

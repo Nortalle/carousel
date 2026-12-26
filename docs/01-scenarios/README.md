@@ -8,6 +8,7 @@ The scenarios turn the [framing](../00-framing/README.md)'s success criteria (`K
 - **Maker**: builds and installs the unit in a fablab, and takes it apart.
 - **Repairer**: replaces a worn part, or adapts the unit to another cabinet.
 - **Tester**: runs the manual protocol on a prototype (Step 3).
+- **Seated user**: a user in a wheelchair, or with limited hand function, who approaches beside the front, parallel to it ([AS-06](../00-framing/scope.md#assumptions)).
 - **CI**: builds the model and runs the automated checks on every change.
 - **Reviewer**: checks a release against the DIN SPEC 3105-1 checklist.
 
@@ -69,10 +70,16 @@ Scenarios that depend on size use three cabinets of the [range](../00-framing/RE
 | SC-42 | The carcass carries the loaded unit | [build-the-unit.feature](../../features/build-the-unit.feature) | `@manual` | IN-08, R-15 | Manual protocol on a prototype |
 | SC-43 | Every file declares its licence | [check-and-publish.feature](../../features/check-and-publish.feature) | `@automated` | IN-15, R-19 | CI check |
 | SC-44 | Every made part fits a reference machine | [build-the-unit.feature](../../features/build-the-unit.feature) | `@automated` | K-11 | CI check |
+| SC-45 | The front tray and the handle are within seated reach | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@automated` | K-16, IN-16 | CI check |
+| SC-46 | The front tray is shallow enough for a side reach | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@automated` | K-19, IN-16, R-25 | CI check |
+| SC-47 | The handle works with a closed fist | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@manual` | K-17, IN-16, R-26 | Manual protocol on a prototype |
+| SC-48 | The front opens with a low force | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@manual` | K-18, IN-16 | Manual protocol on a prototype |
+| SC-49 | A seated user brings a tray forward, loads, unloads and removes it from the side | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@manual` | IN-16, K-06 | Manual protocol on a prototype |
+| SC-50 | The front works with a closed fist | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@manual` | K-17, IN-16 | Manual protocol on a prototype |
 
-44 scenarios: 27 automated, 17 manual. IDs follow the order in which scenarios were written, not the file order; they are never renumbered.
+50 scenarios: 29 automated, 21 manual. IDs follow the order in which scenarios were written, not the file order; they are never renumbered.
 
-Size-dependent automated scenarios, run by SC-26 for each of the three cabinets: SC-08, SC-09, SC-17, SC-30, SC-38 and SC-44. SC-11 checks the reference cabinet only, on which K-02 is defined; SC-27 and SC-37 vary their own parameter from the reference cabinet.
+Size-dependent automated scenarios, run by SC-26 for each of the three cabinets: SC-08, SC-09, SC-17, SC-30, SC-38, SC-44, SC-45 and SC-46. SC-11 checks the reference cabinet only, on which K-02 is defined; SC-27 and SC-37 vary their own parameter from the reference cabinet.
 
 ## Coverage
 
@@ -85,7 +92,7 @@ Every success criterion and in-scope capability of the framing, with the scenari
 | K-03 | SC-04, SC-05 |  |
 | K-04 | SC-12, SC-13, SC-40 | SC-40 is the calculation, SC-12 and SC-13 the load test |
 | K-05 | SC-08, SC-39 | SC-08 on the model, SC-39 on the prototype |
-| K-06 | SC-16 |  |
+| K-06 | SC-16, SC-49 |  |
 | K-07 | SC-28 |  |
 | K-08 | SC-21 |  |
 | K-09 | SC-20 |  |
@@ -95,6 +102,10 @@ Every success criterion and in-scope capability of the framing, with the scenari
 | K-13 | SC-35 |  |
 | K-14 | SC-32, SC-33 | SC-32 renders the animation that SC-33 shows |
 | K-15 | SC-23 |  |
+| K-16 | SC-45 | |
+| K-17 | SC-47, SC-50 | |
+| K-18 | SC-48 | |
+| K-19 | SC-46 | |
 | IN-01 | SC-13 | SC-13 checks the whole mechanism loaded; every scenario uses it |
 | IN-02 | SC-01, SC-02, SC-03, SC-04, SC-05, SC-36 |  |
 | IN-03 | SC-06, SC-14 |  |
@@ -110,12 +121,14 @@ Every success criterion and in-scope capability of the framing, with the scenari
 | IN-13 | SC-10, SC-39 | The manual scenarios form the protocol; Step 3 writes it out |
 | IN-14 | SC-33, SC-41 |  |
 | IN-15 | SC-34, SC-35, SC-43 |  |
+| IN-16 | SC-45, SC-46, SC-47, SC-48, SC-49, SC-50 | |
 
-Risks whose mitigation is a check: R-01 (SC-09, SC-10); R-03 (SC-04); R-11 (SC-41); R-12 (SC-27); R-13 (SC-08, SC-39); R-14 (SC-14); R-15 (SC-42); R-19 (SC-43); R-21 (SC-15); R-22 (SC-19); R-24 (SC-05, SC-06).
+Risks whose mitigation is a check: R-01 (SC-09, SC-10); R-03 (SC-04); R-11 (SC-41); R-12 (SC-27); R-13 (SC-08, SC-39); R-14 (SC-14); R-15 (SC-42); R-19 (SC-43); R-21 (SC-15); R-22 (SC-19); R-24 (SC-05, SC-06); R-25 (SC-46); R-26 (SC-47, SC-50).
 
 ## Open points
 
 - Step 2 sets, as parameters: the reach zone of SC-08 ([R-13](../00-framing/risks.md#register)), the clearance of SC-27, and the material limits of SC-40.
 - Step 3 (test strategy) sets the sampling of positions in SC-08 and SC-09, the nesting tool of SC-18, the tolerance of SC-41, and the protocol values of the manual scenarios: number of cycles (SC-10), load time (SC-12, SC-42), pull and push forces (SC-14).
+- Accessibility: Step 2 makes the plinth height of [AS-07](../00-framing/scope.md#assumptions) a check parameter; SC-46 fails on the current concept until [R-25](../00-framing/risks.md#register) is resolved (about 265 mm against the 255 mm of K-19); Step 3 sets the item of SC-49.
 - How the drawer-type front works with the trays ([Q-03](../00-framing/scope.md#open-questions)) is settled in Step 2; SC-15 checks the result.
 - The drive runs in both directions: the maintainer decided it on 2026-12-26 (D-12); SC-02 checks it, and the load and jamming scenarios run in each direction.

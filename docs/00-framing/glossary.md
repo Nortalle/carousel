@@ -38,6 +38,7 @@ the synonyms listed in the notes.
 | Paternoster       | A mechanism whose trays travel around a circuit in a vertical plane, staying level, continuously on a loop or in steps between places | Vertical paternoster in the brief; the chosen mechanism is a stepwise paternoster with counter-moving columns (B3, ADR-0020) |
 | Phase             | One part of a cycle: the column step, or the transfers |  |
 | Place             | A position a tray can occupy: on a level of a carousel, or in a column of a stepwise paternoster; a stepwise mechanism keeps one or two places empty |                                                                             |
+| Plinth            | The recessed base on which a kitchen carcass stands, its bottom 100 to 150 mm above the floor | See [AS-07](scope.md#assumptions); not a plinth drawer |
 | Prototype         | A full unit built from the design files, used for the manual protocol                                        | See mock-up                                                                 |
 | Pull-out          | A frame on runners that comes out of the carcass with its baskets (concept D)                                |                                                                             |
 | Real thickness    | The measured thickness of a sheet, as opposed to its nominal thickness                                       |                                                                             |
@@ -45,6 +46,7 @@ the synonyms listed in the notes.
 | Release           | A published, numbered version of the design files and documentation                                          | Version numbering: [Q-07](scope.md#open-questions)                          |
 | Repairer          | The person who replaces a worn part or adapts the unit later                                                 |                                                                             |
 | Runner            | A bought linear guide on which a drawer or pull-out moves in and out                                         | Avoid "slide" as a noun                                                     |
+| Seated user       | A user in a wheelchair, or with limited hand function, who approaches beside the front, parallel to it | See [AS-06](scope.md#assumptions) |
 | Sheet part        | A made part cut from a stock sheet                                                                           |                                                                             |
 | Spike | The feasibility study after the framing: throwaway models, mock-ups and trials that test the riskiest assumptions | See `CLAUDE.md` |
 | Shelf             | A board of a commercial unit (for example a corner carousel); not used for this design                       |                                                                             |

@@ -23,6 +23,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | IN-13 | Test a prototype manually with a written protocol: friction, jamming, load, repair                            | [G-03](README.md#goals), [G-05](README.md#goals)       |
 | IN-14 | Publish the project site: animation, 3D view, files of each release to download                               | [G-07](README.md#goals)             |
 | IN-15 | Publish the documentation of each release as DIN SPEC 3105-1 section 5 requires, and an Open Know-How manifest | [G-07](README.md#goals)            |
+| IN-16 | Use the unit seated in a wheelchair beside the front, parallel to it, or with limited hand function: bring a tray to the front, open the front, load and unload the tray, remove and put back a tray | [G-09](README.md#goals) |
 
 ## Out of scope
 
@@ -42,6 +43,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | OUT-12 | Community-based assessment under DIN SPEC 3105-2                             | Needs external reviewers appointed by an assessment body; reconsider after the first release   |
 | OUT-13 | Publishing the instructions on instructables.com                             | The site hosts them ([IN-07](#in-scope)); a mirror can be added later                            |
 | OUT-14 | Copying the layout of the Ploopy repositories                                | They are an example of an open-hardware repository under CERN-OHL-S-2.0; the layout follows the project-conventions skill |
+| OUT-15 | Knee space under the unit for a forward wheelchair approach | The base cabinet is filled by the trays; a seated user approaches beside the front ([AS-06](#assumptions)). The Swiss guidance asks for a separate 0.60 × 1.10 m work surface with knee space, and expects the run between sink and cooktop to be made knee-accessible, with a removable plinth panel, when the kitchen is adapted ([S-61](risks.md#sources)); the unit is meant for a cabinet outside that run, or is removed there |
 
 ## Assumptions
 
@@ -52,13 +54,14 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | AS-03 | Stored items are kitchen goods no taller than a tray level allows, at most the design load per tray | The design load and [K-04](README.md#success-criteria) are revised           |
 | AS-04 | Birch plywood of 12 and 18 mm nominal thickness can be bought, and the maker measures its real thickness before cutting | Another sheet material is used through the thickness parameter |
 | AS-05 | Each bought item is sold by several suppliers in Europe                                             | The bill of materials loses its alternatives; the item is redesigned        |
-| AS-06 | The user operates the unit standing or crouching in front of the open cabinet; children may also reach it | Handle position and force limits are revised; safe gaps use children's dimensions where they differ ([R-13](risks.md#register)) |
+| AS-06 | The user operates the unit standing, crouching, or seated in a wheelchair beside the front, parallel to it (the ADA parallel approach on a 760 × 1220 mm floor space, §305.3 and §305.5, [S-60](risks.md#sources)); children may also reach it | Handle position, force limits and reach are revised; safe gaps use children's dimensions where they differ ([R-13](risks.md#register)) |
+| AS-07 | The carcass bottom stands 100 to 150 mm above the floor on the kitchen plinth (estimate) | The heights of [K-16](README.md#success-criteria) are recalculated for the real plinth |
 
 ## Decisions
 
 | ID   | Decision                                                                                                    | Date       | Recorded in                                                                 |
 | ---- | ----------------------------------------------------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------- |
-| D-01 | The target is a standard base cabinet, every dimension a parameter, starting from a 600 mm wide cabinet, with no plinth, sink trap or pipe | 2026-12-25 | [C-06](README.md#constraints), [Target cabinet](README.md#target-cabinet) |
+| D-01 | The target is a standard base cabinet, every dimension a parameter, starting from a 600 mm wide cabinet, with no plinth drawer, sink trap or pipe | 2026-12-25 | [C-06](README.md#constraints), [Target cabinet](README.md#target-cabinet) |
 | D-02 | The front is drawer-type rather than a hinged door                                                          | 2026-12-25 | [C-06](README.md#constraints), [OUT-08](#out-of-scope)                       |
 | D-03 | The skeleton devcontainer installs no OpenSCAD; the spike chooses the version and how it is installed       | 2026-12-25 | [ADR-0010](../decisions/0010-model-the-design-in-openscad.md)                |
 | D-04 | Scenarios are written in Gherkin                                                                            | 2026-12-25 | [ADR-0013](../decisions/0013-write-scenarios-in-gherkin.md)                  |
@@ -78,7 +81,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | Q-01 | Answered on 2026-12-26: see [D-08](#decisions) | — | — | — |
 | Q-02 | Answered on 2026-12-26: see [D-09](#decisions) | — | — | — |
 | Q-03 | How does a drawer-type front work with the chosen mechanism? Proposal: the front is fixed to a short carrier on runners that holds no tray, or it lifts off; settle it in Step 2 | Maintainer | Before Step 2 | No |
-| Q-04 | Are the estimated values right: design load 10 kg per tray and 60 kg in total, 20 N handle force, 2 stock sheets, 300 EUR? The closing gap (25 mm) and the usable-volume target (28 %) are answered by [D-10](#decisions). Proposal: keep these values until the design | Maintainer | Before Step 2 | No |
+| Q-04 | Are the estimated values right: design load 10 kg per tray and 60 kg in total, 20 N handle force, 2 stock sheets, 300 EUR? The closing gap (25 mm) and the usable-volume target (28 %) are answered by [D-10](#decisions). A handle force above 22.2 N would give up [G-09](README.md#goals) ([K-18](README.md#success-criteria)); the 255 mm of K-19 and the plinth of AS-07 are estimates too. Proposal: keep these values until the design | Maintainer | Before Step 2 | No |
 | Q-05 | Which fablab is the reference: machines, working areas, router bits, stock sheets? Proposal: the Fab Foundation inventory values in the [README](README.md#reference-fablab) until the maintainer names one | Maintainer | Before Step 2 | No |
 | Q-06 | Apply for OSHWA certification at the first release? Proposal: yes; the chosen licences are on OSHWA's recommended lists ([ADR-0014](../decisions/0014-license-the-hardware-design-under-cern-ohl-s-2-0.md)) | Maintainer | Before the first release | No |
 | Q-07 | What does a version number mean for a hardware design? Proposal: major when built parts stop being interchangeable with the previous release, minor for new compatible parts or options, patch for fixes that change no built part | Maintainer | Before the first release | No |

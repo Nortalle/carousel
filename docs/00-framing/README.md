@@ -14,7 +14,8 @@ The decisions it relies on are in [`docs/decisions/`](../decisions/README.md).
 ## Vision
 
 A storage unit that fits inside a standard kitchen base cabinet and brings
-what is stored to the front, so nobody has to kneel and reach to the back. A
+what is stored to the front, so nobody has to kneel and reach to the back, including a person seated in a
+wheelchair or with limited hand function. A
 maker builds it in a fablab from standard sheets and off-the-shelf parts, and
 anyone can repair it part by part or adapt it to another cabinet.
 
@@ -25,6 +26,7 @@ anyone can repair it part by part or adapt it to another cabinet.
 | Household | Stores pots, packaged food and kitchen tools, and takes them out daily     |
 | Maker     | Builds the unit in a fablab from the published files and instructions      |
 | Repairer  | Replaces a worn part, or adapts the unit to another cabinet, years later   |
+| Seated user | Uses a wheelchair or has limited hand function; approaches beside the front, parallel to it, since a base cabinet has no knee space |
 
 The maker and the repairer may be the household itself.
 
@@ -40,6 +42,7 @@ The maker and the repairer may be the household itself.
 | G-06 | The unit adapts to other standard base cabinets by changing parameters, not by redrawing parts    |
 | G-07 | Anyone can see, download, build and modify the design under open licences                          |
 | G-08 | Building the unit is a rewarding fabrication project that uses several fablab techniques          |
+| G-09 | The unit can be used by a person seated in a wheelchair or with limited hand function             |
 
 ## Success criteria
 
@@ -49,7 +52,7 @@ Values marked "estimate" are proposals to confirm ([Q-04](scope.md#open-question
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ----------------------------------------- |
 | K-01 | Any tray reaches the front opening in at most 10 s of hand operation, from any starting position                                                  | G-01       | Measurement on a prototype                |
 | K-02 | Usable storage volume is at least 28 % of the [reference cabinet](#target-cabinet)'s inner volume (estimate: B3 with 6 trays, 25 mm gaps and 30 mm a place for the column carriers, T-19; lowered from 50 % by the maintainer with [D-10](scope.md#decisions)) | G-02       | Calculation on the model                  |
-| K-03 | Bringing a tray to the front with every tray at the design load needs at most 20 N at the handle (estimate; see [R-03](risks.md#register) for how it compares with EN 1005-3) | G-03 | Force gauge on a prototype |
+| K-03 | Bringing a tray to the front with every tray at the design load needs at most 20 N at the handle (estimate; see [R-03](risks.md#register) for how it compares with EN 1005-3; above 22.2 N the unit gives up [G-09](#goals), see [K-18](#success-criteria)) | G-03, G-09 | Force gauge on a prototype |
 | K-04 | Each tray carries the design load of 10 kg (estimate) without permanent deformation, and the mechanism runs with every tray loaded               | G-03, G-04 | Calculation, then load test on a prototype |
 | K-05 | Every gap between moving parts, or between a moving and a fixed part, that closes during operation stays at least 25 mm wide or cannot be reached by a finger (25 mm is the ISO 13854 minimum gap for a finger; estimate to confirm in Step 2, [R-13](risks.md#register)) | G-03 | Check on the model at N positions, then on the prototype |
 | K-06 | A tray is removed without tools and put back in at most 10 s each way                                                                              | G-03       | Measurement on a prototype                |
@@ -62,6 +65,10 @@ Values marked "estimate" are proposals to confirm ([Q-04](scope.md#open-question
 | K-13 | Each release meets DIN SPEC 3105-1 sections 5.1 to 5.3: its documentation names the authors, the licences, a functional description, the technology-specific documentation criteria (TsDC) applied ([Q-11](scope.md#open-questions)) and the documents they require (here: bill of materials, cut and print files, assembly instructions), and the project name; it has a release date, a release number and the hardware version it applies to; it is downloadable free of charge in its editable format (OpenSCAD) and an export format (STL, DXF or SVG) | G-07 | Review of the release against a checklist |
 | K-14 | The project site shows an animation, a 3D view and the download links of the current release                                                      | G-07       | Observation of the published site          |
 | K-15 | The build uses at least two fablab processes (CNC routing, laser cutting, 3D printing)                                                             | G-08       | Check of the bill of materials             |
+| K-16 | The floor of the tray at the front top place, and every point of the handle's path, lie between 380 and 1200 mm above the floor: the narrower of the ADA reach range for storage and operable parts, 380–1220 mm (§308, applied by §811.3 and §309.3), and the Swiss operable zone, 0.30–1.20 m ([S-60](risks.md#sources), [S-61](risks.md#sources)); for a carcass bottom 100 to 150 mm above the floor ([AS-07](scope.md#assumptions)) | G-09 | Calculation on the model |
+| K-17 | The handle and the front are operated with one hand, without tight grasping, pinching or twisting of the wrist (ADA §309.4, [S-60](risks.md#sources)), and with a closed fist, a test the Access Board recommends but the standards do not require ([S-62](risks.md#sources)); this project goes beyond §309.4 on purpose | G-09 | Yes/no closed-fist test on a prototype, then the user tests of the manual protocol ([IN-13](scope.md#in-scope)) |
+| K-18 | Every part the user moves (the front and the handle) needs at most 22.2 N (ADA §309.4, applied to storage by §811.4, [S-60](risks.md#sources)); the handle's 20 N of K-03 is stricter | G-09 | Force gauge on a prototype |
+| K-19 | Every point of the floor of the tray at the front top place is at most 255 mm behind the outer face of the closed front, the depth of obstruction the ADA unobstructed side reach allows (§308.3.1, [S-60](risks.md#sources)); a cautious project choice, since the ADA allows a deeper reach over a low obstruction (§308.3.2) and covers no reach into a recess (estimate, [R-25](risks.md#register)) | G-09 | Calculation on the model |
 
 ## Constraints
 
@@ -72,7 +79,7 @@ Values marked "estimate" are proposals to confirm ([Q-04](scope.md#open-question
 | C-03 | Parts are made in a fablab with its common machines, from standard sheet material                           | Maintainer brief                |
 | C-04 | Standard metric screws and standard materials only; repairability takes priority | Maintainer brief, [D-07](scope.md#decisions) |
 | C-05 | Removed: hand drive is part of the carousel hypothesis only; see [Q-10](scope.md#open-questions)              | —                               |
-| C-06 | The unit fits a standard kitchen base cabinet behind a drawer-type front, with no plinth, sink trap or pipe to work around | [D-01](scope.md#decisions), [D-02](scope.md#decisions) |
+| C-06 | The unit fits a standard kitchen base cabinet behind a drawer-type front, with no plinth drawer, sink trap or pipe to work around | [D-01](scope.md#decisions), [D-02](scope.md#decisions) |
 | C-07 | Development happens in the devcontainer, with a VS Code extension for OpenSCAD ([ADR-0002](../decisions/0002-use-a-devcontainer-as-the-reference-environment.md)); which extension stays provisional until the spike ([ADR-0004](../decisions/0004-use-the-openscad-language-support-extension.md), proposed; [Q-08](scope.md#open-questions)) | Maintainer brief |
 | C-08 | The project site is published on GitHub Pages ([ADR-0011](../decisions/0011-publish-the-project-site-on-github-pages.md)) | Maintainer brief |
 | C-09 | Static checks and automated tests are used wherever feasible                                                | Maintainer brief                |
