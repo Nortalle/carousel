@@ -19,14 +19,14 @@ Every figure is an estimate for the reference cabinet
 | --- | --- | --- |
 | Place pitch `p` | 165 mm (165.1) | 13 links of 08B chain ([ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md)); was (684 mm usable height − 25 mm gap) / 4 places = 164.75 mm |
 | Tray outer depth | 218 mm | [D-15](../00-framing/scope.md#decisions): the reach of K-19; was 222.5 mm, (537 mm usable depth with a 3 mm front clearance − 3 × 25 mm gaps) / 2; the depth left over goes to the gaps: 32 mm between the columns (20-link stroke) and 44 mm behind the back column |
-| Tray outer width | 474 mm | 564 mm − 2 × (20 mm drive strip + 25 mm gap) |
+| Tray outer width | 346 mm (346.4) | 564 mm − 2 × (83.8 mm side strip + 25 mm gap), plan-view model, [D-16](../00-framing/scope.md#decisions); was 474 mm with T-19's 20 mm strip |
 | Column spacing (transfer stroke) | 254 mm | 20 links of 08B chain ([ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md)): 218 mm tray + 32 mm gap + 2 × 2 mm fork play; was 247 mm with a 25 mm gap |
 | Column step | 165 mm | one pitch `p` |
-| Item height per tray | 96 mm (95.7) | tray height 134.7 mm (684 − 2 × 25 − 3 × 165.1 − 4 mm kept for the tilt of a top transfer, [ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md); the 1.4 mm the chain pitch adds over 164.75 mm comes off the trays, and the gaps between stacked trays grow to 30.4 mm) − 9 mm tray floor − 30 mm left for carriers; 126 mm (125.7) if the drive stays in the side strips |
+| Item height per tray | 126 mm (125.7) | tray height 134.7 mm (684 − 2 × 25 − 3 × 165.1 − 4 mm kept for the tilt of a top transfer, [ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md); the 1.4 mm the chain pitch adds over 164.75 mm comes off the trays, and the gaps between stacked trays grow to 30.4 mm) − 9 mm tray floor; no room left for carriers, since the drive sits in the side strips ([D-16](../00-framing/scope.md#decisions)); was 96 mm with T-19's 30 mm per place |
 | Worst imbalance in one step | 294 N | 3 trays × 10 kg design load ([K-04](../00-framing/README.md#success-criteria)) × 9.81 m/s², one column loaded and the other empty ([SC-05](../01-scenarios/README.md#scenarios), [R-24](../00-framing/risks.md#register)); tray weights cancel |
 | Work in the worst step | 49 J | 294 N × 0.165 m; it sets the gear ratio. Over three consecutive steps the worst load pattern lifts 81 J in total (all 64 patterns of 6 trays, review of this document) |
 | Work at the handle per turn | 10 J | 20 N ([K-03](../00-framing/README.md#success-criteria)) × 2π × 80 mm crank radius (radius: estimate) |
-| Height left for carriers, turnarounds and transfer loops | 120 mm in total | 4 × 30 mm per place in T-19; the side-view model fits the turnarounds and transfer loops in the 25 mm gaps and the side strips, so this room can return to the items |
+| Height left for carriers, turnarounds and transfer loops | 0 mm | was 4 × 30 mm per place in T-19; the side-view model fits the turnarounds and transfer loops in the 25 mm gaps and the side strips, so this room returned to the items ([D-16](../00-framing/scope.md#decisions)) |
 
 ## Functions
 
@@ -162,20 +162,22 @@ connecting link, [S-74](../00-framing/risks.md#sources); T5 or AT5 belt 10 mm
 with flanges, [S-76](../00-framing/risks.md#sources)); the other layers are
 estimates.
 
-| Option, all 08B chain | Strip per side | Tray width | Volume against the framing, items of 96 mm / items of 126 mm |
+| Option, all 08B chain | Strip per side | Tray width | Usable volume, reference cabinet ([K-02](../00-framing/README.md#success-criteria): 24 %), items of 126 mm |
 | --- | --- | --- | --- |
-| A | 82 mm | 350 mm | −27 % / −4 % |
-| **A2 (chosen)** | **84 mm** | **346 mm** | **−28 % / −5 %** |
+| A | 82 mm | 350 mm | 25.0 % |
+| **A2 (chosen)** | **84 mm** | **346 mm** | **24.7 %** |
 
-- Neither option fits the 20 mm strip of the framing: with 08B chains
+- Neither option fits the 20 mm strip of T-19: with 08B chains
   everywhere, A2 needs 84 mm per side (with the transfer supports of
   ADR-0028: the top lug rail in the 8 mm layer of the transfer shaft
   brackets, and a 10 mm runner layer), so the tray loses 128 mm of width and
   28 % of the volume for the same item height. Items of 126 mm (the 30 mm
   per place kept for carriers returned, since the whole drive sits in the
-  strips) win most of it back (−5 %). The tray width (474 mm), the strip and the item height are
-  framing figures: their change goes through
-  [Q-04](../00-framing/scope.md#open-questions). Toothed belts would have
+  strips) win most of it back: 24.7 % of the reference cabinet against the
+  framing's 28.1 % (about 12 % less). The framing now takes these figures
+  ([D-16](../00-framing/scope.md#decisions), [ADR-0029](../decisions/0029-widen-the-side-strips-lower-the-front-wall-and-the-volume-target.md)): 84 mm
+  strips, trays of about 346 mm, items of about 126 mm, and K-02 at 24 %
+  (24.7 % in the plan-view model, which checks it). Toothed belts would have
   saved 8 mm per drive layer (48 to 56 mm for A2, earlier runs); the
   maintainer chose chain for repairability (ADR-0027).
 - In A2 the two loops of one column are 106 mm apart in depth, so they never
@@ -201,8 +203,9 @@ estimates.
   (ADR-0028), the largest lug load. Guards
   over the inner layers need slots along the lug paths.
 - Checked in the side view (2026-12-26): both lugs moving past the pins,
-  the transfer sprockets and the shaft brackets. Not yet checked: the strip
-  as a CHECK once Q-04 sets its width.
+  the transfer sprockets and the shaft brackets. Checked in the plan view:
+  A2 fits the 84 mm strip of [D-16](../00-framing/scope.md#decisions) (83.8 mm, a sum of estimated layers;
+  part design may widen it to 88 mm before K-02 fails).
 
 ## F2: transfers
 
@@ -259,8 +262,10 @@ checks, with the estimates of `cad/lib/parameters.scad`:
   (ADR-0023).
 - K-16: the front top tray floor is at about 667 mm. K-19: with a 3 mm front
   clearance and 218 mm trays the reach is 255 mm
-  ([D-15](../00-framing/scope.md#decisions), R-25). SC-07: with a 40 mm front
-  wall, an item lifts over it with about 4 mm to spare.
+  ([D-15](../00-framing/scope.md#decisions), R-25). SC-07: with a 15 mm front
+  wall ([D-16](../00-framing/scope.md#decisions)), an item of the full 126 mm
+  lifts over it with about 3 mm to spare; the front lug stands 2.1 mm below
+  the sloping side wall.
 - F5: the flap swings under the worktop with about 2 mm to spare: the hinge
   axis needs care in Step 2.
 
@@ -355,4 +360,4 @@ guards do not fit in the strip.
 ## Next steps
 
 1. The maintainer confirms the K-01 value; the framing changes (strip width,
-   tray width, item height) go through Q-04.
+   tray width, item height, K-02) are set by [D-16](../00-framing/scope.md#decisions), open to challenge.

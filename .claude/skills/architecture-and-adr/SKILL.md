@@ -34,7 +34,12 @@ ADRs. The Step 2 design documents follow section 5.
   is `proposed`; it becomes `accepted` only when the maintainer validates it.
   A choice the maintainer has already decided is written `accepted` directly,
   with `decision-makers: maintainer`, and its context says so with the date
-  of the decision.
+  of the decision. When the maintainer has delegated design choices to
+  Claude, a choice Claude makes on its own recommendation is also written
+  `accepted`, with `decision-makers: Claude on its own recommendation` and
+  the date of the delegation; its body says so in its first lines, names any
+  maintainer decision it reverses, and the maintainer is told, so that they
+  can challenge it with a new ADR.
 
 ### 2. Content
 
@@ -126,7 +131,10 @@ repository files their confirmations refer to. Check sources on the web or with
    the ADR says when it will be).
 8. M3 Front matter has a valid status and an ISO date; new ADRs are
    `proposed`, except maintainer decisions, which are `accepted`, carry
-   `decision-makers: maintainer` and say so in their context with the date.
+   `decision-makers: maintainer` and say so in their context with the date,
+   and choices delegated to Claude, which are `accepted`, carry
+   `decision-makers: Claude on its own recommendation` and name any
+   maintainer decision they reverse.
 9. M4 The index in `docs/decisions/README.md` lists every ADR with its status,
    and the provisional list contains no choice that has an ADR.
 10. M5 The context links to the goals, constraints, risks, scenarios,

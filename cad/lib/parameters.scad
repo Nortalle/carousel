@@ -2,7 +2,8 @@
 // Each input cites its source; "estimate" marks a value to confirm.
 // Derived values are computed here, never typed elsewhere.
 // Traces to: docs/00-framing/README.md (target cabinet), D-08, D-10,
-// ADR-0020, ADR-0023, ADR-0024, ADR-0025, ADR-0026, ADR-0027, K-05, K-19,
+// ADR-0020, ADR-0023, ADR-0024, ADR-0025, ADR-0026, ADR-0027, ADR-0028,
+// ADR-0029, D-15, D-16, K-02, K-05, K-19,
 // R-25; chain dimensions S-74.
 
 // --- Cabinet (reference cabinet of the framing) ---
@@ -33,8 +34,8 @@ hand_allowance = 20;        // estimate: room for fingers above an item lifted o
 places_per_column = 4;      // D-08
 tray_count = 6;             // D-08
 tray_wall = 9;              // T-19 tray wall and floor
-front_wall_height = 40;     // maintainer 2026-12-26: low front wall, from the tray bottom (estimate to test)
-carrier_allowance = 30;     // T-19 room per place for carriers (estimate)
+front_wall_height = 15;     // ADR-0029 (was 40, maintainer 2026-12-26, D-15): low front wall, from the tray bottom, so that items of the full height lift over it at the front top place (SC-07; estimate to test)
+carrier_allowance = 0;      // ADR-0029: the drive sits in the side strips; T-19 kept 30 mm per place for carriers
 
 // --- Column loops, function F1-A2 (ADR-0026, two offset loops per side; ADR-0027, 08B chain) ---
 chain_pitch = 12.7;         // ISO 606 08B-1 (S-74)
@@ -116,7 +117,9 @@ transfer_sprocket_diameter = chain_pitch / sin(180 / transfer_sprocket_teeth);  
 
 // --- Side strips, plan view (F1 options A and A2, F2-A) ---
 carcass_width = 600;        // framing, target cabinet table: inner width 564 = 600 - 2 x 18 mm
-strip_framing = 20;         // mechanism.md working figures: tray width 474 = 564 - 2 x (20 + 25) mm
+strip_framing = 84;         // ADR-0029 (was 20 mm, T-19): side strip per side, tray width about 346 = 564 - 2 x (84 + 25) mm
+reference_inner_depth = 520; // framing, target cabinet table: usable inner depth (estimate); the fixed base of K-02, which does not follow usable_depth (ADR-0029)
+k02_target = 0.24;          // K-02 (ADR-0029; was 28 %): usable volume against the reference cabinet's inner volume
 shaft_plate = 6;            // estimate: plate on the carcass side carrying the shafts
 width_clearance = 2;        // estimate: running clearance between two layers across the width
 pin_bearing = 8;            // estimate: length of support pin under the lug, across the width

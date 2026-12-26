@@ -51,6 +51,7 @@ the synonyms listed in the notes.
 | Repairer          | The person who replaces a worn part or adapts the unit later                                                 |                                                                             |
 | Runner            | A bought linear guide on which a drawer or pull-out moves in and out                                         | Avoid "slide" as a noun                                                     |
 | Seated user       | A user in a wheelchair, or with limited hand function, who approaches beside the front, parallel to it | See [AS-06](scope.md#assumptions) |
+| Side strip | The width between a carcass side and the 25 mm gap beside the trays, that holds the drive, the supports and the guard of that side: 84 mm in option A2 ([D-16](scope.md#decisions)); T-19 called it the drive strip | |
 | Sheet part        | A made part cut from a stock sheet                                                                           |                                                                             |
 | Spike | The feasibility study after the framing: throwaway models, mock-ups and trials that test the riskiest assumptions | See `CLAUDE.md` |
 | Shelf             | A board of a commercial unit (for example a corner carousel); not used for this design                       |                                                                             |
@@ -61,5 +62,5 @@ the synonyms listed in the notes.
 | Tray              | A removable container on which items are stored and which the mechanism moves                                | Avoid "bin"; see basket and shelf                                           |
 | Tray turn         | The part of a loop where a tray changes direction, at each end of a carousel or a paternoster                | Avoid "curve", "U-turn"                                                     |
 | Unit              | The whole storage system installed in one carcass, without the carcass and front                             | Avoid "module", "device"                                                    |
-| Usable volume     | The sum of the inner volumes of all trays, up to the height items can have on each level                    | Compared with the carcass inner volume ([K-02](README.md#success-criteria)) |
+| Usable volume     | The sum of the inner volumes of all trays, up to the height items can have on each level                    | Compared with the reference cabinet's inner volume ([K-02](README.md#success-criteria)) |
 | Wear part         | A part expected to wear out before the rest of the unit: belt, chain, roller, bearing, runner                |                                                                             |

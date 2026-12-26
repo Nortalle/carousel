@@ -7,7 +7,8 @@
 //
 // Traces to: SC-01, SC-02, SC-07, SC-08, SC-09, SC-46; F1, F2, F5, F6 of
 // docs/02-design/mechanism.md; ADR-0020, ADR-0021, ADR-0023, ADR-0024,
-// ADR-0025, ADR-0026, ADR-0027, ADR-0028; D-12; K-05, K-16, K-19; R-01, R-13, R-25.
+// ADR-0025, ADR-0026, ADR-0027, ADR-0028, ADR-0029; D-12, D-15, D-16; K-05, K-16, K-19;
+// R-01, R-13, R-25, R-29.
 //
 // Estimates used (see cad/lib/parameters.scad): back allowance, plinth,
 // front thickness and clearance, worktop, chain, pin, lug, dog and
@@ -33,7 +34,7 @@
 // -D 'pin_offset=8.9' (pin left on the attachment face, ADR-0027),
 // -D 'gap=20' (K-05), -D 'a2_lug_low=45' (bottom transfer loop),
 // -D 'a2_lug_rise=17' (lugs against the other loop's pins),
-// -D 'front_wall_height=120' (front access),
+// -D 'front_wall_height=19' (front access, SC-07: 18 mm is the highest wall that passes),
 // -D 'hold_down_gap=0.5' (lip play under the pin error, ADR-0028),
 // -D 'tilt_allowance=1' (tilted top tray, K-05),
 // -D 'runner_rail_height=30' (runner rail below the usable bottom),
@@ -521,7 +522,7 @@ echo("CHECK", "flap swing under the worktop (F5)", flap_swing_clearance, ">=", 0
 // Information for the design document.
 echo("INFO", "tray depth", tray_depth, "gap between columns", column_gap, "back gap", back_gap, "stroke", stroke, "=", transfer_links_per_stroke, "links", "pitch", pitch);
 echo("INFO", "transfer sprockets", transfer_sprocket_teeth, "teeth, pitch diameter", transfer_sprocket_diameter, "; transfer loop", transfer_forks_per_loop * transfer_links_per_stroke, "links");
-echo("INFO", "item height", item_height, "item height if the drive stays in the side strips", item_height + carrier_allowance);
+echo("INFO", "item height", item_height, "(ADR-0029: the drive sits in the side strips, no carrier room per place)");
 echo("INFO", "column loops of", pins_per_loop * links_per_pitch, "links: odd, closed with a catalogue offset link (ADR-0027)");
 echo("INFO", "pin positions follow their one-attachment brackets (ADR-0027); the bracket and attachment outlines (K2, 8.9 mm, S-78) are drawn in Step 2 part design");
 echo("INFO", "pitch", pitch, "=", links_per_pitch, "links of 08B; sprocket", sprocket_teeth, "teeth, pitch diameter", sprocket_diameter, "(ADR-0026)");

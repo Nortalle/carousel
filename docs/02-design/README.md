@@ -12,7 +12,7 @@ traced to the [scenarios](../01-scenarios/README.md).
 
 ## Decided
 
-- Trays: 218 mm deep with a 3 mm front clearance, low front wall of 40 mm ([D-15](../00-framing/scope.md#decisions))
+- Trays: 218 mm deep with a 3 mm front clearance, low front wall of 15 mm ([D-15](../00-framing/scope.md#decisions), [D-16](../00-framing/scope.md#decisions)); side strips of 84 mm, trays about 346 mm wide, items about 126 mm, K-02 at 24 % ([ADR-0029](../decisions/0029-widen-the-side-strips-lower-the-front-wall-and-the-volume-target.md))
 - F1 column step: two offset loops per side, the tray held at two lugs, 08B chain ([ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md); [ADR-0026](../decisions/0026-step-the-columns-with-two-offset-loops-per-side.md))
 - F2 transfers: loops with forks of two dogs, fallback a swinging arm ([ADR-0025](../decisions/0025-transfer-trays-with-fork-dog-loops.md)); trays carried on rails and a lip in the side strips during a transfer ([ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md))
 - F3 sequencing: selector lever ([ADR-0021](../decisions/0021-sequence-the-motions-with-a-selector-lever.md))
@@ -22,9 +22,9 @@ traced to the [scenarios](../01-scenarios/README.md).
 
 ## Open choices
 
-None for the functions. Still open: the framing figures that the side strips
-change (strip, tray width, item height, [Q-04](../00-framing/scope.md#open-questions))
-and the K-01 value.
+None for the functions. The framing figures that the side strips change
+(strip, tray width, item height, K-02) are set by [D-16](../00-framing/scope.md#decisions); still open: the
+K-01 value and the other values of [Q-04](../00-framing/scope.md#open-questions).
 
 Parts (`P-xx`), bought items (`H-xx`), parameters and assemblies get their
 documents once the functions are decided by ADRs.

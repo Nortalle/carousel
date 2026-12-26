@@ -51,7 +51,7 @@ Values marked "estimate" are proposals to confirm ([Q-04](scope.md#open-question
 | ID   | Criterion                                                                                                                                         | Goals      | How it is checked                         |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ----------------------------------------- |
 | K-01 | Any tray reaches the front opening in at most 60 s of hand operation, from any starting position, whatever the loads, turning the shorter way (estimate, to confirm by the maintainer through [Q-04](scope.md#open-questions); raised from 10 s with [D-13](scope.md#decisions): with uneven loads, [SC-05](../01-scenarios/README.md#scenarios) and [R-24](risks.md#register), a 20 N handle and a self-locking worm gear need about 43–59 s, [time budget](../02-design/mechanism.md#time-budget)) | G-01 | Measurement on a prototype |
-| K-02 | Usable storage volume is at least 28 % of the [reference cabinet](#target-cabinet)'s inner volume (estimate: B3 with 6 trays, 25 mm gaps and 30 mm a place for the column carriers, T-19; lowered from 50 % by the maintainer with [D-10](scope.md#decisions)) | G-02       | Calculation on the model                  |
+| K-02 | Usable storage volume is at least 24 % of the [reference cabinet](#target-cabinet)'s inner volume (estimate: B3 with 6 trays and 25 mm gaps, the whole drive in 84 mm [side strips](glossary.md), trays about 346 mm wide with items of about 126 mm, [D-16](scope.md#decisions), [ADR-0029](../decisions/0029-widen-the-side-strips-lower-the-front-wall-and-the-volume-target.md); was 28 % from T-19 with [D-10](scope.md#decisions), and 50 % before) | G-02       | Calculation on the model                  |
 | K-03 | Bringing a tray to the front with every tray at the design load needs at most 20 N at the handle (estimate; see [R-03](risks.md#register) for how it compares with EN 1005-3; above 22.2 N the unit gives up [G-09](#goals), see [K-18](#success-criteria)) | G-03, G-09 | Force gauge on a prototype |
 | K-04 | Each tray carries the design load of 10 kg (estimate) without permanent deformation, and the mechanism runs with every tray loaded               | G-03, G-04 | Calculation, then load test on a prototype |
 | K-05 | Every gap between moving parts, or between a moving and a fixed part, that closes during operation stays at least 25 mm wide or cannot be reached by a finger (25 mm is the ISO 13854 minimum gap for a finger; estimate to confirm in Step 2, [R-13](risks.md#register)) | G-03 | Check on the model at N positions, then on the prototype |
@@ -102,7 +102,9 @@ Reference cabinet, from which every dimension becomes a parameter in Step 2:
 | Opening width         | 564 mm          | Equal to the inner width: the top flap spans the whole inner width ([D-14](scope.md#decisions))    |
 
 Inner volume of the reference cabinet: 564 × 520 × 684 mm ≈ 0.201 m³
-(estimate, from the estimated depth and height).
+(estimate, from the estimated depth and height). It is the fixed base of
+K-02: it does not follow the usable depth of the design (537 mm with the
+3 mm front clearance of [D-15](scope.md#decisions), [ADR-0029](../decisions/0029-widen-the-side-strips-lower-the-front-wall-and-the-volume-target.md)).
 
 Range the design must adapt to, each one a future parameter:
 

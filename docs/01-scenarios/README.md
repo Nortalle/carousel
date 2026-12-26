@@ -39,6 +39,7 @@ Scenarios that depend on size use three cabinets of the [range](../00-framing/RE
 | SC-11 | The usable volume reaches its target | [store-items.feature](../../features/store-items.feature) | `@automated` | K-02 | CI check |
 | SC-12 | A tray carries the design load without permanent deformation | [store-items.feature](../../features/store-items.feature) | `@manual` | K-04 | Manual protocol on a prototype |
 | SC-13 | The mechanism runs with every tray loaded | [store-items.feature](../../features/store-items.feature) | `@manual` | K-04, IN-01 | Manual protocol on a prototype |
+| SC-52 | Items stay in a moving tray | [store-items.feature](../../features/store-items.feature) | `@manual` | IN-01, R-29 | Manual protocol on a prototype |
 | SC-14 | A loaded tray stays in place when bumped or pulled | [store-items.feature](../../features/store-items.feature) | `@manual` | IN-03, R-14 | Manual protocol on a prototype |
 | SC-15 | The front flap opens and closes | [use-the-front-and-the-trays.feature](../../features/use-the-front-and-the-trays.feature) | `@manual` | IN-04, R-21 | Manual protocol on a prototype |
 | SC-16 | A tray comes out and goes back without tools | [use-the-front-and-the-trays.feature](../../features/use-the-front-and-the-trays.feature) | `@manual` | K-06, IN-06 | Manual protocol on a prototype |
@@ -78,7 +79,7 @@ Scenarios that depend on size use three cabinets of the [range](../00-framing/RE
 | SC-50 | The flap works with a closed fist | [use-the-unit-seated.feature](../../features/use-the-unit-seated.feature) | `@manual` | K-17, IN-16 | Manual protocol on a prototype |
 | SC-51 | Nothing moves while the cabinet is open | [move-safely.feature](../../features/move-safely.feature) | `@manual` | IN-03, R-13 | Manual protocol on a prototype |
 
-51 scenarios: 29 automated, 22 manual. IDs follow the order in which scenarios were written, not the file order; they are never renumbered.
+52 scenarios: 29 automated, 23 manual. IDs follow the order in which scenarios were written, not the file order; they are never renumbered.
 
 Size-dependent automated scenarios, run by SC-26 for each of the three cabinets: SC-08, SC-09, SC-17, SC-30, SC-38, SC-44, SC-45 and SC-46. SC-11 checks the reference cabinet only, on which K-02 is defined; SC-27 and SC-37 vary their own parameter from the reference cabinet.
 
@@ -107,7 +108,7 @@ Every success criterion and in-scope capability of the framing, with the scenari
 | K-17 | SC-47, SC-50 | |
 | K-18 | SC-48 | |
 | K-19 | SC-46 | |
-| IN-01 | SC-13 | SC-13 checks the whole mechanism loaded; every scenario uses it |
+| IN-01 | SC-13, SC-52 | SC-13 checks the whole mechanism loaded, SC-52 that items stay in moving trays; every scenario uses it |
 | IN-02 | SC-01, SC-02, SC-03, SC-04, SC-05, SC-36 |  |
 | IN-03 | SC-06, SC-14, SC-51 |  |
 | IN-04 | SC-15 |  |

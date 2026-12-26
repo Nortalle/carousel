@@ -7,25 +7,28 @@
 // the bottom place: depth to the right, width upwards; each band is a
 // width layer, with the parts in it drawn at their depth.
 //
-// Traces to: SC-08 (closing gaps), SC-11 (usable volume, K-02); F1, F2 of
+// Traces to: SC-08 (closing gaps), SC-11 (usable volume, K-02, checked); F1, F2 of
 // docs/02-design/mechanism.md; ADR-0020, ADR-0023, ADR-0025, ADR-0026,
-// ADR-0027, ADR-0028 (transfer supports: top lug rail, runner layer); K-05; Q-04,
+// ADR-0027, ADR-0028 (transfer supports: top lug rail, runner layer),
+// ADR-0029 (framing strip of 84 mm, K-02 at 24 %); K-05; Q-04,
 // Q-09; R-01, R-22. Sources: S-74, S-76 (drive widths), S-78 to S-80 (chain parts).
 //
 // Estimates used (see cad/lib/parameters.scad): shaft plate, width
 // clearance, pin bearing, guide, bracket and shaft sizes, pulley flanges,
 // lug positions of A2, top lug rail width (rail_width), runner layer width
-// (runner_width), lug reach (lug_reach, checked against the stack).
+// (runner_width), lug reach (lug_reach, checked against the stack),
+// reference inner depth (reference_inner_depth, the base of K-02).
 //
 // Render:
 //   openscad --hardwarnings -o build/side-strip-plan-2d.png --projection=o \
-//     --camera=0,0,0,0,0,0,2000 --viewall --autocenter --imgsize=1200,900 \
+//     --camera=0,0,0,0,0,0,2000 --viewall --autocenter --imgsize=2400,1600 \
 //     --colorscheme=Tomorrow cad/assemblies/side-strip-plan-2d.scad
 // Checks only: openscad --hardwarnings -o build/side-strip-plan-2d.echo cad/assemblies/side-strip-plan-2d.scad
 // OpenSCAD exits 0 on a failed assert: look for "ERROR:" in the output.
 // Breaking runs: -D 'a2_lug_rise=15' (A2 lugs hit the other loop's pins),
 // -D 'a2_lug_front_x=90' (A2 loops overlap in the side view),
-// -D 'a2_lug_rise=30' (the upper lug leaves the range of the top transfer loop).
+// -D 'a2_lug_rise=30' (the upper lug leaves the range of the top transfer loop),
+// -D 'k02_target=0.25' (K-02), -D 'strip_framing=80' (ADR-0029 strip).
 
 include <../lib/kinematics.scad>   // includes parameters.scad
 
@@ -140,21 +143,31 @@ a2_back_loop_back = back_column_x + a2_lug_back_x + 2 * sprocket_radius + chain_
 assert(a2_front_loop_front >= usable_front_x && a2_back_loop_back <= usable_back_x, "A2: a loop leaves the usable depth");
 echo("CHECK", "A2: loops within the usable depth", [a2_front_loop_front - usable_front_x, usable_back_x - a2_back_loop_back], ">=", 0, "ok");
 
-// Volume: inner tray width times item height, against the framing (474 mm
-// trays, item height without the drive in the strips).
-framing_tray_width = inner_width - 2 * (strip_framing + gap);
-item_height_free = item_height + carrier_allowance;
-function relative_volume(w, h) = (w - 2 * tray_wall) * h / ((framing_tray_width - 2 * tray_wall) * item_height);
+// Volume (K-02, SC-11): the inner volumes of all trays up to the item
+// height, against the reference cabinet's inner volume (framing: inner
+// width x usable inner depth x usable height, about 0.201 m3).
+// The base is fixed (ADR-0029): it does not follow the usable depth.
+// Items count at full height because side-view-2d.scad checks that they
+// lift over the front wall at the front top place (SC-07).
+reference_volume = inner_width * reference_inner_depth * usable_height;
+function usable_ratio(w) = tray_count * (w - 2 * tray_wall) * (tray_depth - 2 * tray_wall) * item_height / reference_volume;
 for (o = ["A", "A2"]) for (cd = [0 : len(drive_widths) - 1]) for (td = [0 : len(drive_widths) - 1])
   let (n = strip_needed(o) - column_w - transfer_w + drive_widths[cd][1] + drive_widths[td][1],
        w = inner_width - 2 * (n + gap))
   echo("INFO", str("option ", o, ", columns ", drive_widths[cd][0], ", transfers ", drive_widths[td][0]),
-       "strip", n, "tray width", w, "volume vs framing", relative_volume(w, item_height_free), "with items of", item_height_free,
-       "mm,", relative_volume(w, item_height), "with items of", item_height, "mm");
+       "strip", n, "tray width", w, "usable volume", usable_ratio(w), "of the reference cabinet, with items of", item_height, "mm");
+// K-02 on the tray of the wider of the needed strip and the framing strip.
+a2_volume = usable_ratio(inner_width - 2 * (max(strip_needed("A2"), strip_framing) + gap));
+assert(a2_volume >= k02_target, str("K-02: option A2 stores ", a2_volume, " of the reference cabinet, under ", k02_target));
+echo("CHECK", "usable volume of option A2 in the reference cabinet (K-02, SC-11)", a2_volume, ">=", k02_target, "ok");
+echo("INFO", "against the usable depth of the design (", usable_depth, "mm) instead of the fixed base, A2 stores",
+     a2_volume * reference_inner_depth / usable_depth, "; K-02 is defined on the fixed base");
+assert(strip_needed("A2") <= strip_framing, str("ADR-0029: option A2 needs a strip of ", strip_needed("A2"), " mm, over the framing's ", strip_framing));
+echo("CHECK", "option A2 fits the framing's side strip (ADR-0029)", strip_needed("A2"), "<=", strip_framing, "ok");
 for (o = ["A", "A2"]) {
   over = strip_needed(o) - strip_framing;
   echo("INFO", str("option ", o, " needs a strip of"), strip_needed(o), "mm against", strip_framing, ": tray width", tray_width(o),
-       over > 0 ? "(the framing strip is too narrow)" : "");
+       over > 0 ? "(over the framing strip)" : "");
 }
 echo("INFO", "pins reach", width_clearance + pin_bearing, "mm beyond the chain, on fablab brackets bolted each to one K2 attachment",
      "(one on every outer link, S-78; ADR-0027)");
