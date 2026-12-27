@@ -25,7 +25,7 @@ Every figure is an estimate for the reference cabinet
 | Item height per tray | 123 mm (123.05) | tray height 133.05 mm (684 − 2 × 25 − 3 × 165.1 − 5.65 mm kept for the tilt of a top transfer, [ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md), with the tray's roll since [ADR-0034](../decisions/0034-fit-the-trays-with-a-steel-top-frame-and-confirm-their-roll-with-a-hang-test.md); the 1.4 mm the chain pitch adds over 164.75 mm comes off the trays, and the gaps between stacked trays grow to 32.05 mm) − 9 mm tray floor − 1 mm mat ([ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md)); no room left for carriers, since the drive sits in the side strips ([D-16](../00-framing/scope.md#decisions)); was 96 mm with T-19's 30 mm per place |
 | Worst imbalance in one step | 294 N | 3 trays × 10 kg design load ([K-04](../00-framing/README.md#success-criteria)) × 9.81 m/s², one column loaded and the other empty ([SC-05](../01-scenarios/README.md#scenarios), [R-24](../00-framing/risks.md#register)); tray weights cancel |
 | Work in the worst step | 49 J | 294 N × 0.165 m; it sets the gear ratio. Over three consecutive steps the worst load pattern lifts 81 J in total (all 64 patterns of 6 trays, review of this document) |
-| Work at the handle per turn | 15.7 J | 20 N ([K-03](../00-framing/README.md#success-criteria)) × 2π × 125 mm crank radius ([ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md); was 10 J with an 80 mm estimate, the figure the sequencing table below uses) |
+| Work at the handle per turn | 15.7 J | 20 N ([K-03](../00-framing/README.md#success-criteria)) × 2π × 125 mm crank radius ([ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md); 17.0 J with the 135 mm of [ADR-0039](../decisions/0039-drive-each-side-with-its-own-worm-linked-behind-the-trays.md); was 10 J with an 80 mm estimate, the figure the sequencing table below uses) |
 | Height left for carriers, turnarounds and transfer loops | 0 mm | was 4 × 30 mm per place in T-19; the side-view model fits the turnarounds and transfer loops in the 25 mm gaps and the side strips, so this room returned to the items ([D-16](../00-framing/scope.md#decisions)) |
 
 ## Functions
@@ -107,9 +107,10 @@ Relaxing K-01 or lowering K-04 changes the framing and goes through
 
 Set by [ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md) and checked by `cad/assemblies/drive-train-2d.scad`
 on every render. The farthest tray is 3 cycles from the front turning the
-shorter way (the model follows the cycle). The drive: the handle, a 125 mm
-crank, on the shaft of a 1:15 single-start worm of module 2 whose wheel sits
-on a column sprocket shaft (one shaft turn a step); a 1:2 chain stage to
+shorter way (the model follows the cycle). The drive: the handle, a 135 mm
+crank, chained to the shafts of two 1:15 single-start worms of module 2,
+one per side, whose wheels drive the column loops (one sprocket turn a
+step; [ADR-0039](../decisions/0039-drive-each-side-with-its-own-worm-linked-behind-the-trays.md), [drive-layout.md](drive-layout.md)); a 1:2 stage to
 the transfer shafts (two shaft turns a stroke; 1:1.5 in ADR-0030, changed by
 [ADR-0033](../decisions/0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md)). Each motion is sized to at
 most 85 % of K-03, 17 N, at the estimated values. At one turn of the handle
@@ -117,8 +118,8 @@ a second; estimates:
 
 | Part | Time | Inputs |
 | --- | --- | --- |
-| Column steps | 45 s | 3 steps × 15 turns; worst step 16.7 N at the handle: 9.04 N·m on the wheel (294 N imbalance plus 3 % chain losses at the 26.5 mm sprocket radius, three stages at 0.93), worm starting at 0.30 (4.57° lead, flank friction 0.18), handle side 0.95 |
-| Transfers | 12 s | 3 strokes × 4 turns; 12.5 N at the handle: 2.67 N·m on the 10-tooth shafts with the load at the tray front and the top tray moving backwards (3 kg tray, friction 0.15 on the greased top lug rail and 0.18 on UHMW-PE), chain stage 0.85 |
+| Column steps | 45 s | 3 steps × 15 turns; worst step 16.8 N at the handle: 9.24 N·m on the wheel (294 N imbalance plus 3 % chain losses at the 26.5 mm sprocket radius, the proposed link chain and three couplers at 0.913), worm starting at 0.30 (4.57° lead, flank friction 0.18), handle side 0.95 × 0.97 × 0.97 (handle chain, cross chain), 135 mm crank |
+| Transfers | 12 s | 3 strokes × 4 turns; 13.2 N at the handle: 2.71 N·m on the 10-tooth shafts with the load at the tray front and the top tray moving backwards (3.4 kg tray, friction 0.15 on the greased top lug rail and 0.18 on UHMW-PE), stages 0.76 (handle chain, screw gears, cross chain) |
 | Lever actions | 7.2 s | 6 actions at about 1.2 s (the lever moves before each motion in the worst case) |
 | **Total** | **64.2 s** | K-01: 70 s ([D-17](../00-framing/scope.md#decisions)) |
 
@@ -376,16 +377,22 @@ guards do not fit in the strip.
 
 1. The framing changes (strip width, tray width, item height, K-02, K-01) are
    set by [D-16](../00-framing/scope.md#decisions) and [D-17](../00-framing/scope.md#decisions), open to challenge.
-2. Place the drive in the models: the worm set (a commercial-grade module 2
-   set with a second supplier, or the HPC set of [S-82](../00-framing/risks.md#sources)), the 1:2
-   transfer stage to both transfer shafts, the selector and its interlock,
-   and the crank's 250 mm sweep, clear of the open flap
-   ([ADR-0024](../decisions/0024-open-the-top-place-with-a-transparent-drop-down-flap.md)), with the handle lock ([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md)) and within
+2. Place the drive in the models. Part 1, the column drive, is in
+   [drive-layout.md](drive-layout.md) and [ADR-0039](../decisions/0039-drive-each-side-with-its-own-worm-linked-behind-the-trays.md): one worm per side, the sides
+   linked by a chain behind the back trays, a 135 mm crank (provisional).
+   Next, a coupler study: how the worm wheel turns the four loops of its
+   side (couplers between facing strands, proposed, with open points).
+   Part 2: the worm set (a commercial-grade
+   module 2 set with a second supplier, or the HPC set of [S-82](../00-framing/risks.md#sources)), the
+   1:2 transfer stage to both transfer shafts (proposed in drive-layout.md,
+   F4), the selector's two clutches and its interlock, and the crank's
+   270 mm sweep, its overhang into the next cabinet and its clearance from
+   the open flap ([ADR-0024](../decisions/0024-open-the-top-place-with-a-transparent-drop-down-flap.md)), with the handle lock ([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md)) and within
    [K-16](../00-framing/README.md#success-criteria).
 3. How a tray is held, cleaned and kept from tipping: [tray-support.md](tray-support.md),
    [ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md) (accepted: the tray stays in the unit, a mat comes out to clean it).
 4. Parts (`P-xx`), bought items (`H-xx`) and the bill of materials: slice 1
    (lugs, side frames, frame brackets, top lug rail, runner rail, rail
    brackets, the mat) is in [parts.md](parts.md) ([ADR-0031](../decisions/0031-make-the-lugs-and-side-frames-from-stock-steel-angle-and-plywood.md), [ADR-0033](../decisions/0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md)); next, the standoffs and the shaft
-   plate, the lip and its hangers (with the lip play of [R-31](../00-framing/risks.md#register)), the pin
+   plate (with the drive's tracks of ADR-0039), the lip and its hangers (with the lip play of [R-31](../00-framing/risks.md#register)), the pin
    brackets and the guard sheets.

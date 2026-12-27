@@ -117,3 +117,5 @@ Each check except the cycles has a run that must break it, listed in the file he
 ## More information
 
 Reviews: [02-openscad-modeling-drive-train](../reviews/02-openscad-modeling-drive-train.md) and [02-architecture-and-adr-0030](../reviews/02-architecture-and-adr-0030.md), with the producer's corrections. Not yet modelled: the handle's height for K-16.
+
+Amended by [ADR-0039](0039-drive-each-side-with-its-own-worm-linked-behind-the-trays.md) (2026-12-27): the layout replaces the spur pair and the cross shaft with one worm per side and a chain across behind the trays. With its stages and those proposed for the column line, the column step would need 18.18 N at 125 mm, so the crank becomes 135 mm, provisionally: 16.84 N for a column step, 13.22 N for the transfers, K-01 unchanged at 64.2 s.

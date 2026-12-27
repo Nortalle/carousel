@@ -4,14 +4,18 @@
 // and the time to bring any tray to the front (K-01). A 2D diagram of the
 // chain of parts and a bar of the time budget; checks run on every render
 // and print CHECK / INFO lines; a failed check stops with ERROR.
-// Assumptions: the handle sits on the worm shaft; the worm wheel sits on a
-// column sprocket shaft, so one wheel turn is one step; the transfer
-// shafts run through their own chain stage, not through the worm.
+// Assumptions: one worm per side, the two linked by a chain behind the
+// back trays (ADR-0039); the handle reaches the worm shafts through a
+// chain, and the far side's worm may carry nearly all the load; each wheel
+// turns its side's loops through the column line proposed in
+// docs/02-design/drive-layout.md (a link chain and couplers, C1 with the
+// column sprockets' teeth), so one wheel turn is one step; the transfer
+// shafts run through their own stages (a proposal), not through the worm.
 //
 // Traces to: SC-03, SC-04, SC-05, SC-06; F3, F4 of
 // docs/02-design/mechanism.md; ADR-0020, ADR-0021, ADR-0022, ADR-0025,
-// ADR-0027, ADR-0028, ADR-0030; D-13, D-17; K-01, K-03, K-18; R-03, R-24,
-// R-27, R-28, R-30; S-72 (worm efficiency), S-82 (worm set).
+// ADR-0027, ADR-0028, ADR-0030, ADR-0039; D-13, D-17; K-01, K-03, K-18; R-03,
+// R-24, R-27, R-28, R-30, R-37; S-72 (worm efficiency), S-82 (worm set).
 //
 // Estimates used (see cad/lib/parameters.scad): handle speed, handle-side,
 // column-drive and transfer efficiencies, the worm's starting friction,
@@ -166,8 +170,8 @@ module diagram() {
   box(x[2], row_column, w[2], str("Worm 1:", worm_ratio, ", module ", worm_module),
       str("lead ", fmt(worm_lead, 2), " deg, eta ", fmt(worm_efficiency_start, 2), " to ", fmt(worm_efficiency_run, 2),
           "; ", fmt(column_torque / 1000, 2), " N m on the wheel"), colour_column_path);
-  box(x[2], row_transfer, w[2], str("Chain 1:", transfer_ratio),
-      str("eta ", transfer_efficiency, "; ", fmt(transfer_torque / 1000, 2), " N m on the shafts"), colour_transfer_path);
+  box(x[2], row_transfer, w[2], str("Transfer stage 1:", transfer_ratio),
+      str("eta ", fmt(transfer_efficiency, 2), "; ", fmt(transfer_torque / 1000, 2), " N m on the shafts"), colour_transfer_path);
   box(x[3], row_column, w[3], str("Column shafts, ", sprocket_teeth, "-tooth"),
       str(column_turns, " turns a step, peak ", fmt(column_force), " N at the handle"), colour_column_path);
   box(x[3], row_transfer, w[3], str("Transfer shafts, ", transfer_sprocket_teeth, "-tooth"),

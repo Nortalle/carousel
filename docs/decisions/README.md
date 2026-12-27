@@ -50,6 +50,7 @@ Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
 | [0036](0036-join-the-tray-box-with-wood-screws-into-the-plywood-edges.md) | Join the tray box with wood screws into the plywood edges | accepted |
 | [0037](0037-join-the-top-frames-corners-with-plates-and-preloaded-screws.md) | Join the top frame's corners with plates and preloaded screws | accepted |
 | [0038](0038-run-the-study-scripts-in-python-with-numpy-and-scipy-from-the-devcontainer.md) | Run the study scripts in Python with numpy and scipy from the devcontainer | accepted |
+| [0039](0039-drive-each-side-with-its-own-worm-linked-behind-the-trays.md) | Drive each side with its own worm, the sides linked behind the trays | accepted |
 
 ## Provisional choices
 
