@@ -9,8 +9,9 @@ traced to the [scenarios](../01-scenarios/README.md).
 | [mechanism.md](mechanism.md) | Functions F1 to F6, their options, decisions and the side-view model results | Functions decided |
 | [side-view-2d.scad](../../cad/assemblies/side-view-2d.scad) | 2D kinematic model, side view, with its checks | Done: two lugs per side, transfer supports |
 | [side-strip-plan-2d.scad](../../cad/assemblies/side-strip-plan-2d.scad) | Plan view of the side strips: width layers of options A and A2 | Done; A2 chosen |
-| [tray-support.md](tray-support.md) | Study: tray cleaning, tipping and the lug root, with options | Cleaning decided in ADR-0032 (D-18); tipping and the lug root for the parts slice |
-| [parts.md](parts.md) | Parts (`P-xx`), bought items (`H-xx`), their models and the bill of materials | Slice 1: lugs and side frames (ADR-0031, proposed until the stiffness study), transfer rails (ADR-0033, accepted), the mat |
+| [tray-support.md](tray-support.md) | Study: tray cleaning, tipping and the lug root, with options | Cleaning decided in ADR-0032 (D-18); tipping and the lug root settled by the stiffness study |
+| [top-transfer-stiffness.md](top-transfer-stiffness.md) | Study: the tray's roll, the trays' top frame, the flat-bar standoff, tipping at places 1 and 2, the hang test | Decided in ADR-0034 and ADR-0035 |
+| [parts.md](parts.md) | Parts (`P-xx`), bought items (`H-xx`), their models and the bill of materials | Slice 1: lugs and side frames (ADR-0031, accepted), transfer rails (ADR-0033, accepted), the mat |
 | [drive-train-2d.scad](../../cad/assemblies/drive-train-2d.scad) | Drive ratios, handle forces and the time budget, with their checks | Done |
 
 ## Decided
@@ -21,6 +22,7 @@ traced to the [scenarios](../01-scenarios/README.md).
 - F3 sequencing: selector lever ([ADR-0021](../decisions/0021-sequence-the-motions-with-a-selector-lever.md))
 - F4 holding: self-locking worm gear ([ADR-0022](../decisions/0022-hold-the-column-load-with-a-self-locking-worm-gear.md)); drive ratios (1:15 worm, 125 mm crank; transfers 1:1.5, now 1:2 by [ADR-0033](../decisions/0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md)) and K-01 at 70 s ([ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md), [D-17](../00-framing/scope.md#decisions)); forces and time checked in `drive-train-2d.scad`
 - F5 front: fixed, with a transparent drop-down flap at the top place ([ADR-0024](../decisions/0024-open-the-top-place-with-a-transparent-drop-down-flap.md)); reach of R-25 settled by [D-15](../00-framing/scope.md#decisions)
+- Trays: a steel top frame of flat bar 20 × 4 mm, their roll budgeted at 0.7e6 N·mm/rad per lug root and measured by a hang test on the mock-up of Step 2 ([ADR-0034](../decisions/0034-fit-the-trays-with-a-steel-top-frame-and-confirm-their-roll-with-a-hang-test.md)); no tipping restraint at places 1 and 2 ([ADR-0035](../decisions/0035-leave-places-1-and-2-without-a-tipping-restraint.md))
 - F6 guarding: fixed guards and a handle lock while the cabinet is open ([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md))
 
 ## Open choices
@@ -29,7 +31,7 @@ None for the functions. The framing figures that the side strips change
 (strip, tray width, item height, K-02) are set by [D-16](../00-framing/scope.md#decisions), K-01 by
 [D-17](../00-framing/scope.md#decisions); still open: the other values of [Q-04](../00-framing/scope.md#open-questions).
 
-Each tray stays in the unit and only its mat comes out to clean it ([D-18](../00-framing/scope.md#decisions), [ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md)); tipping and the lug root are open, for the study of the top transfer's stiffness ([tray-support.md](tray-support.md)). Parts (`P-xx`) and bought items (`H-xx`) come slice by slice in
+Each tray stays in the unit and only its mat comes out to clean it ([D-18](../00-framing/scope.md#decisions), [ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md)); tipping and the lug root are settled by the study of the top transfer's stiffness ([top-transfer-stiffness.md](top-transfer-stiffness.md)). Parts (`P-xx`) and bought items (`H-xx`) come slice by slice in
 [parts.md](parts.md): slice 1 has its lugs and side frames in
-[ADR-0031](../decisions/0031-make-the-lugs-and-side-frames-from-stock-steel-angle-and-plywood.md) (proposed until that study) and its transfer rails in
+[ADR-0031](../decisions/0031-make-the-lugs-and-side-frames-from-stock-steel-angle-and-plywood.md) (accepted) and its transfer rails in
 [ADR-0033](../decisions/0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md) (accepted).

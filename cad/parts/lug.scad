@@ -22,15 +22,18 @@
 //
 // Traces to: P-01; SC-01, SC-05, SC-09, SC-12, SC-13, SC-27, SC-40; F1, F2
 // of docs/02-design/mechanism.md; ADR-0026, ADR-0028, ADR-0030, ADR-0031,
-// ADR-0032; K-04, K-08; R-01, R-12.
+// ADR-0032, ADR-0034; K-04, K-08; R-01, R-12, R-36.
 //
 // Estimates used (see cad/lib/parameters.scad): load factor, yield margin,
 // plywood bearing, sag share, screw places, bearing band, slot play and
 // chamfer, the screw's use of its proof stress, the loads and their inputs.
 //
-// Open (docs/02-design/tray-support.md, section 3): the tray wall's own
-// bending out of its plane under the lug's root couple is not in the sag
-// check; it is reported as an INFO estimate until the corner test.
+// The tray's roll (the side wall bending out of its plane and the floor
+// across the tray under the lug's root moment) is not in the sag check: it
+// is a design stiffness of the whole tray (ADR-0034), carried into the side
+// view's plays and tilt, and confirmed by the hang test of
+// docs/02-design/top-transfer-stiffness.md. This model reports the
+// estimates behind it.
 //
 // Breaking runs (each must stop with ERROR):
 //   -D 'load_factor=8'       (bending stress over the allowed)
@@ -142,10 +145,6 @@ sag_bend = lug_bend(loads_back, u_rail);
 sag_leg = lug_turn(loads_back) * u_rail;
 sag_root = lug_root_give(loads_back) * u_rail;
 sag_total = sag_bend + sag_leg + sag_root;
-// Open: the tray wall bending out of its plane under the root couple, a
-// strip of wall as a cantilever from the floor (an estimate, not a bound;
-// tray-support.md, section 3).
-sag_wall_estimate = lug_wall_estimate(loads_back, u_rail);
 // The rail load alone, as the earlier figures took it, for comparison.
 moment_rail_alone = transfer_rail_side * u_rail;
 leg_floor_gap = min([for (lg = lugs) lg[1] + lug_angle_thickness - lug_angle_short]) - tray_wall;
@@ -182,14 +181,18 @@ if (run_checks) {
        fillet_diagonal, ">=", 0, fillet_proud, "<=", [lug_slot_relief, lug_slot_play], "ok");
 
   // The steel and the wall's give under the band must keep within the
-  // lug's share. The wall's bending out of its plane is the open question
-  // of tray-support.md, section 3: reported, not checked, until the corner
-  // test.
+  // lug's share. The tray's roll is the design stiffness of ADR-0034,
+  // reported below and counted in the side view.
   assert(sag_total <= sag_share_lug, str("the lug sags ", sag_total, " mm at the rail, over its share ", sag_share_lug));
   echo("CHECK", "back lug sag at the rail contact, rail and frame loads together: cantilever, short leg turning, wall's give under the band, within its share of the support sag (ADR-0028)",
        [sag_bend, sag_leg, sag_root], sag_total, "<=", sag_share_lug, "mm ok");
-  echo("INFO", "OPEN (tray-support.md section 3): the wall's bending out of its plane would add about", sag_wall_estimate,
-       "mm (estimate) under the root moment of", root_moment, "N mm (the rail load alone would give", moment_rail_alone, "N mm)");
+  // The bare box at the front lug, at rest: the wall strip, the floor under
+  // both lugs of the side, and the contents' own turn of the floor's edge.
+  bare_turn = lug_rest_load * u_pin / roll_wall_estimates[0] + tray_weight / 2 * u_pin / roll_floor_estimate + roll_contents_turn;
+  echo("INFO", "tray roll (ADR-0034): design stiffness", tray_roll_stiffness, "N mm/rad per lug root, the tray with its top frame; bare-box estimates: side wall as a strip from the floor",
+       roll_wall_estimates, "(front, back lug), floor across the tray", roll_floor_estimate, "per side, the contents turning the floor's edge", roll_contents_turn,
+       "rad, so the bare box about", lug_rest_load * u_pin / bare_turn, "at the front lug; at the top transfer the back lug's root moment is", root_moment,
+       "N mm (the rail load alone would give", moment_rail_alone, "N mm), at rest the front lug's up to", lug_rest_load * u_pin, "N mm");
   assert(bearing_stress <= plywood_bearing && head_stress <= plywood_bearing && screw_bearing_stress <= plywood_bearing,
          str("the lug bears too hard on the tray wall: band ", bearing_stress, ", near screw head ", head_stress, ", screws ", screw_bearing_stress, " N/mm2"));
   echo("CHECK", "short leg band, near screw head and screws bearing on the tray wall, with the load factor (H-05)",

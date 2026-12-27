@@ -66,8 +66,8 @@ pin_level_band = 1;          // a pin within this of the support error limit cou
 // edge) belong to a side frame per tray side, a plate held on the lugs in
 // one width layer outboard of the guard sheet, with the runner rail and
 // the lip (ADR-0031), so only the lugs pass the guard slots. Sliding faces
-// (ADR-0033): the back lug on the bare steel top lug rail, both greased
-// with the chain's food-grade lubricant; the runner on a UHMW-PE runner rail.
+// (ADR-0033): the back lug on the bare steel top lug rail, its top face
+// greased with an NSF H1 grease (H-11); the runner on a UHMW-PE runner rail.
 rail_bar = 6;                // ADR-0033: top lug rail (P-03), bright steel square bar 6 mm (H-02, S-84)
 rail_thickness = rail_bar;   // lug rail height under the lug
 rail_width = rail_bar;       // lug rail width layer (plan view)
@@ -77,8 +77,8 @@ side_frame_thickness = 6.5;  // ADR-0031: side frame (P-05), birch plywood 6.5 m
 frame_bracket_thickness = 3; // ADR-0031: frame bracket (P-02), steel angle L 20 x 20 x 3 (H-03)
 runner_width = side_frame_thickness + frame_bracket_thickness;  // runner layer (side frame with its brackets, runner rail, lip), plan view
 runner_thickness = 6;        // estimate: runner along the tray bottom edge and tab along the side wall top
-runner_rail_drop = 1.2;      // estimate: runner rail top below the tray's resting height, more than the pin error, the frame's fit play, the lugs' sag at rest and the strip's growth, so pins carry at rest
-hold_down_gap = 1.05;        // estimate: play between the tab and the lip, more than the pin error and the frame's fit play
+runner_rail_drop = 2.0;      // estimate: runner rail top below the tray's resting height, more than the pin error, the frame's fit play, the lugs' sag at rest, the tray's roll at rest and the strip's growth, so pins carry at rest (was 1.2, ADR-0034; re-tuned from the hang test)
+hold_down_gap = 1.26;        // estimate: play between the tab and the lip, more than the pin error, the frame's fit play and the tab's rise from the tray's roll at rest (was 1.05, ADR-0034; re-tuned from the hang test)
 hold_down_height = 8;        // estimate: lip, within the top gap
 hold_down_margin_min = 0.25; // estimate: play left over the worst pin height error, so a rising tab cannot jam
 frame_edge_min = 6;          // ADR-0031: least plywood around a side frame window
@@ -90,11 +90,11 @@ post_height = 10;            // estimate: height of the post under the top lug r
 // and lip_force_max below, ADR-0030). Each 0.1 mm at the
 // back lug adds about 0.39 mm to the front drop of the tilted tray, each
 // 0.1 mm at the tab or the lip about 0.29 mm.
-top_support_sag = 0.15;      // estimate: sag of the back lug's support path (rail, standoffs, lug) under the rail load
+top_support_sag = 0.22;      // estimate: sag of the back lug's support path (rail, standoffs, lug) under the rail load (was 0.15; ADR-0034 gives the flat-bar standoff its 0.11 mm)
 tab_give = 0.15;             // estimate: give of the tab, the lip and its hangers under the lip load
 lug_reach = 80;              // estimate: lug from the tray side wall to the pins, gap included (side-strip-plan-2d.scad derives it for A2 and checks it)
 tray_support_min = 50;       // estimate: least length of runner on its rail, or of tab under its lip
-tilt_allowance = 4.1;        // estimate: height kept per place for the forward tilt of a top transfer (front drop with the support give below)
+tilt_allowance = 5.65;       // estimate: height kept per place for the forward tilt of a top transfer (front drop with the support give and the tray's roll, ADR-0034; was 4.1; re-tuned from the hang test)
 lug_lead_in = 4;             // estimate: chamfer on the lugs' leading undersides, to ride onto a pin a little low
 // Sliding (estimates, for the handle force K-03): design load per tray
 // (Q-04), tray mass, friction of the sliding faces (ADR-0033, R-30): greased
@@ -102,7 +102,7 @@ lug_lead_in = 4;             // estimate: chamfer on the lugs' leading underside
 // dry UHMW-PE where the runner slides on the runner rail and the tab under
 // the lip.
 tray_load = 10;              // kg
-tray_mass = 3;               // kg, estimate: plywood box about 1.1 (0.18 m2 of 9 mm birch), four lugs 1.3 (P-01, 0.32 each), side frames, brackets and screws 0.4, mat 0.1
+tray_mass = 3.4;             // kg, estimate: plywood box about 1.1 (0.18 m2 of 9 mm birch), four lugs 1.3 (P-01, 0.32 each), side frames, brackets and screws 0.4, mat 0.1, steel top frame 0.5 (0.78 m of flat bar 20 x 4, ADR-0034)
 slide_friction = 0.15;       // estimate: greased steel on steel, boundary lubrication (lug on the top lug rail)
 uhmw_friction = 0.18;        // estimate: plywood on dry UHMW-PE (runner on the runner rail, tab under the lip); the transfers reach the K-03 margin near 0.19 (ADR-0033)
 load_cog_front = 50;         // estimate: nearest the load's centre of gravity comes to the tray front (a row of jars against the front wall); the worst case for the top transfer
@@ -203,7 +203,7 @@ frame_bracket_root_fillet = 3.5;  // EN 10056-1, L 20 x 20 x 3: root radius
 frame_window_chamfer = 4;    // estimate: filed on the window's lower outer edge, at least the bracket's root radius, so the fillet touches nothing
 frame_screw_drop = frame_bracket_thickness + (frame_bracket_leg - frame_bracket_thickness) / 2 + 1;  // frame screws below the lug's underside: the middle of the leg's free part, 1 mm lower to clear the root fillet
 lug_slot_relief = 0.6;       // estimate: depth of a pocket routed on the wall's inner face under each slot, where the angle's root fillet stands proud of the short leg
-wall_strip_width = 100;      // estimate: width of tray wall that bends with a lug's root couple (tray-support.md, section 3)
+wall_strip_width = 100;      // estimate: width of tray wall that bends with a lug's root couple, for the roll estimates (top-transfer-stiffness.md)
 // Runner rail (P-04): a strip of 8 mm UHMW-PE sheet on edge (ADR-0033),
 // its top edge the sliding face, standing in a stopped groove routed in a
 // runner rail base (P-06), a strip of 12 mm birch plywood lying on the
@@ -399,7 +399,52 @@ function lug_root_give(loads) = abs(lug_root_moment(loads)) / lug_leg_lever / (l
 // Deflection at u, up positive, of the steel alone, and the root's give in the plywood (as a turn).
 function lug_steel_deflection(loads, u) = lug_bend(loads, u) + lug_turn(loads) * u;
 lug_rest_sag = let (l = [[lug_rest_load, lug_u_pin]]) lug_steel_deflection(l, lug_u_pin) + lug_root_give(l) * lug_u_pin;  // a lug on its pin, tray at rest
-function lug_wall_estimate(loads, u) = abs(lug_root_moment(loads)) * (lugs[1][1] - tray_wall) / (plywood_modulus * wall_strip_width * pow(tray_wall, 3) / 12) * u;
+// Tray roll (ADR-0034, docs/02-design/top-transfer-stiffness.md). The tray
+// is a box of 9 mm plywood screwed without glue. A lug's root moment turns
+// the lug about the tray's depth axis: the side wall bends out of its plane
+// and the floor bends across the tray, the contents' own sag adding to it.
+// The bare box would give about 0.35e6 N mm/rad, so the tray gets a steel
+// top frame (S5, ADR-0034), which holds the walls' tops and leaves the floor
+// out of the path. One design stiffness per lug root stands for the tray
+// with its top frame; the plays are set for it, then re-tuned from the hang
+// test of the study. Under the rest loads, held for months, plywood creeps
+// and the turn grows by plywood_creep.
+tray_roll_stiffness = 0.7e6;  // estimate: N mm per rad at a lug root, the tray with its top frame (ADR-0034); the frame is estimated at about 2e6 or more, the bare box at 0.33e6 to 0.39e6
+plywood_creep = 0.8;          // EN 1995-1-1, table 3.2: kdef of plywood in service class 1 (S-90)
+top_frame_bar = [20, 4];     // estimate: the trays' top frame, steel flat bar 20 x 4 laid on the side and back walls' top edges, the walls cut lower by its thickness (S5, ADR-0034)
+roll_lever = lug_u_pin - lug_u_groove;  // the side frame's groove, inboard of the pin
+// Estimates for the bare box, N mm per rad: the side wall as a strip
+// standing on the floor from the lug's height, the floor bending across the
+// tray under both lugs of a side, and the turn of the floor's edge under the
+// design load spread across it (rad), which adds to the lugs' (review S2).
+roll_inner_width = inner_width - 2 * (strip_framing + gap) - 2 * tray_wall;
+roll_floor_ei = plywood_modulus * tray_depth * pow(tray_wall, 3) / 12;
+roll_wall_estimates = [for (lg = lugs) plywood_modulus * wall_strip_width * pow(tray_wall, 3) / 12 / (lg[1] - tray_wall)];
+roll_floor_estimate = 2 * roll_floor_ei / roll_inner_width;
+roll_contents_turn = tray_load * gravity * pow(roll_inner_width, 2) / (24 * roll_floor_ei);
+// At rest, held: the turn of each lug [front, back], rad, the load against a wall at load_x.
+function roll_rest_turns(load_x, held = true) = [for (k = [0, 1]) tray_weight / 2 * lug_share(load_x, k) * lug_u_pin / tray_roll_stiffness * (held ? 1 + plywood_creep : 1)];
+// The side frame on its grooves comes down by roll_lever times each lug's
+// turn; at depth x from the tray front (a negative value rises):
+function roll_frame_drop(t, x) = let (d0 = roll_lever * t[0], d1 = roll_lever * t[1]) d0 + (d1 - d0) * (x - lugs[0][0]) / lug_span;
+// At the top transfer: the creep left by the rest (load at the front) and
+// the transfer's own root moments (up, rad). The back lug turns about its
+// rail contact, so its groove comes down; the side frame, held at the lip
+// at its back end, hands that to the front groove as a lever; each root
+// sits lower than its groove or rail contact by the turn times the distance.
+roll_transfer_moments = [groove_up_front * lug_u_groove, lug_root_moment([[transfer_rail_side, lug_u_rail], [-groove_down_back, lug_u_groove]])];
+roll_transfer_turns = let (r = roll_rest_turns(load_cog_front, false)) [for (k = [0, 1]) (roll_transfer_moments[k] + plywood_creep * r[k] * tray_roll_stiffness) / tray_roll_stiffness];
+roll_back_groove = (lug_u_rail - lug_u_groove) * roll_transfer_turns[1];
+roll_front_groove = roll_back_groove * (lug_span + transfer_tab_lever) / transfer_tab_lever;
+roll_root_drops = [roll_front_groove + lug_u_groove * roll_transfer_turns[0], lug_u_rail * roll_transfer_turns[1]];
+roll_front_drop = roll_root_drops[0] + (roll_root_drops[0] - roll_root_drops[1]) * lugs[0][0] / lug_span;  // the tray front comes down
+roll_front_lug_rise = roll_lever * roll_transfer_turns[0] - roll_front_groove;  // the front lug's end rises
+// The least of that rise, early in the tray's life before any creep: the
+// lead-in check counts it, since the plays are set for the stiffness the
+// hang test measures (ADR-0034).
+roll_front_lug_rise_early = (roll_lever * roll_transfer_moments[0] - (lug_u_rail - lug_u_groove) * roll_transfer_moments[1] * (lug_span + transfer_tab_lever) / transfer_tab_lever) / tray_roll_stiffness;
+// The load alone (the hang test zeroes its gauges with the empty tray hanging), at rest, rad.
+function roll_load_turns(load_x) = [for (k = [0, 1]) let (f = (lugs[1][0] - load_x) / lug_span) tray_load * gravity / 2 * (k == 0 ? f : 1 - f) * lug_u_pin / tray_roll_stiffness];
 // Column step: the worst imbalance, one column with its trays at the
 // design load and the other empty (SC-05, R-24); tray weights cancel.
 column_imbalance = (places_per_column - 1) * tray_load * gravity;

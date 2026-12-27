@@ -10,6 +10,8 @@ Decided by Claude on its own recommendation, under the maintainer's delegation o
 
 It rests on the steel lug of ADR-0031, which stays proposed until the stiffness study: if the lug's underside or its loads change, the rail models are run again.
 
+> Note (2026-12-27): [ADR-0034](0034-fit-the-trays-with-a-steel-top-frame-and-confirm-their-roll-with-a-hang-test.md) (accepted) sets the runner drop at 2.0 mm for the tray's roll at rest, so the runner rail strip is 16 mm high; ADR-0031 is accepted. The trays weigh 3.4 kg with their top frame, and the top transfer needs 108 N at the forks.
+
 ## Context and problem statement
 
 ADR-0028 carries a transferring tray on two rails per side. At the top transfer the back lug leaves its pin and slides along the top lug rail while the tab slides under the lip. At the bottom transfer the side frame's runner slides along the runner rail. ADR-0028 named "UHMW-PE strips (stock sheet)" for the sliding faces.

@@ -8,8 +8,9 @@
 // Traces to: SC-01, SC-02, SC-07, SC-08, SC-09, SC-46; F1, F2, F5, F6 of
 // docs/02-design/mechanism.md; ADR-0020, ADR-0021, ADR-0023, ADR-0024,
 // ADR-0025, ADR-0026, ADR-0027, ADR-0028, ADR-0029, ADR-0030, ADR-0031 (side
-// frame plate); D-12, D-15, D-16; K-05, K-16, K-19;
-// R-01, R-13, R-25, R-29.
+// frame plate), ADR-0033, ADR-0034 (tray roll), ADR-0035 (tipping at places
+// 1 and 2); D-12, D-14, D-15, D-16; K-05, K-16, K-19;
+// R-01, R-13, R-25, R-29, R-31, R-32, R-36.
 //
 // Estimates used (see cad/lib/parameters.scad): back allowance, plinth,
 // front thickness and clearance, worktop, chain, pin, lug, dog and
@@ -18,7 +19,8 @@
 // (rails, runners, lip, plays, tilt allowance, lead-in, load, its position
 // and friction),
 // standoffs of the top lug rail (post_width, post_height, post_flat_min),
-// stiffness requirements (top_support_sag, tab_give), lug reach,
+// stiffness requirements (top_support_sag, tab_give), the tray's roll
+// (tray_roll_stiffness, plywood_creep, tray_mass with its top frame), lug reach,
 // part clearance, front wall, hand allowance.
 // Two lugs per side and their four column loops (F1-A2, ADR-0026); pins
 // on one-attachment brackets, every other one overhanging (ADR-0027). The
@@ -36,7 +38,7 @@
 // -D 'pin_offset=8.9' (pin left on the attachment face, ADR-0027),
 // -D 'gap=20' (K-05), -D 'a2_lug_low=45' (bottom transfer loop),
 // -D 'a2_lug_rise=17' (lugs against the other loop's pins),
-// -D 'front_wall_height=20' (front access, SC-07: 19 mm is the highest wall that passes with the mat's 1 mm off the item height),
+// -D 'front_wall_height=21' (front access, SC-07: 20 mm is the highest wall that passes with items of 123.45 mm, ADR-0034),
 // -D 'hold_down_gap=0.5' (lip play under the pin error, ADR-0028),
 // -D 'tilt_allowance=1' (tilted top tray, K-05),
 // -D 'runner_thickness=3' (the side frame body between runner and tab reaches the runner rail),
@@ -47,7 +49,9 @@
 // -D 'top_support_sag=0.3' (support give over the tilt allowance, ADR-0028),
 // -D 'wall_above_slot_min=60' (a boss over a lug slot rises past the tray height, ADR-0031),
 // -D 'rail_support_min=3' (the lug's flat borne over less than asked, review N5),
-// -D 'temperature_swing=40' (the runner rail's growth eats the runner margin, ADR-0033).
+// -D 'temperature_swing=40' (the runner rail's growth eats the runner margin, ADR-0033),
+// -D 'tray_roll_stiffness=0.65e6' (the tray's roll eats the runner margin, ADR-0034),
+// -D 'plywood_creep=1.0' (the tray's creep eats the runner margin, ADR-0034).
 // The K-19 reach holds by construction: the tray depth is derived from it
 // in parameters.scad, so its check guards that derivation. So does the
 // plywood above each lug slot: the boss is built from wall_above_slot_min,
@@ -434,16 +438,22 @@ echo("CHECK", "no runner or tab enters the runner rail or the lip, both within t
 // The side frame sits on its lugs with frame_fit_play of vertical play
 // (ADR-0031), which eats into both margins. At rest the runner also comes
 // down by the lugs' sag on their pins, and the UHMW-PE strip grows with the
-// kitchen's warmth (review N2c, ADR-0033).
-runner_margin = runner_rail_drop - worst_pin_error - frame_fit_play - lug_rest_sag - runner_growth;
+// kitchen's warmth (review N2c, ADR-0033). The tray's roll under the held
+// rest load, creep included, lowers the frame and pitches it (ADR-0034):
+// its runner end comes down, and the tab's end under the lip may rise.
+roll_rest_cases = [roll_rest_turns(load_cog_front), roll_rest_turns(tray_depth - load_cog_front)];
+roll_runner_drop = max([for (t = roll_rest_cases) for (x = [0, tray_depth]) roll_frame_drop(t, x)]);
+roll_tab_rise = max(0, max([for (t = roll_rest_cases) for (x = [side_full_x, tray_depth]) -roll_frame_drop(t, x)]));
+runner_margin = runner_rail_drop - worst_pin_error - frame_fit_play - lug_rest_sag - roll_runner_drop - runner_growth;
 assert(runner_margin >= hold_down_margin_min,
-       str("ADR-0028: the runner rail drop ", runner_rail_drop, " mm leaves ", runner_margin, " mm over the pin error, the frame's play, the lugs' sag and the strip's growth: the runner would carry at rest"));
-echo("CHECK", "runner rail drop over the worst pin height error, the side frame's fit play, the lugs' sag at rest and the strip's growth, so the pins carry at rest (ADR-0028, ADR-0031, ADR-0033)",
-     [worst_pin_error, frame_fit_play, lug_rest_sag, runner_growth], runner_margin, ">=", hold_down_margin_min, "ok");
-assert(min_tab_gap - worst_pin_error - frame_fit_play >= hold_down_margin_min,
-       str("ADR-0028: the lip play ", min_tab_gap, " mm leaves only ", min_tab_gap - worst_pin_error - frame_fit_play, " mm over the pin error and the frame's play: a rising tray could jam"));
-echo("CHECK", "lip play over the worst pin height error and the side frame's fit play, so a rising tray cannot jam (ADR-0028, ADR-0031, R-01, R-31)",
-     min_tab_gap - worst_pin_error - frame_fit_play, ">=", hold_down_margin_min, "ok");
+       str("ADR-0028: the runner rail drop ", runner_rail_drop, " mm leaves ", runner_margin, " mm over the pin error, the frame's play, the lugs' sag, the tray's roll and the strip's growth: the runner would carry at rest"));
+echo("CHECK", "runner rail drop over the worst pin height error, the side frame's fit play, the lugs' sag and the tray's roll at rest, and the strip's growth, so the pins carry at rest (ADR-0028, ADR-0031, ADR-0033, ADR-0034)",
+     [worst_pin_error, frame_fit_play, lug_rest_sag, roll_runner_drop, runner_growth], runner_margin, ">=", hold_down_margin_min, "ok");
+lip_margin = min_tab_gap - worst_pin_error - frame_fit_play - roll_tab_rise;
+assert(lip_margin >= hold_down_margin_min,
+       str("ADR-0028: the lip play ", min_tab_gap, " mm leaves only ", lip_margin, " mm over the pin error, the frame's play and the tab's rise from the tray's roll: a rising tray could jam"));
+echo("CHECK", "lip play over the worst pin height error, the side frame's fit play and the tab's rise from the tray's roll at rest, so a rising tray cannot jam (ADR-0028, ADR-0031, ADR-0034, R-01, R-31)",
+     [worst_pin_error, frame_fit_play, roll_tab_rise], lip_margin, ">=", hold_down_margin_min, "ok");
 lug_layer = min([for (t = samples) for (i = occupied_slots) let (p = slot_position(i, t))
   for (r = concat([for (lg = lugs) lug_rect(i, t, lg)], [placed(tray_frame_body, p)])) min(rects_gap(r, runner_rail), rects_gap(r, hold_down))]);
 assert(lug_layer >= part_clearance - 0.01, str("ADR-0028: a lug passes ", lug_layer, " mm from the runner rail or the lip"));
@@ -454,15 +464,19 @@ echo("CHECK", "lugs and the side frame between its runner and tab clear the runn
 // the lip at the tray back: the front drops. The play under the lip and
 // the give of the tab and lip (tab_give) turn the tray about its back lug;
 // the sag of the back lug's support (top_support_sag) turns it about its
-// tab. The tray height keeps tilt_allowance for the front drop, and K-05 to
-// the tray below holds with that tray up to the worst pin error high. The
-// front lug lands on its pin as low as the drop at its depth plus the pin
-// error, which the lug lead-in takes.
+// tab. The tray's roll (ADR-0034), the creep of the rest included, lowers
+// the tray front further. The tray height keeps tilt_allowance for the
+// front drop, and K-05 to the tray below holds with that tray up to the
+// worst pin error high. The front lug lands on its pin as low as the drop
+// at its depth plus the pin error, which the lug lead-in takes; the roll
+// raises the front lug's end, and the check counts the least of that rise,
+// before creep (roll_front_lug_rise_early): the plays are set for the
+// stiffness the hang test measures (ADR-0034).
 tilt_arm = tray_depth - lugs[1][0];
 function tilt_drop(x) = (hold_down_gap + tab_give) * (lugs[1][0] - x) / tilt_arm + top_support_sag * (tray_depth - x) / tilt_arm;
 tilt = atan((hold_down_gap + tab_give + top_support_sag) / tilt_arm);
-front_drop = tilt_drop(0);
-front_lug_low = tilt_drop(lugs[0][0]) + worst_pin_error;
+front_drop = tilt_drop(0) + roll_front_drop;
+front_lug_low = tilt_drop(lugs[0][0]) + worst_pin_error - roll_front_lug_rise_early;
 bottom_lug_low = runner_rail_drop + worst_pin_error;   // bottom transfer: the tray settles on the runner rail
 tilted_gap = min_tray_gap - front_drop - worst_pin_error;
 assert(front_drop <= tilt_allowance + 0.01, str("ADR-0028: the tilted top tray drops ", front_drop, " mm at its front, over the ", tilt_allowance, " mm tilt allowance"));
@@ -472,8 +486,30 @@ echo("CHECK", "tilted top tray, support give included: front drop within the til
 assert(max(front_lug_low, bottom_lug_low) <= lug_lead_in + 0.01,
        str("ADR-0028: a lug arrives ", max(front_lug_low, bottom_lug_low), " mm low at its pin, over the ", lug_lead_in, " mm lead-in"));
 echo("CHECK", "a lug arriving low at its pin stays within the lug lead-in (ADR-0028)", [front_lug_low, bottom_lug_low], "<=", lug_lead_in, "ok");
-echo("INFO", "top transfer tilt", tilt, "degrees (lip play", hold_down_gap, "mm, tab give", tab_give, "mm, support sag", top_support_sag, "mm, over", tilt_arm,
-     "mm); stiffness requirements for part design and the mock-up");
+echo("INFO", "top transfer tilt", tilt, "degrees about the back lug (lip play", hold_down_gap, "mm, tab give", tab_give, "mm, support sag", top_support_sag, "mm, over", tilt_arm,
+     "mm), front drop with the tray's roll", front_drop, "mm, about", atan(front_drop / tray_depth), "degrees over the tray depth; stiffness requirements for part design and the mock-up");
+// The tray's roll (ADR-0034) and what the hang test should read with the
+// design stiffness (docs/02-design/top-transfer-stiffness.md, section 7).
+// Its gauges are zeroed with the empty tray hanging, so they read the load
+// alone, centred load_cog_front from the tray's front face. Step 6 emulates
+// the top transfer from the empty tray at rest on its four bars: the extra
+// front drop and the front lug's rise, before creep.
+hang_turns = roll_load_turns(load_cog_front);
+hang_empty = [for (k = [0, 1]) tray_mass * gravity / 2 * lug_share(0, k) * lug_u_pin / tray_roll_stiffness];  // lug_share with no load is the tray's own
+hang_transfer = [for (k = [0, 1]) roll_transfer_moments[k] / tray_roll_stiffness - hang_empty[k]];
+hang_back_groove = (lug_u_rail - lug_u_groove) * roll_transfer_moments[1] / tray_roll_stiffness;
+hang_front_root = hang_back_groove * (lug_span + transfer_tab_lever) / transfer_tab_lever + lug_u_groove * roll_transfer_moments[0] / tray_roll_stiffness - lug_u_pin * hang_empty[0];
+hang_back_root = lug_u_rail * roll_transfer_moments[1] / tray_roll_stiffness - lug_u_pin * hang_empty[1];
+hang_front_drop = hang_front_root + (hang_front_root - hang_back_root) * lugs[0][0] / lug_span;
+echo("INFO", "tray roll at", tray_roll_stiffness, "N mm/rad per lug root (creep", plywood_creep, "): at rest the runner end comes down", roll_runner_drop,
+     "mm and the tab's end under the lip rises", roll_tab_rise, "mm; at the top transfer the tray front comes down", roll_front_drop,
+     "mm more and the front lug's end rises", roll_front_lug_rise, "mm (", roll_front_lug_rise_early, "mm before creep; lug turns", roll_transfer_turns, "rad)");
+echo("INFO", "hang test, the", tray_load, "kg load alone centred", load_cog_front, "mm from the tray's front face, read at once: front lug turns", hang_turns[0], "rad (root moment",
+     hang_turns[0] * tray_roll_stiffness, "N mm), back lug", hang_turns[1], "rad; the side frame comes down", roll_lever * hang_turns[0], "mm at its front window and",
+     roll_frame_drop(hang_turns, 0), "mm at its front end, and its back end rises", -roll_frame_drop(hang_turns, tray_depth), "mm; once crept, times", 1 + plywood_creep,
+     "; step 6, from the empty tray at rest: the tray front comes down", hang_front_drop, "mm more from the roll, the lugs turn", hang_transfer, "rad");
+echo("INFO", "bottom gap: a tray at a bottom place may rest", roll_runner_drop, "mm low from its roll and drops", runner_rail_drop + worst_pin_error,
+     "mm onto the runner rail at the bottom transfer, under the nominal 25 mm to the carcass; the bottom places lie behind the fixed front (D-14), so that gap is not one a finger reaches (K-05)");
 
 // Sliding forces (estimates, R-03): bottom, the tray on its runner; top,
 // the back lug on its rail and the tab under the lip, with the load at the
@@ -489,6 +525,19 @@ echo("INFO", "each back lug carries up to", rail_force_max / 2, "N on its", lug_
 // tips off its pins; reported, not asserted, since the lip and the runner
 // rail stop it at the places a hand reaches (tray-support.md section 2).
 echo("INFO", "tipping (R-32): front lug's share with the load at the front wall", lug_share(0, 0), "; back lug's share with the load at the back wall", lug_share(tray_depth, 1), "; shares outside 0 to 1 tip the tray");
+// At places 1 and 2 nothing stops a tray tipping (ADR-0035). It tips
+// forwards about its front lug once the load's moment about that lug
+// beats the tray's own: a load filling the tray's width and the item
+// height against the front wall, centred halfway between the wall's inner
+// face and the lug, does so only above tip_density (kg per litre). The
+// tray's own centre of gravity is taken at mid-depth; the low front wall
+// puts it a little behind, which makes tipping backwards somewhat easier.
+tip_moment = tray_mass * (tray_depth / 2 - lugs[0][0]);
+tip_inner_width = inner_width - 2 * (strip_framing + gap) - 2 * tray_wall;
+tip_reach = (lugs[0][0] - tray_wall) / 2;
+tip_density = tip_moment / (2 * tip_reach * tip_inner_width * item_height * tip_reach) * 1e6;
+echo("INFO", "tipping at places 1 and 2 (ADR-0035, R-32):", tray_load, "kg tips the tray forwards if centred within", lugs[0][0] - tip_moment / tray_load,
+     "mm of the tray's front face, which needs a load denser than", tip_density, "kg/l packed against the front wall over the tray's width and the item height");
 echo("INFO", "mountings: runner rail in its base on the carcass bottom (P-04, P-06) and lip hung from the top rail, in the runner layer;",
      "top lug rail on two standoffs from the shaft plate, a post under its back end and a flat bar under its front part (checked);",
      "the guard islands inside the lug loops",

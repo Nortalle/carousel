@@ -29,7 +29,8 @@
 // Breaking runs: -D 'a2_lug_rise=15' (A2 lugs hit the other loop's pins),
 // -D 'a2_lug_front_x=90' (A2 loops overlap in the side view),
 // -D 'a2_lug_rise=30' (the upper lug leaves the range of the top transfer loop),
-// -D 'k02_target=0.25' (K-02), -D 'strip_framing=80' (ADR-0029 strip).
+// -D 'k02_target=0.25' (K-02), -D 'strip_framing=80' (ADR-0029 strip),
+// -D 'top_frame_bar=[30, 4]' (S5, the top frame within K-02's margin).
 
 include <../lib/kinematics.scad>   // includes parameters.scad
 
@@ -160,6 +161,19 @@ for (o = ["A", "A2"]) for (cd = [0 : len(drive_widths) - 1]) for (td = [0 : len(
 a2_volume = usable_ratio(inner_width - 2 * (max(strip_needed("A2"), strip_framing) + gap));
 assert(a2_volume >= k02_target, str("K-02: option A2 stores ", a2_volume, " of the reference cabinet, under ", k02_target));
 echo("CHECK", "usable volume of option A2 in the reference cabinet (K-02, SC-11)", a2_volume, ">=", k02_target, "ok");
+// The trays' steel top frame (S5, ADR-0034): what share of a tray's
+// inner volume it may take before K-02 fails, against the flat bar laid on
+// the side and back walls' top edges (the walls cut lower by its thickness,
+// so the tray keeps its height), which overhangs the inner volume by its
+// width less the wall, over its thickness; an angle of the same width set
+// in the top inner corners shown for comparison.
+a2_tray_inner = [inner_width - 2 * (max(strip_needed("A2"), strip_framing) + gap) - 2 * tray_wall, tray_depth - 2 * tray_wall];
+frame_runs = 2 * a2_tray_inner[1] + a2_tray_inner[0];
+frame_bar_share = frame_runs * (top_frame_bar[0] - tray_wall) * top_frame_bar[1] / (a2_tray_inner[0] * a2_tray_inner[1] * item_height);
+frame_angle_share = (frame_runs - 2 * top_frame_bar[0]) * top_frame_bar[0] * top_frame_bar[0] / (a2_tray_inner[0] * a2_tray_inner[1] * item_height);
+assert(frame_bar_share <= 1 - k02_target / a2_volume, str("S5: the trays' top frame takes ", frame_bar_share, " of a tray, over what K-02 leaves"));
+echo("CHECK", "trays' top frame within what K-02 leaves of a tray's inner volume (S5, ADR-0034, K-02)", frame_bar_share, "<=", 1 - k02_target / a2_volume,
+     "ok; an angle in the top inner corners would take", frame_angle_share);
 echo("INFO", "against the usable depth of the design (", usable_depth, "mm) instead of the fixed base, A2 stores",
      a2_volume * reference_inner_depth / usable_depth, "; K-02 is defined on the fixed base");
 assert(strip_needed("A2") <= strip_framing, str("ADR-0029: option A2 needs a strip of ", strip_needed("A2"), " mm, over the framing's ", strip_framing));

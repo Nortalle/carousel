@@ -126,7 +126,21 @@ dropped, for three reasons:
 Moving the front lug forward (T2) would move the whole side view, and a
 loading rule (T3) is not a safeguard.
 
+> Update (2026-12-27, [ADR-0035](../decisions/0035-leave-places-1-and-2-without-a-tipping-restraint.md)): with the 3.4 kg tray, 10 kg tips a tray at places 1 and 2 only if
+> centred within 38.0 mm of its front face, a load denser than 4.04 kg per
+> litre packed against the front wall. A tipped tray does not stay clear, and
+> no restraint is added: P0 is chosen against the consequence to property only,
+> with a test on the mock-up and vertical guides as the fallback
+> ([top-transfer-stiffness.md](top-transfer-stiffness.md), section 6). The runner rail now sits
+> 2.0 mm under the runner, so a tray tipping at a bottom place stops at about 2.9°.
+
 ## 3. The lug root: open until the parts slice
+
+> Update (2026-12-27): settled by [top-transfer-stiffness.md](top-transfer-stiffness.md) and
+> [ADR-0034](../decisions/0034-fit-the-trays-with-a-steel-top-frame-and-confirm-their-roll-with-a-hang-test.md). The question is the whole tray's roll (walls, floor,
+> contents, joints, creep), not the wall alone. The bare box is too soft, so
+> the trays get a steel top frame, and the corner test becomes a hang test of a
+> whole framed tray. The text below is kept as first written.
 
 The lug is a cantilever from the tray wall to the pin. At the top transfer
 the back lug carries 182 N on its rail, 52.5 mm out: 9555 N·mm (9.6 N·m)

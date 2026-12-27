@@ -1,5 +1,5 @@
 // Top lug rail, P-03: a bright steel square bar 6 x 6 mm (H-02), bare and
-// greased with the chain's food-grade lubricant (ADR-0033), one per side
+// greased with the food-grade grease H-11 (ADR-0033), one per side
 // (2 in all). At the top transfer the back lug leaves its pin and slides
 // along it (ADR-0028); kinematics.scad places it (rails) and its two
 // standoffs (rail_posts): a post under its back end and a flat bar under
@@ -13,7 +13,8 @@
 // the x-y plane, extruded across the width).
 //
 // Traces to: P-03; SC-01, SC-05, SC-21, SC-28; ADR-0028, ADR-0030,
-// ADR-0031, ADR-0033; K-07, K-08; R-01, R-31.
+// ADR-0031, ADR-0033, ADR-0034 (standoffs' share of the support sag);
+// K-07, K-08; R-01, R-31.
 //
 // Estimates used (see cad/lib/parameters.scad): load factor, yield margin,
 // sag share, the loads and their inputs.
@@ -23,12 +24,15 @@
 //   -D 'sag_share_rail=0.05'  (sag over the rail's share)
 //   -D 'load_factor=2'        (bending stress over the allowed)
 //   -D 'top_rail_screw_inset=110' (a screw comes to its standoff's edge)
+//   -D 'top_support_sag=0.18' (the flat-bar standoff sags over its share, ADR-0034)
 //
 // Render: scripts/render-parts.sh (build/parts/top-lug-rail.png).
 //
-// Open: the standoffs (next slice) must keep within what the lug and the
-// rail leave of the support sag (sag_share_standoffs); the flat bar as
-// sized in the side view would not (INFO).
+// The standoffs are parts of the next slice; the flat bar as sized in the
+// side view must keep within what the lug and the rail leave of the
+// support sag (sag_share_standoffs, ADR-0034), checked here as a cantilever
+// from the shaft plate; the post under the back end carries its load
+// straight down and is left to that slice.
 
 include <../lib/kinematics.scad>   // includes parameters.scad
 include <../lib/colours.scad>
@@ -75,8 +79,9 @@ if (run_checks) {
   echo("INFO", "cut list: 2 top lug rails, each", rail_length, "mm of square bar", rail_bar, "mm, ends chamfered 1 mm;",
        "3 blind holes tapped", str("M", screw_small, ","), tap_depth, "mm of thread from below (drill", tap_drill_small, "x", drill_depth, "mm), at x =", screw_holes,
        "; the sliding face greased at assembly (H-11); the flat bar's two screws", str("M", screw_small, " x ", flat_bar_screw), "(H-09), the post's screw sized with the post");
-  echo("INFO", "OPEN (next slice): the flat bar standoff,", flat_bar[1][0], "x", flat_bar[1][1], "mm across", standoff_span,
-       "mm to the shaft plate, would sag about", flat_bar_sag, "mm under the rail load; what is left of the support sag for the standoffs:", sag_share_standoffs, "mm");
+  assert(flat_bar_sag <= sag_share_standoffs, str("the flat-bar standoff sags ", flat_bar_sag, " mm under the rail load, over its share ", sag_share_standoffs));
+  echo("CHECK", "flat-bar standoff as a cantilever from the shaft plate under the rail load, within the standoffs' share of the support sag (ADR-0028, ADR-0034)",
+       [flat_bar[1][0], flat_bar[1][1], standoff_span], flat_bar_sag, "<=", sag_share_standoffs, "mm ok");
   echo("INFO", "standoffs (flat bar", flat_bar[1][1], "mm, post", post[1], "mm): parts of the next slice, with the shaft plate");
 }
 

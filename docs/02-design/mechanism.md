@@ -22,7 +22,7 @@ Every figure is an estimate for the reference cabinet
 | Tray outer width | 346 mm | 564 mm − 2 × (84 mm side strip + 25 mm gap), [D-16](../00-framing/scope.md#decisions); the A2 layers need 83.3 mm (plan-view model, with the parts of slice 1), which would allow 347.4 mm; was 474 mm with T-19's 20 mm strip |
 | Column spacing (transfer stroke) | 254 mm | 20 links of 08B chain ([ADR-0027](../decisions/0027-use-08b-roller-chain-for-the-column-and-transfer-loops.md)): 218 mm tray + 32 mm gap + 2 × 2 mm fork play; was 247 mm with a 25 mm gap |
 | Column step | 165 mm | one pitch `p` |
-| Item height per tray | 125 mm (124.6) | tray height 134.6 mm (684 − 2 × 25 − 3 × 165.1 − 4.1 mm kept for the tilt of a top transfer, [ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md); the 1.4 mm the chain pitch adds over 164.75 mm comes off the trays, and the gaps between stacked trays grow to 30.4 mm) − 9 mm tray floor − 1 mm mat ([ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md)); no room left for carriers, since the drive sits in the side strips ([D-16](../00-framing/scope.md#decisions)); was 96 mm with T-19's 30 mm per place |
+| Item height per tray | 123 mm (123.05) | tray height 133.05 mm (684 − 2 × 25 − 3 × 165.1 − 5.65 mm kept for the tilt of a top transfer, [ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md), with the tray's roll since [ADR-0034](../decisions/0034-fit-the-trays-with-a-steel-top-frame-and-confirm-their-roll-with-a-hang-test.md); the 1.4 mm the chain pitch adds over 164.75 mm comes off the trays, and the gaps between stacked trays grow to 32.05 mm) − 9 mm tray floor − 1 mm mat ([ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md)); no room left for carriers, since the drive sits in the side strips ([D-16](../00-framing/scope.md#decisions)); was 96 mm with T-19's 30 mm per place |
 | Worst imbalance in one step | 294 N | 3 trays × 10 kg design load ([K-04](../00-framing/README.md#success-criteria)) × 9.81 m/s², one column loaded and the other empty ([SC-05](../01-scenarios/README.md#scenarios), [R-24](../00-framing/risks.md#register)); tray weights cancel |
 | Work in the worst step | 49 J | 294 N × 0.165 m; it sets the gear ratio. Over three consecutive steps the worst load pattern lifts 81 J in total (all 64 patterns of 6 trays, review of this document) |
 | Work at the handle per turn | 15.7 J | 20 N ([K-03](../00-framing/README.md#success-criteria)) × 2π × 125 mm crank radius ([ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md); was 10 J with an 80 mm estimate, the figure the sequencing table below uses) |
@@ -282,9 +282,9 @@ checks, with the estimates of `cad/lib/parameters.scad`:
 - Transfer supports ([ADR-0028](../decisions/0028-carry-transferring-trays-on-rails-and-a-lip-in-the-side-strips.md)),
   all in the guarded side strips, outboard of the guard sheet, on a side
   frame held on the lugs (one plywood plate since [ADR-0031](../decisions/0031-make-the-lugs-and-side-frames-from-stock-steel-angle-and-plywood.md)): at the bottom a runner along the
-  tray bottom runs on a runner rail under the whole bottom place (1.2 mm below
-  the resting height, more than the pin error, the frame's fit play, the lugs' sag at rest and the rail's thermal growth, so the pins carry at rest, [ADR-0033](../decisions/0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md)); at the top a rail
-  under the back lug, and a lip 1.05 mm over a tab along the full-height top
+  tray bottom runs on a runner rail under the whole bottom place (2.0 mm below
+  the resting height, more than the pin error, the frame's fit play, the lugs' sag and the tray's roll at rest and the rail's thermal growth, so the pins carry at rest, [ADR-0033](../decisions/0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md), [ADR-0034](../decisions/0034-fit-the-trays-with-a-steel-top-frame-and-confirm-their-roll-with-a-hang-test.md)); at the top a rail
+  under the back lug, and a lip 1.26 mm over a tab along the full-height top
   of the side wall. Over every top transfer the back lug rests on a pin or
   its rail over at least 2.5 mm of flat, lead-in and rail-end chamfers excluded (at the hand-over, all seven pin cycles),
   and it bears whenever the front lug is off its pin; the runner keeps its
@@ -296,24 +296,25 @@ checks, with the estimates of `cad/lib/parameters.scad`:
   path) and a 4 mm flat bar under its front part (x 231 to 343, between the
   front lug crossing 9 mm below and the dogs coming down to the rail top);
   the rail spans 75 mm between them. The lip play leaves 0.27 mm
-  over the worst pin error (0.73 mm), so a rising tray cannot jam on the
+  over the worst pin error (0.73 mm), the frame's fit play and the tab's rise from the tray's roll, so a rising tray cannot jam on the
   lip (limit 0.25 mm, estimate: tight). The top tray tilts forward about its
-  back lug until its tab meets the lip, by about 1.4 degrees: the 1.05 mm lip
+  back lug until its tab meets the lip, by about 1.7 degrees: the 1.26 mm lip
   play, plus the give of the supports, which the model takes as stiffness
-  requirements for part design and the mock-up (estimates): at most 0.15 mm
+  requirements for part design and the mock-up (estimates): at most 0.22 mm
   of sag on the back lug's support path (rail, standoffs, lug) and 0.15 mm
-  of give at the tab and the lip, under the worst loads below (393 N on the
-  rails, 266 N on the lip, with the 3 kg tray of parts slice 1). Each 0.1 mm at the back lug adds about
+  of give at the tab and the lip, under the worst loads below (400 N on the
+  rails, 268 N on the lip, with the 3.4 kg tray and its top frame, [ADR-0034](../decisions/0034-fit-the-trays-with-a-steel-top-frame-and-confirm-their-roll-with-a-hang-test.md)). Each 0.1 mm at the back lug adds about
   0.39 mm to the front drop, each 0.1 mm at the tab or the lip about
-  0.29 mm. The front drops 4.06 mm, which the 4.1 mm kept in the tray height
-  takes (30.4 mm between stacked trays at rest, 25.7 mm tilted with the tray
-  below 0.73 mm high on its pins); its front lug arrives 3.4 mm low at its
+  0.29 mm. The tray's roll (0.7e6 N·mm/rad per lug root with the trays' steel top frame, creep included, [ADR-0034](../decisions/0034-fit-the-trays-with-a-steel-top-frame-and-confirm-their-roll-with-a-hang-test.md)) lowers the front 0.71 mm more. The front drops 5.64 mm, which the 5.65 mm kept in the tray height
+  takes (32.05 mm between stacked trays at rest, 25.6 mm tilted with the tray
+  below 0.73 mm high on its pins); its front lug arrives 3.9 mm low at its
   pin, which a 4 mm lead-in chamfer on the lug takes. Through the side
   frame, the back-lug joint also takes the tray's tipping moment, about
-  6.9 N·m per side in the worst case. Sliding forces at the forks,
-  estimates with 12 kg per tray, the load's centre of gravity 50 mm from
-  the tray front and UHMW-PE strips (friction 0.15): about 18 N at the
-  bottom and 92 N at the top. With the tray moving backwards, the friction
+  7.5 N·m per side in the worst case. Sliding forces at the forks,
+  estimates with 13.4 kg per tray, the load's centre of gravity 50 mm from
+  the tray front, friction 0.15 on the greased top lug rail and 0.18 on
+  UHMW-PE ([ADR-0033](../decisions/0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md)): about 24 N at the
+  bottom and 108 N at the top. With the tray moving backwards, the friction
   at the lip, 58 mm above the rail, adds to the tipping moment: the top lug
   rails (one per side) carry 3.09 times the tray weight (364 N, 182 N per
   side) and the lip 2.09 times (2.62 and 1.62 moving forwards; 1.95 and

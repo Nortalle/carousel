@@ -37,22 +37,22 @@ boss of 6 mm of plywood over the front lug's slot.
 ### Figures per part
 
 Each model checks these on every render, with the load factor 1.5 and, for
-steel, a yield margin of 1.5 (estimates); 3 kg tray, worst top transfer.
+steel, a yield margin of 1.5 (estimates); 3.4 kg tray with its top frame, worst top transfer.
 
 | Part | Check | Figure | Limit |
 | ---- | ----- | -----: | ----: |
-| P-01 | Stress at the rail with the fork's push | 42 N/mm² | 157 N/mm² |
-| P-01 | Back lug's sag at the rail, rail and frame loads together, wall's give under the short leg included | 0.023 mm | 0.03 mm |
-| P-01 | Wall bearing under the short leg, a screw head, the screws | 1.5, 2.4, 2.0 N/mm² | 5 N/mm² |
-| P-01 | Wall bending out of its plane (open, tray-support.md §3) | about 0.13 mm | — |
-| P-02 | Window edge, less its chamfer, on the bracket | 1.9 N/mm² | 5 N/mm² |
-| P-03 | Stress over the 75 mm free span | 154 N/mm² | 157 N/mm² |
-| P-03 | Sag over the free span | 0.076 mm | 0.08 mm |
-| P-03 | Flat-bar standoff's sag (open, next slice) | about 0.11 mm | 0.04 mm |
-| P-04 | Runner on the rail | 0.32 N/mm² | 4 N/mm² |
+| P-01 | Stress at the rail with the fork's push | 43 N/mm² | 157 N/mm² |
+| P-01 | Back lug's sag at the rail, rail and frame loads together, wall's give under the short leg included | 0.024 mm | 0.03 mm |
+| P-01 | Wall bearing under the short leg, a screw head, the screws | 1.5, 2.4, 2.1 N/mm² | 5 N/mm² |
+| P-01 | Tray roll at a lug root, design value of the tray with its top frame, to measure by the hang test ([top-transfer-stiffness.md](top-transfer-stiffness.md)) | 0.7e6 N·mm/rad | estimate 2.6e6 with the frame, 0.33e6 to 0.39e6 without |
+| P-02 | Window edge, less its chamfer, on the bracket | 2.0 N/mm² | 5 N/mm² |
+| P-03 | Stress over the 75 mm free span | 156 N/mm² | 157 N/mm² |
+| P-03 | Sag over the free span | 0.078 mm | 0.08 mm |
+| P-03 | Flat-bar standoff's sag (part of the next slice), root taken as fixed | 0.108 mm | 0.11 mm |
+| P-04 | Runner on the rail | 0.33 N/mm² | 4 N/mm² |
 | P-04 | Growth along its groove over 10 K | 0.94 mm | 2 mm end play |
 | P-05 | Window edge on the lug's groove | 1.3 N/mm² | 5 N/mm² |
-| P-05 | Tab give, both lugs and the frame's fit play | 0.013 mm | 0.08 mm |
+| P-05 | Tab give, both lugs and the frame's fit play | 0.012 mm | 0.08 mm |
 | P-06 | Wood screws into the 18 mm carcass bottom | 13 mm | 16 mm |
 
 ### Bought items
@@ -102,7 +102,7 @@ K-08's count leaves out, as the maintainer confirmed
    the groove's back end; drive the stop screw (H-08) into its pilot hole,
    leaving its head 3 mm proud of the floor, 2 mm ahead of the strip.
 3. With a tray resting at a bottom place, check with a feeler gauge that the
-   runner clears the rail (about 1.2 mm); shim the base where it does not.
+   runner clears the rail (about 2.0 mm); shim the base where it does not.
 
 ### Cleaning, service and repair
 
@@ -127,9 +127,10 @@ K-08's count leaves out, as the maintainer confirmed
 
 ### Open points for the next slices
 
-- The stiffness of the lug's support in the plywood wall, the standoffs'
-  share of the support sag, and the tipping of a tray at places 1 and 2
-  ([tray-support.md](tray-support.md), [R-32](../00-framing/risks.md#register)).
+- The trays get a steel top frame of flat bar 20 × 4 mm (S5). One framed
+  tray is built first, on the mock-up of Step 2, and hung to measure its roll
+  stiffness; the plays are re-tuned to it before the side strips are cut, and
+  below 0.7e6 N·mm/rad the frame is enlarged ([top-transfer-stiffness.md](top-transfer-stiffness.md), [ADR-0034](../decisions/0034-fit-the-trays-with-a-steel-top-frame-and-confirm-their-roll-with-a-hang-test.md), [R-36](../00-framing/risks.md#register)).
 - The standoffs of the top lug rail and the shaft plate, the lip and its
   hangers, the pin brackets on the chain attachments, the guard sheets, and
   the front cover of the side strip, with the access each repair above
