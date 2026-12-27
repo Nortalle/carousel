@@ -114,3 +114,8 @@ The holes are then drilled through on the drill press and countersunk from the o
 - [parts.md](../02-design/parts.md), slice 2: the parts, the router files, the assembly and the repairs.
 - Reviews: [02-architecture-and-adr-0036](../reviews/02-architecture-and-adr-0036.md), [02-openscad-modeling-parts-slice-2](../reviews/02-openscad-modeling-parts-slice-2.md).
 - Revisit if the pull test or the hang test falls short, or if a later slice needs a fourth tool type.
+- For a later version, joints that hold by their shape rather than by screws (noted 2026-12-27 at the maintainer's question, not yet studied). Japanese and European joinery relies on solid wood. A 9 mm plywood edge holds a screw or a tenon poorly, and the router leaves round inside corners, so a cabinetmaker's joint cannot be copied as it is. The router can cut these:
+  - through-tenons on the floor's and end walls' edges, locked by a wedge or a pin across them (the kusabi and komisen of Japanese joinery), or a tusk tenon with a loose key;
+  - the finger joints of J4.
+
+  They carry the joints in bearing, which moves the bare box towards the hinged figure (0.95e6). Tenons cut flush with the side wall's outer face would also be held in place by the side frame (P-05), which lies against that face, with no wedge at all. To study, with their figures and a mock-up joint, before the next version of the tray box: their fit to the board's real thickness ([R-12](../00-framing/risks.md#register)), the dog-bones, and whether the steel frame could then go.

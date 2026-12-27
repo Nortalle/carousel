@@ -274,3 +274,4 @@ year, check that the corner screws are still tight.
 - The corner test, the hang test and a pull test of one floor joint on the mock-up of Step 2 ([ADR-0034](../decisions/0034-fit-the-trays-with-a-steel-top-frame-and-confirm-their-roll-with-a-hang-test.md), [ADR-0036](../decisions/0036-join-the-tray-box-with-wood-screws-into-the-plywood-edges.md), [ADR-0037](../decisions/0037-join-the-top-frames-corners-with-plates-and-preloaded-screws.md)).
 - The plywood's finish for the trays' inner faces (food contact beside the mat) is not chosen.
 - K-08 has no margin left: three tool types, three screw sizes.
+- For a later version: joints held by their shape (through-tenons locked by wedges, pins or the side frame; finger joints) instead of screws alone, noted in [ADR-0036](../decisions/0036-join-the-tray-box-with-wood-screws-into-the-plywood-edges.md#more-information); not studied.
