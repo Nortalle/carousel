@@ -80,8 +80,8 @@ most 3 screw sizes and 3 tool types to put the unit together and repair it
 processes (the laser for P-05, the CNC router for P-04 and P-06,
 [K-15](../00-framing/README.md#success-criteria)). It lists apart the hand
 tools that make the steel parts (metal saw, file, drill press, taps), which
-K-08's count leaves out. That reading of K-08 is Claude's and waits for the
-maintainer's confirmation ([ADR-0031](../decisions/0031-make-the-lugs-and-side-frames-from-stock-steel-angle-and-plywood.md)).
+K-08's count leaves out, as the maintainer confirmed
+([D-19](../00-framing/scope.md#decisions)).
 
 ### Assembly of a tray side
 

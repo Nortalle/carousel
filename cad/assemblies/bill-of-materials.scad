@@ -94,8 +94,8 @@ echo("CHECK", "no glue or adhesive in the bill of materials (K-09, SC-20)", glue
 // K-08 (SC-21): at most 3 screw sizes and 3 tool types for building and
 // repairing. The count here reads "building" as putting the unit together
 // (assembly and repair), each screw row naming the tool that fits it;
-// making the parts uses the fablab's tools, listed apart (C-03, Q-05). That
-// reading is open to the maintainer's challenge (ADR-0031).
+// making the parts uses the fablab's tools, listed apart (C-03, Q-05). The
+// maintainer confirmed that reading (D-19, ADR-0031).
 function unique(v, i = 0, out = []) = i == len(v) ? out : unique(v, i + 1, len(search([v[i]], out)) > 0 && search([v[i]], out)[0] != [] ? out : concat(out, [v[i]]));
 screw_sizes = unique([for (r = rows) if (r[7] != "") r[7]]);
 tool_types = unique([for (r = rows) if (r[8] != "") r[8]]);
