@@ -40,7 +40,9 @@
 //   -D 'sag_share_lug=0.01'  (the lug sags over its share)
 //   -D 'plywood_bearing=1'   (the short leg bears too hard on the tray wall)
 //   -D 'lug_screw_near=9'    (the near screw's countersink reaches the slot)
-//   -D 'plywood_bearing=2.2' (the near screw's head bears too hard on the wall)
+//   -D 'lug_screw_stagger=2' (the two screws' countersinks leave no web between them)
+//   -D 'lug_screw_stagger=9' (a screw's hole comes too near the leg's end)
+//   -D 'plywood_bearing=1.7' (the near screw's head and the screws bear too hard on the wall)
 //   -D 'lug_slot_chamfer=3'  (the angle's root fillet stands proud of the relief pocket)
 //   -D 'lug_slot_relief=0.3' (the relief pocket is too shallow for the root fillet)
 //   -D 'lug_screw_length=20' (the lug screw's tip comes out of the short leg into the tray)
@@ -57,6 +59,7 @@ include <../lib/parameters.scad>
 wall_out = tray_wall;                                  // outer face of the tray side wall
 lug_end = wall_out + a2_end("pins");                   // the lug stops at the far side of the pins
 lug_long_cut = lug_end + lug_angle_thickness;          // long leg, measured from the short leg's outer face
+function lug_mass() = (lug_long_cut + lug_angle_short - lug_angle_thickness) * lug_angle_thickness * lug_length * steel_density / 1e9;   // one lug, for tray-3d.scad
 u_rail = lug_u_rail;                                   // back lug on the top lug rail
 u_pin = lug_u_pin;                                     // lug on its pin
 u_fork = wall_out + a2_centre("transfer");             // fork pushing the lug
@@ -132,8 +135,15 @@ thread_in_leg = lug_screw_length - tray_wall;
 fillet_d = lug_slot_chamfer + lug_slot_play;
 fillet_proud = fillet_d >= lug_root_fillet ? 0 : lug_root_fillet - sqrt(pow(lug_root_fillet, 2) - pow(lug_root_fillet - fillet_d, 2));
 fillet_diagonal = fillet_d - lug_root_fillet * (2 - sqrt(2));
-// The near screw's countersink stays below the slot.
-countersink_top = lug_screw_near - screw_large_head / 2 - lug_slot_play;
+// The near screw's countersink stays below the slot. The two screws are
+// staggered along the lug (ADR-0036): their countersinks in the wall's
+// outer face keep a web between them, and each hole keeps its distance to
+// the leg's ends (EN 1993-1-8, table 3.3: e2 >= 1.2 d0, S-96).
+countersink_d = screw_large_head + screw_countersink_over;
+countersink_top = lug_screw_near - countersink_d / 2 - lug_slot_play;
+screw_centres = [for (o = lug_screw_offsets) [lug_length / 2 + o[0], o[1]]];
+countersink_web = norm(screw_centres[1] - screw_centres[0]) - countersink_d;
+hole_end_distance = min([for (c = screw_centres) min(c[0], lug_length - c[0])]);
 // Sag at the rail contact (no load factor), in the one load case of the
 // top transfer (parameters.scad, review N2): the rail up at u_rail, the
 // side frame down at the groove. The steel: the cantilever and the short
@@ -156,6 +166,10 @@ if (run_checks) {
   assert(leg_floor_gap >= 1, str("the short leg of a lug comes ", leg_floor_gap, " mm from the tray floor"));
   assert(countersink_top >= 1 && lug_screw_far + 1.5 * lug_screw <= leg_below && lug_screw_far - lug_screw_near >= 2 * lug_screw,
          str("the screws do not fit in the short leg below the slot (countersink ", countersink_top, " mm under it)"));
+  assert(countersink_web >= countersink_web_min && hole_end_distance >= 1.2 * screw_large_hole,
+         str("the lug screws' countersinks leave ", countersink_web, " mm between them, a hole ", hole_end_distance, " mm from the leg's end"));
+  echo("CHECK", "lug screws staggered along the lug: web between their countersinks in the tray wall (ISO 10642 heads), holes' distance to the leg's ends (1.2 d0)",
+       countersink_web, ">=", countersink_web_min, hole_end_distance, ">=", 1.2 * screw_large_hole, "ok");
   assert(thread_in_leg >= thread_engagement_min * lug_screw && thread_in_leg <= lug_angle_thickness,
          str("an M", lug_screw, " x ", lug_screw_length, " screw keeps ", thread_in_leg, " mm in the ", lug_angle_thickness, " mm leg"));
   echo("CHECK", "lug cut from the angle: long leg across the pins, short leg clear of the tray floor, screws in the short leg, their thread in it and their tips not past it (H-01, H-05)",
@@ -201,7 +215,7 @@ if (run_checks) {
   echo("INFO", "lug loads: on its pin", lug_rest_load, "N at", u_pin, "mm; on the rail", rail_load, "N at", u_rail,
        "mm; frame on the back groove", groove_down_back, "N down at", u_groove, "mm; fork push", top_slide_force / 2, "N at", u_fork, "mm; lug", lug_length, "x", lug_angle_thickness, "mm");
   echo("INFO", "cut list: 24 lugs (6 trays x 4), each", lug_length, "mm of angle, long leg sawn to", lug_long_cut,
-       "mm; short leg tapped", str("M", lug_screw), "at", lug_screw_near, "and", lug_screw_far, "mm below the lug's underside; groove", groove_width, "x", lug_groove_depth,
+       "mm; short leg tapped", str("M", lug_screw), "at", screw_centres, "mm (along the lug from its front end, below its underside); groove", groove_width, "x", lug_groove_depth,
        "mm across the top face, from u =", groove_u0, "; lead-in chamfers", lug_lead_in, "mm at 45 degrees on both leading undersides from u =", chamfer_u0,
        "; wall slot", lug_length + 2 * lug_slot_play, "x", lug_angle_thickness + 2 * lug_slot_play, "mm, its lower inner edge chamfered", lug_slot_chamfer,
        "mm, with a pocket", lug_slot_relief, "mm deep on the inner face from the chamfer down to", lug_root_fillet + lug_slot_play, "mm below the slot");
@@ -229,8 +243,8 @@ module lug() {
     // lead-in chamfers on both leading undersides: right triangles with legs lug_lead_in
     for (v = [0, 1]) translate([chamfer_u0, v * lug_length, 0]) rotate([0, 90, 0]) linear_extrude(lug_long_cut)
       polygon(v == 0 ? [[1, -1], [1, lug_lead_in], [-lug_lead_in, -1]] : [[1, 1], [1, -lug_lead_in], [-lug_lead_in, 1]]);
-    for (h = [lug_screw_near, lug_screw_far])
-      translate([1, lug_length / 2, -h]) rotate([0, -90, 0]) cylinder(d = tap_drill_large, h = lug_angle_thickness + 2, $fn = 24);
+    for (c = screw_centres)
+      translate([1, c[0], -c[1]]) rotate([0, -90, 0]) cylinder(d = tap_drill_large, h = lug_angle_thickness + 2, $fn = 24);
     translate([groove_u0 - 0.1, -1, lug_angle_thickness - lug_groove_depth]) cube([groove_width, lug_length + 2, lug_groove_depth + 1]);
   }
 }
@@ -244,10 +258,10 @@ module wall() {
     translate([0, -lug_slot_play - 1, -lug_slot_play]) rotate([-90, 0, 0]) linear_extrude(lug_length + 2 * lug_slot_play + 2)
       polygon([[-1, -1], [lug_slot_chamfer, -1], [-1, lug_slot_chamfer + 1]]);
     translate([-1, -lug_slot_play, -lug_slot_play - lug_root_fillet]) cube([1 + lug_slot_relief, lug_length + 2 * lug_slot_play, lug_root_fillet]);
-    for (h = [lug_screw_near, lug_screw_far]) translate([-1, lug_length / 2, -h]) rotate([0, 90, 0]) cylinder(d = screw_large_hole, h = tray_wall + 2, $fn = 24);
+    for (c = screw_centres) translate([-1, c[0], -c[1]]) rotate([0, 90, 0]) cylinder(d = screw_large_hole, h = tray_wall + 2, $fn = 24);
   }
-  color(colour_screw) for (h = [lug_screw_near, lug_screw_far])
-    translate([tray_wall, lug_length / 2, -h]) rotate([0, -90, 0]) {
+  color(colour_screw) for (c = screw_centres)
+    translate([tray_wall, c[0], -c[1]]) rotate([0, -90, 0]) {
       cylinder(d1 = screw_large_head, d2 = lug_screw, h = (screw_large_head - lug_screw) / 2, $fn = 24);
       cylinder(d = lug_screw, h = lug_screw_length, $fn = 24);
     }

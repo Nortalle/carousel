@@ -47,6 +47,9 @@ Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
 | [0033](0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md) | Make the transfer rails from greased steel bar and UHMW-PE sheet | accepted |
 | [0034](0034-fit-the-trays-with-a-steel-top-frame-and-confirm-their-roll-with-a-hang-test.md) | Fit the trays with a steel top frame and confirm their roll with a hang test | accepted |
 | [0035](0035-leave-places-1-and-2-without-a-tipping-restraint.md) | Leave places 1 and 2 without a tipping restraint | accepted |
+| [0036](0036-join-the-tray-box-with-wood-screws-into-the-plywood-edges.md) | Join the tray box with wood screws into the plywood edges | accepted |
+| [0037](0037-join-the-top-frames-corners-with-plates-and-preloaded-screws.md) | Join the top frame's corners with plates and preloaded screws | accepted |
+| [0038](0038-run-the-study-scripts-in-python-with-numpy-and-scipy-from-the-devcontainer.md) | Run the study scripts in Python with numpy and scipy from the devcontainer | accepted |
 
 ## Provisional choices
 

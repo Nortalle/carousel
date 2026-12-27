@@ -92,7 +92,7 @@ if (run_checks) {
   echo("INFO", "cut list: 2 runner rails of", runner_rail_board, "mm UHMW-PE (H-10),", strip[1][0], "x", strip[1][1],
        "mm, top edges chamfered 1 mm; 2 bases (P-06) of", runner_base_thickness, "mm birch plywood,", base[1][0], "x", base_z[1] - base_z[0],
        "mm, each with a groove", groove[0], "x", groove[2], "mm deep, run out at the front, routed to the sheet's measured thickness plus", 2 * runner_groove_play,
-       "mm,", runner_base_screws, "countersunk holes in its floor at x =", screw_x, "for 4 x", wood_screw_length, "wood screws (H-08), and a pilot hole for the stop screw");
+       "mm,", runner_base_screws, "countersunk holes in its floor at x =", screw_x, "for", wood_screw, "x", wood_screw_length, "wood screws (H-08), and a pilot hole for the stop screw");
 }
 
 module runner_rail_2d() { translate(strip[0]) square(strip[1]); }

@@ -8,3 +8,4 @@ build/
 # Core dumps (e.g. an OpenSCAD crash in the devcontainer)
 core
 core.[0-9]*
+__pycache__/

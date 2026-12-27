@@ -68,6 +68,7 @@ tab_give_frame = tab_drop(rise_back + root_back, rise_front + root_front);
 plate_area = (tray_depth * tray_height - (side_full_x * (tray_height - front_wall_height)) / 2 + boss_rise * 2 * frame_edge_min
               - len(lugs) * (lug_length * (lug_thickness + frame_window_play))) / 1e6;
 plate_mass = plate_area * side_frame_thickness / 1000 * plywood_density;
+function side_frame_mass() = plate_mass;   // one side frame, for tray-3d.scad
 
 run_checks = true;
 if (run_checks) {

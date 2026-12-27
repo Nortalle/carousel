@@ -27,12 +27,12 @@ Renders and DXF cut files: `scripts/render-parts.sh` writes them to
 | P-02 | Frame bracket | 24 | H-03, a 30 mm slice | Measure the plywood, saw one leg to its thickness, file it to a push fit under the lug; drill and tap 2 × M4 in the other leg | [`frame-bracket.scad`](../../cad/parts/frame-bracket.scad) |
 | P-03 | Top lug rail | 2 | H-02, 203.2 mm | Saw, chamfer the ends; drill 3 holes 3.3 × 4.5 mm deep from below and tap 4 mm of M4 thread with a bottoming tap; grease the top face with H-11 | [`top-lug-rail.scad`](../../cad/parts/top-lug-rail.scad) |
 | P-04 | Runner rail | 2 | H-10, 468 × 16.8 mm | CNC router (DXF from the model); chamfer the top edges 1 mm | [`runner-rail.scad`](../../cad/parts/runner-rail.scad) |
-| P-05 | Side frame | 12 | 6.5 mm birch plywood, 218 × 134.6 mm | Laser (DXF from the model); file a 4 mm chamfer on each window's lower outer edge | [`side-frame.scad`](../../cad/parts/side-frame.scad) |
-| P-06 | Runner rail base | 2 | 12 mm birch plywood, 484.5 × 13.5 mm | CNC router: a 5 mm groove run out at the front, sized to the measured sheet plus 0.2 mm; 3 countersunk holes and a pilot hole in its floor | [`runner-rail.scad`](../../cad/parts/runner-rail.scad) |
+| P-05 | Side frame | 12 | 6.5 mm birch plywood, 218 × 133.05 mm | Laser (DXF from the model); file a 4 mm chamfer on each window's lower outer edge | [`side-frame.scad`](../../cad/parts/side-frame.scad) |
+| P-06 | Runner rail base | 2 | 12 mm birch plywood, 483.5 × 13.5 mm | CNC router: a 5 mm groove run out at the front, sized to the measured sheet plus 0.2 mm; 3 countersunk holes and a pilot hole in its floor | [`runner-rail.scad`](../../cad/parts/runner-rail.scad) |
 
-The tray side wall (a tray part of a later slice) takes each lug in a slot
-with a 5 mm chamfer and a 0.6 mm relief for the angle's root fillet, and a
-boss of 6 mm of plywood over the front lug's slot.
+The tray side wall (P-08, slice 2) takes each lug in a slot with a 5 mm
+chamfer and a 0.6 mm relief for the angle's root fillet, and a boss of 6 mm
+of plywood over the front lug's slot.
 
 ### Figures per part
 
@@ -66,15 +66,16 @@ steel, a yield margin of 1.5 (estimates); 3.4 kg tray with its top frame, worst 
 | H-05 | Countersunk socket screw M8 × 16, ISO 10642 | P-01 to the tray side wall | fastener supplier |
 | H-06 | Countersunk socket screw M4 × 10, ISO 10642 | P-05 to P-02 | fastener supplier |
 | H-07 | Withdrawn: DIY-store angle bracket, by [ADR-0033](../decisions/0033-make-the-transfer-rails-from-greased-steel-bar-and-uhmw-pe-sheet.md) | — | — |
-| H-08 | Countersunk wood screw 4 × 20 | P-06 to the carcass bottom (3 per side), and the runner rail's stop (1 per side) | DIY store |
-| H-09 | Countersunk socket screw M4 × 8, ISO 10642 | P-03 through its flat-bar standoff (the post's screw comes with the post, next slice) | fastener supplier |
+| H-08 | Countersunk wood screw 3.5 × 20 (was 4 × 20, [ADR-0036](../decisions/0036-join-the-tray-box-with-wood-screws-into-the-plywood-edges.md)) | P-06 to the carcass bottom (3 per side), and the runner rail's stop (1 per side); the tray box takes H-15 (slice 2) | DIY store |
+| H-09 | Countersunk socket screw M4 × 8, ISO 10642 | P-03 through its flat-bar standoff (the post's screw comes with the post, next slice); the top frame's bars to their corner plates (slice 2) | fastener supplier |
 | H-10 | UHMW-PE (PE1000) sheet 8 mm | P-04 | [S-88](../00-framing/risks.md#sources) |
 | H-11 | Grease registered NSF H1 (incidental food contact) | the top face of P-03 | [S-89](../00-framing/risks.md#sources) |
 | H-12 | Food-contact silicone sheet 1 mm, EU 1935/2004 declaration, cut by hand into one mat per tray | the tray floor ([ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md)) | [S-87](../00-framing/risks.md#sources) |
 
 The bill of materials checks three rules of the framing on these rows: at
 most 3 screw sizes and 3 tool types to put the unit together and repair it
-(M4, M8 and 4 mm wood screws; hex keys and a screwdriver,
+(M4, M8 and 3.5 mm wood screws; hex keys and a screwdriver, and from
+slice 2 a hand drill for the pilot holes,
 [K-08](../00-framing/README.md#success-criteria)), no glue
 ([K-09](../00-framing/README.md#success-criteria)), and at least two fablab
 processes (the laser for P-05, the CNC router for P-04 and P-06,
@@ -125,12 +126,13 @@ K-08's count leaves out, as the maintainer confirmed
   assembly backwards with a 2.5 and a 5 mm hex key. A worn side frame
   therefore misses K-07 ([R-35](../00-framing/risks.md#register)).
 
-### Open points for the next slices
+### Open points of slice 1
 
-- The trays get a steel top frame of flat bar 20 × 4 mm (S5). One framed
-  tray is built first, on the mock-up of Step 2, and hung to measure its roll
-  stiffness; the plays are re-tuned to it before the side strips are cut, and
-  below 0.7e6 N·mm/rad the frame is enlarged ([top-transfer-stiffness.md](top-transfer-stiffness.md), [ADR-0034](../decisions/0034-fit-the-trays-with-a-steel-top-frame-and-confirm-their-roll-with-a-hang-test.md), [R-36](../00-framing/risks.md#register)).
+- The trays get a steel top frame of flat bar 20 × 4 mm (S5), made in
+  slice 2. One framed tray is built first, on the mock-up of Step 2, and hung
+  to measure its roll stiffness; the plays are re-tuned to it before the side
+  strips are cut, and below 0.7e6 N·mm/rad the corners and the joints are
+  looked at first, then the frame is enlarged ([top-transfer-stiffness.md](top-transfer-stiffness.md), [ADR-0034](../decisions/0034-fit-the-trays-with-a-steel-top-frame-and-confirm-their-roll-with-a-hang-test.md), [R-36](../00-framing/risks.md#register)).
 - The standoffs of the top lug rail and the shaft plate, the lip and its
   hangers, the pin brackets on the chain attachments, the guard sheets, and
   the front cover of the side strip, with the access each repair above
@@ -144,3 +146,131 @@ K-08's count leaves out, as the maintainer confirmed
   UHMW-PE) leave the transfers a third of their margin at 1:2
   ([R-30](../00-framing/risks.md#register)); the worm's column step is at
   16.7 N against 17 N ([ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md)).
+
+## Slice 2: the tray box and its top frame
+
+Status: produced, reviewed, corrected. The box's joints are set by
+[ADR-0036](../decisions/0036-join-the-tray-box-with-wood-screws-into-the-plywood-edges.md),
+the frame's corners by
+[ADR-0037](../decisions/0037-join-the-top-frames-corners-with-plates-and-preloaded-screws.md),
+both decided by Claude on its own recommendation; the frame itself by
+[ADR-0034](../decisions/0034-fit-the-trays-with-a-steel-top-frame-and-confirm-their-roll-with-a-hang-test.md).
+The grillage of the whole box that sizes them is in
+[top-transfer-stiffness.md](top-transfer-stiffness.md), section 9.
+
+The whole tray: [`tray-3d.scad`](../../cad/assemblies/tray-3d.scad).
+`scripts/render-parts.sh` writes the renders and the box's router files to
+`build/parts/`.
+
+### Made parts
+
+| ID | Part | Per unit | Stock | Process | Model |
+| -- | ---- | -------: | ----- | ------- | ----- |
+| P-07 | Tray floor | 6 | 9 mm birch plywood, 200 × 328 mm | CNC router; pilot holes drilled into its edges at assembly | [`tray-box.scad`](../../cad/parts/tray-box.scad) |
+| P-08 | Tray side wall | 12, half of them mirror images | 9 mm birch plywood, 218 × 129.05 mm | CNC router, inner face up: relief pockets, marks for the box screws, the outline (the slope, the boss, the top lowered for the frame and notched for its plate, with a dog-bone), the lug slots with dog-bones and the M8 holes; then the slots' chamfers filed, the box screws' holes drilled and every hole countersunk from the outer face | [`tray-box.scad`](../../cad/parts/tray-box.scad) |
+| P-09 | Tray back wall | 6 | 9 mm birch plywood, 328 × 129.05 mm | CNC router: marks, the outline notched at both ends with dog-bones; then holes drilled and countersunk | [`tray-box.scad`](../../cad/parts/tray-box.scad) |
+| P-10 | Tray front wall | 6 | 9 mm birch plywood, 328 × 15 mm | CNC router: marks, outline; then holes drilled and countersunk | [`tray-box.scad`](../../cad/parts/tray-box.scad) |
+| P-11 | Top frame side bar | 12 | H-13, 139.3 mm | Saw, deburr; 2 holes countersunk for wood screws, 2 for M4 | [`top-frame.scad`](../../cad/parts/top-frame.scad) |
+| P-12 | Top frame back bar | 6 | H-13, 306 mm | Saw, deburr; 3 holes countersunk for wood screws, 4 for M4 | [`top-frame.scad`](../../cad/parts/top-frame.scad) |
+| P-13 | Top frame corner plate | 12 | H-14, 60 mm | Measure the bar's thickness first (it must not exceed the notch's 4 mm); saw, deburr; drill and tap 4 × M4 | [`top-frame.scad`](../../cad/parts/top-frame.scad) |
+
+The six trays' box parts take 0.95 m² of 9 mm plywood and nest on one router
+sheet. K-11 still fails for the unit as a whole, which uses four plywood
+thicknesses (slice 1).
+
+**Router files**, one per operation, the parts laid out the same way in each:
+
+| File | Operation |
+| --- | --- |
+| `tray-box-pocket.dxf` | The relief pockets on the side walls, 0.6 mm deep |
+| `tray-box-mark.dxf` | A 1 mm circle at each box screw's hole, engraved shallow |
+| `tray-box-cut.dxf` | The outlines, the lug slots and the M8 holes, through |
+
+Every part lies inner face up. The left side wall is drawn mirrored, the right
+one as drawn, so both show their inner face. The 4 mm box screws' holes are
+smaller than the bit: they are drilled through on the drill press at the
+marks. The parts are then turned over and countersunk on their outer faces,
+with a depth stop.
+
+### Figures per part
+
+Each model checks these on every render, with the load factor 1.5. The loads
+come from the grillage, at rest with the load against the front (its worst
+case).
+
+| Part | Check | Figure | Limit |
+| ---- | ----- | -----: | ----: |
+| P-07 to P-10 | Box screw's bite into the next part's edge | 21 mm | 21 mm (6 d, EN 1995-1-1) |
+| P-07 to P-10 | Most loaded box screw: pull 67.5 N and shear 55.5 N, combined | 0.12 | 1 (against 250 N each, estimates) |
+| P-07 to P-10 | Box screws' tips at the floor's corners | 2.25 mm apart | at least 1 mm |
+| P-07 | Floor across the tray under the design load: stress; sag with creep | 2.2 N/mm²; 0.74 mm | 12 N/mm²; 2 mm (estimates) |
+| P-08 | Lug slot against the router bit | 9 × 37.8 mm | 6.35 mm |
+| P-08 | Plywood above the front slot, past its dog-bones | 6 mm | 6 mm (the boss raised by the overcut) |
+| P-08 | End screws' countersinks to the wall's front and back edges | 0.85 mm | at least 0.5 mm |
+| P-08 | Lug screws' countersinks (ISO 10642 heads): web between them; holes to the lug's ends | 3.7 mm; 10.9 mm | 2 mm; 10.8 mm (1.2 d0) |
+| P-11, P-12 | Wood screw's countersink to the bar's outer edge | 0.85 mm | at least 0.5 mm |
+| P-11, P-12 | Wood screw's bite into the wall's top edge | 26 mm | at least 21 mm |
+| P-11, P-12 | Heads below the bar's top (K-05) | 0.15 mm | above 0 |
+| P-13 | Corner screw's load against its preload's friction | 253 N | 375 N (1.88 kN at 2 N·m, slip factor 0.2) |
+| P-13 | Screws' edge distances in the plate | 6 mm | at least 5.4 mm (1.2 d0) |
+| P-11 to P-13 | Bars and plates inside the tray, against what K-02 leaves | 0.55 % | 0.59 % |
+| Whole tray | Parts' mass | 3.34 kg | 3.4 kg (the force checks' value) |
+
+The lug screws are now staggered 7.5 mm forwards and backwards along the lug,
+so that their ISO 10642 heads (17.92 mm) keep a web of plywood between them
+(`lug.scad`).
+
+### Bought items
+
+| ID | Item | Used in | Source |
+| -- | ---- | ------- | ------ |
+| H-13 | Steel flat bar 20 × 4, EN 10058, S235JR | P-11, P-12 | steel stockholder or DIY store (as H-03) |
+| H-14 | Steel flat bar 40 × 4, EN 10058, S235JR | P-13 | steel stockholder or DIY store (as H-03) |
+| H-15 | Countersunk wood screw 3.5 × 30, DIN 7997 head, zinc-plated | the tray box (26 per tray) and the top frame's bars (7 per tray) | DIY store |
+
+H-09 (M4 × 8) serves here too: 8 per tray, at the corners. H-15 and H-08 are
+the same screw in two lengths. Keep them in marked bags: a 30 mm screw in a
+runner rail base comes out through the carcass bottom.
+
+### Assembly of a tray
+
+Tools: the screwdriver, the 2.5 mm hex key, and a hand drill with a 2 mm bit.
+
+1. Lay the floor on the bench. Stand a side wall against one of its long
+   edges, outer face out, its bottom flush with the floor's underside.
+   Through each of its four bottom holes, drill a 2 mm pilot hole about 22 mm
+   into the floor's edge, and drive a 3.5 × 30 screw (H-15). Do the same with
+   the other side wall.
+2. Put the back wall between the side walls at the back, against the floor's
+   back edge: two screws through each side wall into its ends, six through it
+   into the floor. Put the front wall in the same way: one screw through each
+   side wall into its ends, six through it into the floor. Drive the screws
+   near the walls' ends by hand.
+3. Lay a corner plate (P-13) in each back notch. Lay the side bars (P-11) and
+   the back bar (P-12) on the walls' top edges over the plates. Drive the
+   eight M4 × 8 screws (H-09) into the plates. Tighten each firmly with the
+   key's long arm, about 30 N at its end (2 N·m). Drill pilot holes through
+   the bars' other holes into the walls' top edges, and drive the seven H-15
+   screws.
+4. Fit the lugs, side frames and brackets as in slice 1, then lay the mat.
+
+The back corners of the tray stand 8 mm below the item height over
+31 × 51 mm, where the plates lie under the bars.
+
+### Repair
+
+The box and its frame are not wear parts.
+
+- **Floor, back or front wall.** Take out the screws that hold it, and the frame's screws above it.
+- **Side wall.** First take off its side frame, brackets and lugs (slice 1), then its screws and the frame's.
+
+The new part is drilled at the old part's holes. Wood screws hold less each
+time they are driven again into the same pilot hole, so a part replaced a
+second time takes its screws a few millimetres off the old holes. Once a
+year, check that the corner screws are still tight.
+
+### Open points
+
+- The corner test, the hang test and a pull test of one floor joint on the mock-up of Step 2 ([ADR-0034](../decisions/0034-fit-the-trays-with-a-steel-top-frame-and-confirm-their-roll-with-a-hang-test.md), [ADR-0036](../decisions/0036-join-the-tray-box-with-wood-screws-into-the-plywood-edges.md), [ADR-0037](../decisions/0037-join-the-top-frames-corners-with-plates-and-preloaded-screws.md)).
+- The plywood's finish for the trays' inner faces (food contact beside the mat) is not chosen.
+- K-08 has no margin left: three tool types, three screw sizes.

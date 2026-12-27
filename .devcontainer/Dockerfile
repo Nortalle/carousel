@@ -23,3 +23,10 @@ RUN curl -fsSL -o /tmp/openscad.AppImage "$OPENSCAD_URL" \
  && mv squashfs-root openscad && chmod -R a+rX /opt/openscad \
  && rm /tmp/openscad.AppImage \
  && ln -s /opt/openscad/AppRun /usr/local/bin/openscad
+
+# Python 3 with numpy and scipy from the base image's Debian release, for the
+# study scripts in scripts/ (ADR-0038): their versions follow the pinned base
+# image. A layer of its own, after OpenSCAD's, so that it rebuilds alone.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 python3-numpy python3-scipy \
+ && rm -rf /var/lib/apt/lists/*

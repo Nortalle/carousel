@@ -102,7 +102,7 @@ lug_lead_in = 4;             // estimate: chamfer on the lugs' leading underside
 // dry UHMW-PE where the runner slides on the runner rail and the tab under
 // the lip.
 tray_load = 10;              // kg
-tray_mass = 3.4;             // kg, estimate: plywood box about 1.1 (0.18 m2 of 9 mm birch), four lugs 1.3 (P-01, 0.32 each), side frames, brackets and screws 0.4, mat 0.1, steel top frame 0.5 (0.78 m of flat bar 20 x 4, ADR-0034)
+tray_mass = 3.4;             // kg, estimate: the parts add up to 3.34 (tray-3d.scad): plywood box 0.97 (P-07 to P-10), four lugs 1.28 (P-01), steel top frame 0.52 (P-11 to P-13), side frames 0.21, brackets 0.10, screws 0.18, mat 0.08
 slide_friction = 0.15;       // estimate: greased steel on steel, boundary lubrication (lug on the top lug rail)
 uhmw_friction = 0.18;        // estimate: plywood on dry UHMW-PE (runner on the runner rail, tab under the lip); the transfers reach the K-03 margin near 0.19 (ADR-0033)
 load_cog_front = 50;         // estimate: nearest the load's centre of gravity comes to the tray front (a row of jars against the front wall); the worst case for the top transfer
@@ -140,6 +140,8 @@ guard_thickness = 2;        // estimate: sheet guard
 steel_yield = 235;           // S235 (EN 10025-2, EN 10277), least yield strength, N/mm2; the grade named for H-01, H-02 and H-03
 steel_modulus = 210000;      // EN 1993-1-1, 3.2.6, N/mm2
 plywood_bearing = 5;         // estimate: allowed bearing stress on a birch plywood face or edge, N/mm2
+plywood_bending_allowed = 12;  // estimate: allowed bending stress in 9 mm birch plywood across its face grain, a quarter of a characteristic strength of about 50 N/mm2 (k_mod 0.6, gamma_M 1.2, and half again for the weaker direction), N/mm2
+floor_sag_max = 2;           // estimate: largest sag of a tray floor under the design load with creep, so the mat lies flat and jars stand, mm
 load_factor = 1.5;           // estimate: shocks when a lug lands on its pin or a tray is loaded roughly
 yield_safety = 1.5;          // estimate: margin on the yield strength after the load factor
 // The back lug's support sag of ADR-0028 (top_support_sag), shared out:
@@ -152,12 +154,16 @@ saw_kerf = 2;                // estimate: hand or band saw kerf when cutting sto
 plywood_density = 680;       // birch plywood, kg/m3 (S-23)
 plywood_modulus_across = 900;  // estimate: birch plywood pressed across its plies, a tenth of the in-plane modulus, N/mm2
 // Screws (K-08: at most 3 sizes in the unit): M4 and M8 countersunk
-// machine screws (ISO 10642, hex key) and 4 mm wood screws (screwdriver)
-// into the carcass. Later slices keep to these three.
+// machine screws (ISO 10642, hex key) and 3.5 mm wood screws (screwdriver)
+// into the carcass and the trays' plywood edges (ADR-0036; was 4 mm). Later
+// slices keep to these three.
 screw_small = 4;             // M4, ISO 10642
 screw_large = 8;             // M8, ISO 10642
-screw_large_head = 16;       // estimate: M8 countersunk head diameter (ISO 10642 nominal)
-wood_screw = 4;              // 4 mm countersunk wood screw, carcass fixings
+screw_large_head = 17.92;    // ISO 10642, M8: largest head diameter dk (S-94)
+screw_small_head = 8.96;     // ISO 10642, M4: largest head diameter dk (S-94)
+screw_countersink_over = 0.3;  // estimate: a 90 degree countersink cut this much over the head's largest diameter, so the head sits a little below the face
+countersink_web_min = 2;     // estimate: least material left between two countersinks, or between a countersink and an edge across the grain of plywood
+wood_screw = 3.5;            // ADR-0036 (was 4): countersunk wood screw, carcass fixings and the tray box; 3.5 mm leaves 2.75 mm of a 9 mm plywood edge each side
 screw_small_hole = 4.5;      // ISO 273 medium series, clearance hole for M4
 screw_large_hole = 9;        // ISO 273 medium series, clearance hole for M8
 tap_drill_small = 3.3;       // ISO 2306, tap drill for M4
@@ -176,6 +182,8 @@ lug_screw = screw_large;     // H-05: M8 countersunk screws (ISO 10642), the hea
 lug_screw_length = 16;       // H-05: through the tray wall into the short leg, the tip not past the leg
 lug_screw_near = 12;         // estimate: near screw centre below the lug's underside, its countersink clear of the slot
 lug_screw_far = 28;          // estimate: far screw centre below the lug's underside
+lug_screw_stagger = 7.5;     // estimate: each screw this far from the lug's middle along its length, the near one forwards, the far one backwards, so that their countersinks in the tray wall keep a web between them
+lug_screw_offsets = [[-lug_screw_stagger, lug_screw_near], [lug_screw_stagger, lug_screw_far]];   // along the lug from its middle, and below its underside
 lug_bearing_band = 10;       // estimate: band at the lower end of the short leg bearing on the wall
 lug_slot_play = 0.5;         // estimate: play around the lug in the tray wall slot, each side
 lug_slot_chamfer = 5;        // estimate: 45 degree chamfer on the slot's lower inner edge, clearing the angle's root fillet
@@ -216,7 +224,8 @@ runner_base_thickness = 12;  // P-06: birch plywood of AS-04 (S-23)
 runner_base_wall_min = 2.5;  // estimate: least plywood beside the groove
 runner_overhang_max = 1;     // estimate: the side frame's runner edge may overhang the strip by this, on the guard side
 runner_base_screws = 3;      // H-08 in the groove's floor, under the strip
-wood_screw_length = 20;      // H-08: 4 x 20, through the base's floor into the carcass bottom
+wood_screw_length = 20;      // H-08: 3.5 x 20, through the base's floor into the carcass bottom (ADR-0036)
+box_screw_length = 30;       // H-15: 3.5 x 30, the tray box's joints and the top frame's bars into the walls' top edges (ADR-0036), for a bite of 6 diameters
 runner_rail_groove = 5;      // estimate: depth of the groove in the base
 runner_groove_play = 0.1;    // estimate: the groove routed to the sheet's measured thickness plus this, each side (R-12)
 runner_groove_end_play = 2;  // estimate: room at each end of the stopped groove for the strip's growth
@@ -224,6 +233,7 @@ uhmw_expansion = 0.0002;     // estimate: linear expansion of UHMW-PE, 1/K (S-88
 temperature_swing = 10;      // estimate: kitchen temperature away from the assembly temperature, K
 top_rail_screw_inset = 10;   // estimate: the top lug rail's screws, from below, from the ends of its standoffs
 plywood_modulus = 9000;      // estimate: birch plywood, in-plane, N/mm2
+plywood_shear_modulus = 520; // estimate: birch plywood, in-plane (panel) shear, N/mm2; EN 12369-2 as quoted by S-95; the grillage also runs at 620
 
 // --- Transfer loops, function F2-A (loop with forks of two dogs, ADR-0025) ---
 // Dogs as short as the lug allows: lug height, running clearance, and the
@@ -403,13 +413,16 @@ lug_rest_sag = let (l = [[lug_rest_load, lug_u_pin]]) lug_steel_deflection(l, lu
 // is a box of 9 mm plywood screwed without glue. A lug's root moment turns
 // the lug about the tray's depth axis: the side wall bends out of its plane
 // and the floor bends across the tray, the contents' own sag adding to it.
-// The bare box would give about 0.35e6 N mm/rad, so the tray gets a steel
-// top frame (S5, ADR-0034), which holds the walls' tops and leaves the floor
-// out of the path. One design stiffness per lug root stands for the tray
-// with its top frame; the plays are set for it, then re-tuned from the hang
-// test of the study. Under the rest loads, held for months, plywood creeps
+// A plane frame of the tray's section gives the bare box about 0.35e6
+// N mm/rad; the grillage of the whole box (ADR-0037, study section 9), which
+// adds the back wall and the screwed joints' slip, gives about 0.67e6 to
+// 0.75e6 bare and 1.46e6 to 1.61e6 with the steel top frame (S5, ADR-0034),
+// whose side bars run only over the walls' full-height part, and whose
+// corners must be rigid (ADR-0037). One design
+// stiffness per lug root stands for the tray with its top frame; the plays
+// are set for it, then re-tuned from the hang test of the study. Under the rest loads, held for months, plywood creeps
 // and the turn grows by plywood_creep.
-tray_roll_stiffness = 0.7e6;  // estimate: N mm per rad at a lug root, the tray with its top frame (ADR-0034); the frame is estimated at about 2e6 or more, the bare box at 0.33e6 to 0.39e6
+tray_roll_stiffness = 0.7e6;  // estimate: N mm per rad at a lug root, the tray with its top frame (ADR-0034); the grillage gives 1.46e6 to 1.61e6 with the frame, 0.67e6 to 0.75e6 bare (top-transfer-stiffness.md section 9)
 plywood_creep = 0.8;          // EN 1995-1-1, table 3.2: kdef of plywood in service class 1 (S-90)
 top_frame_bar = [20, 4];     // estimate: the trays' top frame, steel flat bar 20 x 4 laid on the side and back walls' top edges, the walls cut lower by its thickness (S5, ADR-0034)
 roll_lever = lug_u_pin - lug_u_groove;  // the side frame's groove, inboard of the pin
@@ -445,6 +458,53 @@ roll_front_lug_rise = roll_lever * roll_transfer_turns[0] - roll_front_groove;  
 roll_front_lug_rise_early = (roll_lever * roll_transfer_moments[0] - (lug_u_rail - lug_u_groove) * roll_transfer_moments[1] * (lug_span + transfer_tab_lever) / transfer_tab_lever) / tray_roll_stiffness;
 // The load alone (the hang test zeroes its gauges with the empty tray hanging), at rest, rad.
 function roll_load_turns(load_x) = [for (k = [0, 1]) let (f = (lugs[1][0] - load_x) / lug_span) tray_load * gravity / 2 * (k == 0 ? f : 1 - f) * lug_u_pin / tray_roll_stiffness];
+// --- Tray box (P-07 to P-10) and top frame (P-11 to P-13), ADR-0036, ADR-0037 ---
+// The box: a floor between four walls of 9 mm birch plywood (T-19), cut on
+// the CNC router, butt-jointed and held without glue (K-09) by wood screws
+// (H-08) through a wall's face into the next part's edge. The side walls run
+// the whole depth; the front and back walls and the floor sit between them,
+// the floor's underside flush with the walls'. The top frame (ADR-0034):
+// steel flat bar (H-13) on the side and back walls' top edges, the walls
+// cut lower by its thickness. At each back corner a plate (P-13) of flat
+// bar 40 x 4 (H-14) lies under both bars, in a notch of the walls' tops,
+// and takes the corner's moment through preloaded M4 screws (H-09) tapped
+// into it. The grillage of the stiffness study (scripts/tray-roll-grillage.py,
+// top-transfer-stiffness.md section 9) gives the loads below.
+tray_outer_width = inner_width - 2 * (strip_framing + gap);
+router_bit = 6.35;            // framing, reference fablab table (S-20): the inventory's 1/4 in end mill; inside corners of a slot get dog-bones
+router_sheet = [2400, 1200];  // framing: nesting area kept within the reference router (S-20), on a 2440 x 1220 sheet (S-23)
+router_nest_use = 0.6;        // estimate: share of a sheet that nesting fills with parts
+router_dog_overcut = router_bit / 2 * (1 - 1 / sqrt(2));   // a dog-bone in an inside corner reaches past both edges by this
+box_screw_pitch_max = 65;     // estimate: the box screws' largest pitch along a joint; the grillage spreads them at this pitch
+wood_screw_slip = [1000, 2300];  // estimate: slip modulus of one 3.5 mm screw from a plywood face into a plywood edge, low and high, N/mm; EN 1995-1-1, table 7.1, gives rho_m^1.5 d^0.8 / 30 = 1610 for timber (S-91)
+wood_screw_head = 7;          // DIN 7997, 3.5 mm: head diameter
+wood_screw_pilot = 2;         // estimate: pilot hole for a 3.5 mm screw in a birch plywood edge
+wood_screw_hole = 4;          // estimate: clearance hole in the face part, countersunk
+wood_screw_bite_min = 6;      // EN 1995-1-1, 8.3.1.2 and 8.7.1: least threaded penetration of a screw under 6 mm, in diameters (S-91); the code gives no rule for plywood edges
+wood_screw_lateral = 250;     // estimate: allowed load across a 3.5 mm screw from a 9 mm plywood face into an edge, N
+wood_screw_axial = 250;       // estimate: allowed withdrawal of a 3.5 mm screw 21 mm into a birch plywood edge, N; EN 1995-1-1, 8.7.2, gives about 2.6 kN into the face of solid timber of 630 kg/m3 (S-91); a third of it for a plywood edge, with k_mod 0.6 and gamma_M 1.2, gives about 430 N
+box_joint_axial = 45;         // estimate: the largest pull along one box screw, at rest with the load against the front (grillage, screws slipping at 1000 to 2300 N/mm: 31 to 44 N), N
+box_joint_lateral = 37;       // estimate: the largest load across one box screw, the same cases (grillage: 22 to 37 N), N
+frame_wall_screw_load = 31;   // estimate: the largest load on one screw holding a frame bar to a wall's top edge (grillage: 30 to 31 N), N
+top_frame_wall_screws = 2;    // per side bar, into the side wall's top edge between the bar's front end and the corner plate
+top_frame_back_screws = 3;    // the back bar, into the back wall's top edge between the corner plates
+top_frame_back_screw_pitch = 75;  // estimate: the back bar's screws, from the tray's middle
+top_frame_plate_bar = [40, 4];  // H-14: steel flat bar 40 x 4 for the corner plates (P-13)
+top_frame_plate = [40, 60];   // estimate: corner plate (P-13), along the depth and across the width, cut from H-14
+top_frame_plate_play = 1;     // estimate: the walls' notches longer than the plate, for the bar's width tolerance and a hand-sawn length
+top_frame_plate_screw_spacing = 28;  // estimate: the two screws of each bar on the plate
+top_frame_corner_moment = 4100;  // estimate: in-plane moment at each back corner, at rest with the load against the front, the worst case of the grillage (4095 N mm), N mm
+top_frame_corner_force = 45;  // estimate: force across the side bar at the corner, the same case (grillage: 42 to 43 N), N
+clamp_torque_m4 = 2000;       // estimate: an M4 screw tightened firmly by hand with the 2.5 mm hex key's long arm (about 30 N at 70 mm), N mm
+clamp_thread_friction = 0.14; // estimate: VDI 2230, lightly oiled steel thread (S-93)
+clamp_head_friction = 0.14;   // estimate: VDI 2230, the countersunk head in its seat (S-93)
+// VDI 2230: the preload from the torque, F = T / (0.16 P + 0.58 d2 mu_G + mu_K r_K / sin 45), the
+// countersunk head's friction at the mean radius of its cone, raised by 1 / sin 45 (S-93).
+clamp_preload_m4 = clamp_torque_m4 / (0.16 * 0.7 + 0.58 * 3.545 * clamp_thread_friction + clamp_head_friction * (screw_small_head + screw_small_hole) / 4 / sin(45));
+clamp_friction = 0.2;         // EN 1090-2, table 18, class D: surfaces as rolled, degreased (S-92)
+silicone_density = 1200;      // estimate: the mat's silicone, kg/m3
+screw_mass_head = 1;          // estimate: a screw weighs as a steel rod of its diameter, its length plus this many diameters long (the head)
+steel_density = 7850;         // kg/m3
 // Column step: the worst imbalance, one column with its trays at the
 // design load and the other empty (SC-05, R-24); tray weights cancel.
 column_imbalance = (places_per_column - 1) * tray_load * gravity;

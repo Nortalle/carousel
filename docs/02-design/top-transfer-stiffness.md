@@ -107,7 +107,7 @@ one at a creep factor of 1.0 fails it too.
 
 | Option | How | Estimate made here | Cost |
 | --- | --- | --- | --- |
-| **S5 Top frame** | Steel flat bar 20 × 4 mm laid on the side and back walls' top edges, the walls cut 4 mm lower so the tray keeps its height; screwed down into the walls with 4 mm wood screws; corners joined with preloaded M4 screws | About 2.6e6 at the front lug (the plane frame of section 2, with the bar as a spring at the wall's top: a cantilever from the back corner to the front lug, 162 mm, 395 N/mm), joints rigid | 0.40 % of a tray's inner volume (`side-strip-plan-2d.scad`), against 0.59 % left by K-02; 0.5 kg per tray; three cut parts per tray, no new screw size or tool |
+| **S5 Top frame** | Steel flat bar 20 × 4 mm laid on the side and back walls' top edges, the walls cut 4 mm lower so the tray keeps its height; screwed down into the walls with 4 mm wood screws; corners joined with preloaded M4 screws | About 2.6e6 at the front lug (the plane frame of section 2, with the bar as a spring at the wall's top: a cantilever from the back corner to the front lug, 162 mm, 395 N/mm), joints rigid. Section 9 corrects it: the bar ends where the wall slopes, and the grillage of the whole box gives 1.46e6 to 1.61e6 with rigid corners | 0.40 % of a tray's inner volume (`side-strip-plan-2d.scad`), against 0.59 % left by K-02; 0.5 kg per tray; three cut parts per tray, no new screw size or tool. Slice 2 (ADR-0036, ADR-0037): 0.55 % with the corner plates, 0.52 kg, five cut parts, 3.5 mm wood screws |
 | S5 with an angle | L 20 × 20 × 3 set in the top inner corners | Stiffer | 3.4 % of the volume: K-02 under 24 % |
 | S1 Tube frame | 20 × 20 × 2 steel tube along each side wall at mid height, bolted to both lugs' short legs | About 3.6e6 | About 3.1 % of the volume |
 | S4 Thicker boards | 12 mm walls and floor | Floor 2.4 times stiffer | 3 mm of height and 6 mm of width: K-02 under 24 % |
@@ -207,7 +207,7 @@ The ratio of the 7-day reading to the first gives the creep so far.
 
 - **At least 0.7e6 N·mm/rad, and the 7-day ratio at most 1.5:** re-tune the plays from the measured value, with the creep factor 0.8, and run the models again.
 - **At least 0.7e6, but a 7-day ratio over 1.5:** take the final creep as twice the creep at 7 days, set `plywood_creep` to it, and re-tune.
-- **Under 0.7e6:** enlarge the frame (flat bar 20 × 5, gussets at the corners), measure again, and come back to this study if it still falls short.
+- **Under 0.7e6:** first look at the frame's corners (the corner test of ADR-0037) and the box's screws, the two places where section 9 puts the give. Then enlarge the frame (flat bar 20 × 5, gussets at the corners), measure again, and come back to this study if it still falls short. This step was added by section 9.
 
 Each further tray gets a one-reading check at assembly: 10 kg against the front
 wall, the front lug's turn within 20 % of the first tray's.
@@ -229,3 +229,77 @@ wall, the front lug's turn within 20 % of the first tray's.
 
 ADR-0031's open point is closed: the lug stays screwed to the plywood wall,
 and the tray gets a top frame.
+
+## 9. The whole box: a grillage (parts slice 2)
+
+Drawing the tray's parts ([ADR-0036](../decisions/0036-join-the-tray-box-with-wood-screws-into-the-plywood-edges.md),
+[ADR-0037](../decisions/0037-join-the-top-frames-corners-with-plates-and-preloaded-screws.md))
+showed two gaps in sections 2 and 4:
+
+- **The side bar cannot reach the front lug.** In front of `side_full_x` (78.7 mm) the side wall slopes down to the front wall. A bar on its top edge therefore ends 22.7 mm behind the front lug, not at it.
+- **The plane frame of section 2 leaves out the back wall.** It treats the tray as a long section. The back wall holds the floor's back edge and the side walls' back edges in its own plane, 157.5 mm behind the front lug.
+
+`scripts/tray-roll-grillage.py` models the whole box as a grillage
+([ADR-0038](../decisions/0038-run-the-study-scripts-in-python-with-numpy-and-scipy-from-the-devcontainer.md)).
+It reads its inputs from the shared parameters, through
+`scripts/tray-roll-grillage-inputs.scad`.
+
+- **The plates.** Each plate is a grid of beams on a 12 mm mesh. Each beam carries its plate strip's bending both ways and its twist; crossed bars in each cell carry the in-plane shear.
+- **The lugs and the frame.** Each lug's short leg is a rigid patch of its side wall, as tall as the leg. The frame bars are beams on the walls' top edges, held by their screws.
+- **The joints.** The box's screwed joints are rigid, hinged, or slipping. Slipping joints are tied by each screw's slip modulus, 1000 to 2300 N/mm, one screw every 65 mm. EN 1995-1-1's table 7.1 gives about 1600 N/mm for a 3.5 mm screw in timber of this density (S-91).
+- **The loads.** The tray hangs from its lugs, with the rest moments at the roots. The 10 kg lies on the floor in front of 100 mm for the cases with the load at the front, and over the whole floor otherwise.
+- **The plywood.** It takes 9000 N/mm² in bending and 520 N/mm² in shear (EN 12369-2 as quoted by S-95). Both are estimates, like the slip modulus.
+
+Checks of the method, all printed by the script:
+
+- On a simply supported square plate under a central load, with the shear modulus of an isotropic plate, the grillage deflects 1 % more than Kirchhoff's plate.
+- Without the front and back walls, joints rigid, it gives 0.37e6, against 0.36e6 for the plane frame of section 2.
+- A mesh of 8 mm changes the results by 1 to 3 %.
+- A shear modulus of 620 N/mm² changes the bare box by 3 % and the framed tray by 1 %.
+
+| Case, front lug at rest | Roll stiffness |
+| --- | --- |
+| Bare box, joints rigid, without the front and back walls (section 2's case) | 0.37e6 |
+| Bare box, joints rigid, the back wall only | 1.32e6 |
+| Bare box, joints rigid | 1.57e6 |
+| Bare box, joints hinged | 0.95e6 |
+| Bare box, screws slipping at 1000 / 2300 N/mm | 0.67e6 / 0.75e6 |
+| With the top frame on its screws, corners rigid, box screws slipping at 1000 / 2300 N/mm | 1.46e6 / 1.61e6 |
+| The same, corners as free as the box's joints | 0.65e6 / 0.74e6 |
+
+The back wall makes most of the difference from section 2. Once the joints
+slip, they decide the bare box's figure, and the frame's corners decide what
+the frame adds: with free corners it adds nothing.
+
+The design value of 0.7e6 stands. The bare box only reaches it, before the
+creep of its screwed joints: EN 1995-1-1 doubles kdef for joints (S-90),
+where the plays carry 0.8. The framed tray has more than twice the design value. The margin covers
+what the grillage leaves out: the plywood's shear modulus, the screws' real
+slip, the lug's root in the plywood (which `lug.scad` counts apart), and the
+joints' creep.
+
+The grillage also gives the loads that ADR-0036's and ADR-0037's parts are
+checked for. The worst case is at rest with the load against the front:
+
+| Load, box screws slipping at 1000 / 2300 N/mm | At rest, load at the front | Load in the middle | Top transfer |
+| --- | --- | --- | --- |
+| Moment at each back corner of the frame | 4.10 / 4.10 N·m | 3.15 / 3.09 N·m | 3.01 / 2.99 N·m |
+| Force across the side bar at the corner | 43 / 42 N | 37 / 37 N | 34 / 34 N |
+| Largest load on a screw holding a bar to a wall | 30 / 31 N | 19 / 20 N | 19 / 18 N |
+| Largest pull along a box screw | 31 / 44 N | 23 / 25 N | 21 / 34 N |
+| Largest load across a box screw | 22 / 37 N | 14 / 23 N | 22 / 37 N |
+
+`cad/lib/parameters.scad` carries them as `top_frame_corner_moment` (4.1 N·m),
+`top_frame_corner_force` (45 N), `frame_wall_screw_load` (31 N),
+`box_joint_axial` (45 N) and `box_joint_lateral` (37 N).
+
+A first version of this section came out of a script that made the back lug's
+patch 23 mm too tall and took the plywood's shear modulus at 620 N/mm². It put
+the bare box at 0.89e6 to 1.06e6 and the framed tray at 1.64e6 to 1.85e6. The
+review corrected it ([02-openscad-modeling-parts-slice-2](../reviews/02-openscad-modeling-parts-slice-2.md), F3).
+
+What this changes:
+
+- ADR-0034 stands: the frame, the design value and the hang test. Only the estimates move. The frame's drops from 2.6e6 to 1.46e6–1.61e6, and the bare box's rises from 0.36e6 to 0.67e6–0.75e6.
+- The frame works only if its back corners are rigid. ADR-0037 joins each corner with a plate under both bars and preloaded M4 screws, and adds a corner test to the hang test's mock-up.
+- The hang test's branch under 0.7e6 (section 7) now points first at the corners and the box's screws.

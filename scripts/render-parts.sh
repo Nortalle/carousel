@@ -1,5 +1,5 @@
 #!/bin/sh
-# Render the part models and the tray-side assembly to build/parts/: a PNG
+# Render the part models and the tray assemblies to build/parts/: a PNG
 # of each, and the DXF cut files of the sheet parts. It makes the folder
 # first, and stops when a model prints an ERROR or a WARNING (OpenSCAD
 # exits 0 when an assert fails). Run it in the devcontainer, from the
@@ -29,7 +29,13 @@ render cad/parts/runner-rail.scad "$out/runner-rail.png" $view --imgsize=1400,70
 render cad/parts/runner-rail.scad "$out/runner-rail-end.png" $view --imgsize=1000,800 --camera=0,0,0,330,0,35,0 -D end_view=true
 render cad/parts/side-frame.scad "$out/side-frame.png" $view --imgsize=1400,900 --projection=o --camera=0,0,0,0,0,0,0
 render cad/assemblies/tray-side-3d.scad "$out/tray-side-3d.png" $view --imgsize=1600,1000 --camera=0,0,0,62,0,235,0
+render cad/parts/tray-box.scad "$out/tray-box.png" $view --imgsize=1400,1000 --camera=0,0,0,60,0,220,0 -D explode=25
+render cad/parts/top-frame.scad "$out/top-frame.png" $view --imgsize=1400,900 --camera=0,0,0,55,0,215,0
+render cad/assemblies/tray-3d.scad "$out/tray-3d.png" $view --imgsize=1600,1100 --camera=0,0,0,58,0,215,0
 render cad/parts/side-frame.scad "$out/side-frame.dxf" -D flat=true
 render cad/parts/runner-rail.scad "$out/runner-rail.dxf" -D flat=true
+for op in cut mark pocket; do
+  render cad/parts/tray-box.scad "$out/tray-box-$op.dxf" -D flat=true -D "op=\"$op\""
+done
 rm -f "$out/log.txt"
 echo "$out written"

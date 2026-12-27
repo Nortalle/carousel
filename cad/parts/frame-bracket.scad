@@ -36,6 +36,7 @@ screw_w = -frame_screw_drop;                           // screw height on the lo
 screw_v = [frame_bracket_length / 2 - frame_screw_spacing / 2, frame_bracket_length / 2 + frame_screw_spacing / 2];
 screw_length = frame_screw_length;
 screw_sink = frame_screw_sink;
+function frame_bracket_mass() = (2 * frame_bracket_leg - frame_bracket_thickness) * frame_bracket_thickness * frame_bracket_length * steel_density / 1e9;   // one bracket, for tray-3d.scad
 // The angle's root fillet lies in the concave corner, at the window's
 // lower outer edge. A 45 degree chamfer of at least the root radius on that
 // edge leaves the fillet touching nothing (review N3); the window's lower

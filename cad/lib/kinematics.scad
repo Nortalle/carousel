@@ -198,9 +198,9 @@ function side_wall_height(x) = x >= side_full_x ? tray_height
   : front_wall_height + (tray_height - front_wall_height) * max(0, x - tray_wall) / (side_full_x - tray_wall);
 // ADR-0031: where a lug slot comes near the sloping edge, the side wall
 // rises in a boss over the slot, so that wall_above_slot_min of plywood
-// stays above it.
+// stays above it, past the dog-bones in the slot's corners (ADR-0036).
 wall_bosses = [for (lg = lugs) [[lg[0] - lug_length / 2 - lug_slot_play - wall_above_slot_min, lg[1] - lug_slot_play],
-                                [lug_length + 2 * lug_slot_play + 2 * wall_above_slot_min, lug_thickness + 2 * lug_slot_play + wall_above_slot_min]]];
+                                [lug_length + 2 * lug_slot_play + 2 * wall_above_slot_min, lug_thickness + 2 * lug_slot_play + wall_above_slot_min + router_dog_overcut]]];
 function boss_top(x) = max(concat([0], [for (b = wall_bosses) if (x >= b[0][0] && x <= b[0][0] + b[1][0]) b[0][1] + b[1][1]]));
 function wall_top(x) = min(tray_height, max(side_wall_height(x), boss_top(x)));
 // ADR-0031: the side frame is one plywood plate (P-05) with the tray side's
@@ -217,3 +217,21 @@ frame_bosses = [for (w = frame_windows) [w[0] - [frame_edge_min, frame_edge_min]
 tray_frame_body = [[0, runner_thickness], [tray_depth, tray_height - 2 * runner_thickness]];
 hold_down = [[support_span[0] + side_full_x, place_bottom(places_per_column - 1) + tray_height + hold_down_gap],
              [support_span[1] - support_span[0] - side_full_x, hold_down_height]];
+
+// ADR-0034, ADR-0036: the trays' top frame and the box under it. The side
+// and back walls are cut lower by the bar's thickness, and again under the
+// corner plates; the side wall's slope keeps its line up to the lowered
+// top. The side bars run from side_full_x to the back; the back bar runs
+// between them; a plate lies under each back corner. Screw places, in tray
+// coordinates (x along the depth, y across from the left wall's outer face).
+tray_wall_flat = tray_height - top_frame_bar[1];
+tray_wall_notch = tray_wall_flat - top_frame_plate_bar[1];
+tray_wall_knee = tray_wall + (side_full_x - tray_wall) * (tray_wall_flat - front_wall_height) / (tray_height - front_wall_height);
+top_frame_plate_x = tray_depth - top_frame_plate[0];   // the plate's front edge
+top_frame_notch_x = top_frame_plate_x - top_frame_plate_play;   // the side wall's notch, the plate's play in front of it
+top_frame_side_screw_x = [for (k = [0 : top_frame_wall_screws - 1]) side_full_x + (k + 0.5) * (top_frame_plate_x - side_full_x) / top_frame_wall_screws];
+top_frame_back_screw_y = [for (k = [0 : top_frame_back_screws - 1]) tray_outer_width / 2 + (k - (top_frame_back_screws - 1) / 2) * top_frame_back_screw_pitch];
+// On the left plate: the side bar's two screws along its middle, the back bar's two along its middle.
+top_frame_plate_screws = let (s = top_frame_plate_screw_spacing / 2)
+  [[tray_depth - top_frame_plate[0] / 2 - s, top_frame_bar[0] / 2], [tray_depth - top_frame_plate[0] / 2 + s, top_frame_bar[0] / 2],
+   [tray_depth - top_frame_bar[0] / 2, (top_frame_bar[0] + top_frame_plate[1]) / 2 - s], [tray_depth - top_frame_bar[0] / 2, (top_frame_bar[0] + top_frame_plate[1]) / 2 + s]];

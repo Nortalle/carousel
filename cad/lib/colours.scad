@@ -16,3 +16,6 @@ colour_tray_wall = [0.91, 0.53, 0.37, 0.35];   // the tray wall, cut away, for c
 colour_carcass_cut = [0.6, 0.6, 0.6, 0.3];   // the carcass, cut away, for context in a part model
 colour_context = [0.5, 0.5, 0.5, 0.4];       // neighbouring parts of a later slice, for context (the standoffs)
 colour_base = "#c8a165";      // plywood parts on the carcass bottom: the runner rail base (P-06)
+colour_tray_box = "#e3b778";    // the tray box's plywood parts (P-07 to P-10)
+colour_frame = "#5d6d7e";      // the trays' steel top frame (P-11 to P-13)
+colour_mat = [0.85, 0.3, 0.3, 0.8];   // the silicone mat (H-12)

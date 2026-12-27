@@ -30,7 +30,8 @@
 // -D 'a2_lug_front_x=90' (A2 loops overlap in the side view),
 // -D 'a2_lug_rise=30' (the upper lug leaves the range of the top transfer loop),
 // -D 'k02_target=0.25' (K-02), -D 'strip_framing=80' (ADR-0029 strip),
-// -D 'top_frame_bar=[30, 4]' (S5, the top frame within K-02's margin).
+// -D 'top_frame_bar=[30, 4]' (S5, the top frame within K-02's margin),
+// -D 'top_frame_plate=[40, 90]' (ADR-0036, the corner plates within K-02's margin).
 
 include <../lib/kinematics.scad>   // includes parameters.scad
 
@@ -171,8 +172,13 @@ a2_tray_inner = [inner_width - 2 * (max(strip_needed("A2"), strip_framing) + gap
 frame_runs = 2 * a2_tray_inner[1] + a2_tray_inner[0];
 frame_bar_share = frame_runs * (top_frame_bar[0] - tray_wall) * top_frame_bar[1] / (a2_tray_inner[0] * a2_tray_inner[1] * item_height);
 frame_angle_share = (frame_runs - 2 * top_frame_bar[0]) * top_frame_bar[0] * top_frame_bar[0] / (a2_tray_inner[0] * a2_tray_inner[1] * item_height);
-assert(frame_bar_share <= 1 - k02_target / a2_volume, str("S5: the trays' top frame takes ", frame_bar_share, " of a tray, over what K-02 leaves"));
-echo("CHECK", "trays' top frame within what K-02 leaves of a tray's inner volume (S5, ADR-0034, K-02)", frame_bar_share, "<=", 1 - k02_target / a2_volume,
+// ADR-0036: the two corner plates lie under the bars, inside the tray where
+// they leave the walls' tops.
+frame_plate_inside = top_frame_plate[0] * top_frame_plate[1] - top_frame_plate[0] * tray_wall - tray_wall * (top_frame_plate[1] - tray_wall);
+frame_plate_share = 2 * frame_plate_inside * top_frame_plate_bar[1] / (a2_tray_inner[0] * a2_tray_inner[1] * item_height);
+assert(frame_bar_share + frame_plate_share <= 1 - k02_target / a2_volume, str("S5: the trays' top frame takes ", frame_bar_share + frame_plate_share, " of a tray, over what K-02 leaves"));
+echo("CHECK", "trays' top frame, its bars and corner plates, within what K-02 leaves of a tray's inner volume (S5, ADR-0034, ADR-0036, K-02)",
+     [frame_bar_share, frame_plate_share], frame_bar_share + frame_plate_share, "<=", 1 - k02_target / a2_volume,
      "ok; an angle in the top inner corners would take", frame_angle_share);
 echo("INFO", "against the usable depth of the design (", usable_depth, "mm) instead of the fixed base, A2 stores",
      a2_volume * reference_inner_depth / usable_depth, "; K-02 is defined on the fixed base");
