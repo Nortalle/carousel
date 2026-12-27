@@ -83,6 +83,21 @@ the pull-outs that kitchen makers rate at 30 to 55 kg
   564 mm inner width, so it cannot turn inside an existing carcass; it is a
   bought unit rather than a fablab build ([G-08](README.md#goals)); and its
   maker warns of crushing edges ([S-26](risks.md#sources)). Rejected.
+- **Up, across and down lift** (Schmid Peoplemover, Germany, three built
+  from 2001): a cabin rises a tower, crosses a railway or a road and comes
+  down the other side without stopping. It carries its own drive: two gears
+  on one rigid shaft on its roof mesh with roller-bolt rails along both
+  sides of the track, and the cabin hangs pivoted from that shaft. Rollers
+  on arms above the cabin hold it upright all the way: they run in a rail
+  along the crossing, and in the towers in a C-rail on a stabilising
+  carriage. A counterweight balances it on the vertical runs, as in an
+  ordinary lift, and a speed limiter trips a brake catch. Its design is not
+  open source, but its patent, expired according to Google Patents,
+  describes the mechanism in detail, with drawings. It solves a tray turn,
+  which the chosen stepwise paternoster does not have; what may carry over
+  is the pin-rack drive kept in step by one rigid shaft, and guides that
+  stop a hung load from swinging ([S-32](risks.md#sources)). Not a
+  candidate.
 
 ## Criteria
 

@@ -10,6 +10,7 @@ question (Q-07 in `docs/00-framing/scope.md`).
 
 ### Added
 
+- S-32 and a note in the concept study: the Schmid Peoplemover and its patent EP1051347 (expired according to Google Patents), prior art for a hung load kept level through a change of direction; not a candidate.
 - Top transfer stiffness study (`docs/02-design/top-transfer-stiffness.md`), ADR-0034 and ADR-0035 (decided by Claude on its own recommendation): the bare plywood tray rolls too much on its lugs (about 0.35e6 N·mm/rad), so each tray gets a steel top frame of flat bar 20 × 4 mm, checked against K-02's margin; the roll is carried in the side view at 0.7e6 N·mm/rad with plywood creep (kdef 0.8, EN 1995-1-1, S-90), to measure by a hang test on the mock-up of Step 2; places 1 and 2 get no tipping restraint, with a test on the mock-up; R-36.
 - SC-53 (a spill wiped from a tray in place) and R-34 (refitting the mat).
 - Tray support study (`docs/02-design/tray-support.md`), Q-12, R-32, R-33, S-86, S-87 and ADR-0032: a tray as held cannot come out without tools, so the tray stays in the unit and the user pulls out a food-contact silicone mat cut to size to clean it, K-02 at about 24.5 %; tipping is held by the existing lip and runner rail at the places a user reaches, and the lug root's stiffness is left to the parts slice, after a corner test.
