@@ -260,7 +260,7 @@ carcass_width = 600;        // framing, target cabinet table: inner width 564 = 
 strip_framing = 84;         // ADR-0029 (was 20 mm, T-19): side strip per side, tray width about 346 = 564 - 2 x (84 + 25) mm
 reference_inner_depth = 520; // framing, target cabinet table: usable inner depth (estimate); the fixed base of K-02, which does not follow usable_depth (ADR-0029)
 k02_target = 0.24;          // K-02 (ADR-0029; was 28 %): usable volume against the reference cabinet's inner volume
-shaft_plate = 6;            // estimate: plate on the carcass side carrying the shafts
+shaft_plate = 6;            // ADR-0042 (was an estimate): EN AW-5083 sheet on the carcass side, carrying the column line
 // ADR-0039: the link chain that drives a coupler runs beside it, on its
 // carcass side (the lugs sweep the pins' layer on the tray side), in a
 // shallow track routed into the shaft plate.
@@ -544,7 +544,7 @@ sprocket_tip = 0.3 * chain_pitch;  // estimate: an 08B tooth tip beyond the pitc
 chain_inner_width = 7.75;      // ISO 606 08B-1 least width between the inner plates, b1 (estimate until read on S-74); the attachments stand outside it
 roller_radius = 8.51 / 2;      // ISO 606 08B-1 roller diameter 8.51 mm (estimate until read on S-74)
 backing_width = 6;             // ADR-0040: backing guide, a strip between the inner plates on which the rollers roll: bright mild steel flat bar drilled in the fablab, a bought hardened wear strip if the mock-up shows wear (estimate)
-backing_depth = 10;            // estimate: guide depth behind the rollers, past the plates' edges to its mount
+backing_depth = 30;            // ADR-0042 (was 10, estimate): the guide's lip, a 30 x 6 mm flat bar, from the rollers into the loop, past the plates' edges to its pad
 backing_length = 3 * chain_pitch;  // estimate: guide length along the strand, centred on the mesh
 mesh_separation = 0.5;         // estimate: a tooth pushing a straight strand pushes it away by this fraction of the drive force (ISO 606 seating angles give a pressure angle of about 10 to 20 deg for 13 teeth at the tangent, up to about 34 deg as the tooth turns away)
 backing_friction = 0.07;       // estimate: effective friction of rollers rolling on the guide (bushing friction 0.1 lubricated, times the bushing to roller radius ratio, about 0.7); 0.15 if the rollers slide
@@ -608,3 +608,81 @@ assert(column_gap >= gap, "K-05: the stroke leaves less than the closing gap bet
 assert(front_wall_height > tray_wall && front_wall_height < tray_height, "front wall height out of range");
 assert(min([for (l = lugs) l[1]]) >= sprocket_radius + chain_half_width + pin_radius - gap,
        "a bottom sprocket would leave the usable height");
+
+// --- Shaft plate and the column line's mountings (ADR-0042) ---
+// One plate per side against the carcass side, carrying the column
+// loops' idlers, the couplers and the backing guides; the worm, the
+// wheel's axle, the transfer shafts and the top lug rail's standoffs are
+// left to their own slices, on zones the model keeps free.
+aluminium_yield = 240;       // EN AW-6082-T6 sheet (ADR-0042): EN 485-2 gives a least 0.2 % proof strength of about 260 N/mm2 up to 6 mm (S-99, not opened); 240 kept until it is read
+aluminium_density = 2.70e-6; // EN AW-6082, kg/mm3
+plate_margin = 2;            // estimate: the plate's outline inside the usable depth and height, each edge
+loop_relief = 1;             // estimate: depth routed under the column loops' paths (so the connecting links' clips, 20.9 mm over them, S-74, clear the plate) and under the block stubs' ends
+loop_relief_half = chain_half_width + 1;  // estimate: half-width of that relief across the chain's path, in the side view
+pad_pocket = 0.6;            // estimate: a guide's pad stands this deep in a routed pocket that locates it
+// Idler and C1/C2 stubs: a low-head cap screw through a sleeve in the
+// bearing's bore. Its head stays out of the pins' layer, which the lugs
+// sweep within 6 mm of C1's and C2's axes (ADR-0042).
+stub_screw = 8;              // DIN 7984 M8 low-head socket cap screw, class 8.8 (H-17 for the blocks, H-24 for the top idlers); K-08 allows no fourth screw size
+stub_screw_head = [13, 5];   // DIN 7984 M8: head diameter, height (S-99)
+stub_screw_core = 6.466;     // M8: minor diameter d3, ISO 724
+stub_screw_yield = 640;      // ISO 898-1 class 8.8, least lower yield strength, N/mm2
+stub_screw_lengths = [10, 12, 16, 20, 25, 30];  // DIN 7984 M8: catalogue lengths (S-99)
+stub_sleeve = [10, 8.1];     // steel sleeve in the bearing's bore, round the screw: outside and inside diameters (H-29)
+stub_bearing = [10, 26, 8];  // 6000-2RS, in every idler and coupler (ADR-0042, was 608 in ADR-0040): bore, outside diameter, width (H-18)
+stub_bearing_static = 1960;  // 6000: basic static load rating C0, N (S-99)
+stub_abutment = 14;          // estimate: the 6000's inner-ring abutment diameter: a head or a shim bears on the inner ring alone, clear of the seals (S-99)
+stub_offset_max = 1;         // estimate: a bearing's centre off its sprocket's tooth plane, taken by the sprocket's bore (drive slice)
+shim = [10, 14];             // DIN 988 shim rings 10 x 14 (H-22): between an inner ring and its seat, within the abutment
+shim_sizes = [1, 0.5, 0.3, 0.2, 0.1];  // DIN 988: thicknesses taken to make up a stack, mm
+// C3's stub: an ISO 7379 shoulder screw held in the plate and in a bridge.
+c3_shoulder = 10;            // ISO 7379 shoulder 10 mm, thread M8, class 12.9 (H-21)
+c3_head = [16, 7];           // ISO 7379, d1 = 10: head diameter, height (S-99)
+c3_thread_length = 13;       // ISO 7379, d1 = 10: the thread's length beyond the shoulder (S-99), sawn to what the plate takes
+c3_thread_gap = 1;           // the sawn thread ends this short of the plate's back face
+c3_yield = 1100;             // ISO 898-1 class 12.9, least lower yield strength, N/mm2 (S-99)
+c3_shoulder_lengths = [10, 12, 16, 20, 25, 30, 40, 50];  // ISO 7379, d1 = 10: catalogue shoulder lengths (S-99)
+c3_bearings = 2;             // C3's hub turns on two 6000-2RS side by side: it carries the link chain's pull
+c3_core_margin = 2;          // the track leaves a full-thickness core round C3's stub, inside the link chain's plates by this much
+// The blocks and their clamp screws.
+clamp_thread = 8;            // the blocks' clamp screws and the bridge's screws, M8
+clamp_head = [13, 8];        // ISO 4762 M8: head diameter, height
+clamp_screw_length = 12;     // ISO 4762 M8 x 12 (H-25): through a block (6 mm) and its washer, into the plate
+washer = [8.4, 16, 1.6];     // ISO 7089, 8 mm (H-27), under the clamp screws: bore, outside diameter, thickness
+stub_block_width = 30;       // ADR-0042: stub blocks (6 mm aluminium, from the plate's sheet), across the loop, their chain-side end round about the stub
+coupler_block_length = 135;  // a coupler block (C1, C2), along the strands
+tension_block_length = 145;  // a tension block (a bottom idler), along the loop, into it
+block_screws_coupler = [48, 66, 84, 102];   // the four M8 clamp screws' centres from the stub, along the block: their heads clear of the sprocket's teeth at the end of the travel
+block_screws_tension = [52, 70, 88, 106];
+spacer_disc = 24;            // the top idlers' spacer disc, 6 mm aluminium from the plate's sheet: the stub's shims seat on it
+chain_wear_limit = 0.03;     // estimate: the elongation at which a roller chain is replaced, 2 to 3 % (column-line.md G4)
+tension_travel = 20;         // a bottom idler's travel down its block's slots, from a new chain to the wear limit, with room to assemble
+phase_travel = 4;            // a coupler block's travel either way, beyond a quarter link (3.2 mm) for re-phasing (column-line.md G4)
+chain_pretension = 50;       // estimate: each column loop's static pretension, N
+clamp_preload = 2500;        // estimate: an M8 screw's preload into a tapped aluminium hole, tightened to about 6 N m with the hex key
+plate_slip = 0.2;            // estimate: aluminium on aluminium, dry, slip factor (one face counted)
+thread_strength = 0.6 * aluminium_yield;  // estimate: the plate's thread shear strength, N/mm2
+thread_engaged_min = 4;      // estimate: least engagement of an M8 thread in EN AW-6082-T6, 0.5 d, with each joint's load checked
+min_edge = 1.5;              // estimate: a hole's centre at least 1.5 diameters from an edge of the aluminium
+track_floor_min = 3;         // estimate: least aluminium left under the routed track
+track_margin = 2;            // estimate: the track's edge beyond the link chain's plates
+// Guides: a lip on a pad (column-line.md G1).
+guide_pad = [20, 10];        // the guide's pad, bright steel flat bar 20 x 10 mm (H-19): across the loop, across the width
+guide_pad_offset = 8;        // the pad's edge from the strand line, past the plates' edges and their clearance (column-line.md G1)
+pad_clearance = 2;           // estimate: the pad's edge clear of the chain's plates, in the side view
+guide_screw_length = 20;     // ISO 10642 M4 x 20 (H-23): through the lip and the pad into the plate under the pad's pocket; the countersunk heads centre the lip on the tapped holes
+guide_screw_inset = 8;       // the guide's two screws from its ends
+// C3's bridge.
+bridge_boss = 10;            // C3's bridge: radius of its round ends about C3's stub and the sleeves
+bridge_spacer = 19;          // steel spacer sleeve 8.4 x 14 x 19 mm (H-20) under each end of C3's bridge: it brings the bridge near C3, so the bridge takes much of C3's load
+bridge_sleeve = 14;          // the sleeve's outside diameter
+bridge_screw_length = 30;    // ISO 4762 M8 x 30 (H-26), no washer: through the bridge and its sleeve into the plate
+bridge_span = 60;            // estimate: C3's bridge, its two sleeves either side of the stub along the depth
+// The plate's fixing to the carcass side, and the zones of later slices.
+carcass_screw_length = 20;   // H-08, 3.5 x 20: through the 6 mm plate into the 18 mm carcass side, its tip 4 mm short of the outer face
+carcass_bite_min = 4;        // estimate: least bite of a 3.5 mm screw loaded across into a particleboard face, in diameters; the plate stands on the carcass bottom, so the screws take little along their axes
+wood_screw_pitch = [100, 105];  // estimate: grid of the carcass screws, which keeps every point of it free of parts, pockets and zones
+wood_screw_edge = 12;        // estimate: the grid's first row and column from the plate's edges
+wood_screws_min = 20;        // estimate: least carcass screws per plate
+reserved_wheel_margin = 30;  // estimate: room kept round the wheel's tip for its axle's bridge (handle slice)
+reserved_shaft_margin = 15;  // estimate: room kept round a transfer loop's sprocket for its shaft's bearing (transfer slice)

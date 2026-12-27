@@ -27,3 +27,7 @@ colour_dog_sweep = [0.75, 0.22, 0.17, 0.5];       // the circle a transfer loop'
 colour_carcass_side = "#b9b2a6";   // the carcass in a side view
 colour_band = [0.95, 0.85, 0.35, 0.35];   // free bands and closing gaps
 colour_lugpath = [0.63, 0.32, 0.18, 0.25];   // the band a lug sweeps
+colour_plate = "#c9ced3";      // the shaft plate (P-14), aluminium
+colour_pocket = "#9aa3ab";     // pockets, reliefs and the track routed into the shaft plate
+colour_block = "#7d8a96";      // the stub blocks and spacer discs on the shaft plate (P-15 to P-17)
+colour_reserved = [0.95, 0.85, 0.35, 0.3];   // zones kept free for a later slice

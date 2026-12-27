@@ -1,5 +1,5 @@
 // Bill of materials of the parts modelled so far (ADR-0031, ADR-0032,
-// ADR-0033, ADR-0036, ADR-0037): one ECHO row per made part (P-xx) and per bought item (H-xx),
+// ADR-0033, ADR-0036, ADR-0037, ADR-0042): one ECHO row per made part (P-xx) and per bought item (H-xx),
 // with its quantity for one unit computed from the parameters, its stock or
 // standard, the process or a supplier, and for bought items at least one
 // alternative. scripts/bom.sh turns the rows into build/bom.md. H-04 (film
@@ -13,7 +13,7 @@
 // screw size and the tool that fits it (K-08), its fablab processes (K-15)
 // and the hand tools that make it (C-03).
 //
-// Traces to: P-01 to P-13, H-01 to H-03, H-05, H-06, H-08 to H-15; SC-19,
+// Traces to: P-01 to P-20, H-01 to H-03, H-05, H-06, H-08 to H-29; SC-19,
 // SC-20, SC-21, SC-23, SC-31; ADR-0031, ADR-0032, ADR-0033, ADR-0034,
 // ADR-0036, ADR-0037; K-08, K-11, K-15; S-23, S-83, S-84, S-87, S-88, S-89.
 //
@@ -26,6 +26,7 @@
 include <../lib/kinematics.scad>   // includes parameters.scad
 use <../parts/tray-box.scad>
 use <../parts/top-frame.scad>
+use <../parts/shaft-plate.scad>
 
 sides = 2;
 lugs_per_unit = tray_count * sides * len(lugs);
@@ -46,6 +47,13 @@ frame_wood_screws = top_frame_wood_screws();     // as top-frame.scad counts the
 side_bar = round(10 * (tray_depth - side_full_x)) / 10;
 back_bar = tray_outer_width - 2 * top_frame_bar[0];
 plate_screw = top_frame_plate_screw_length();
+// The shaft plates and the column line's mountings (shaft-plate.scad, ADR-0042), per side.
+loops_per_side = 2 * len(lugs);
+guides_per_side = 2 * len(coupler_teeth);
+stubs_per_side = shaft_plate_stub_screws()[0] + shaft_plate_stub_screws()[1];   // the idlers, C1 and C2: low-head screws on sleeves
+bearings_per_side = stubs_per_side + c3_bearings;
+clamp_screws_per_side = shaft_plate_clamp_screws();               // four per coupler block (C1, C2) and per tension block
+iso4762 = ", ISO 4762, 8.8, zinc-plated";
 function flat(b) = str(b[0], " x ", b[1]);
 function m(d) = str("M", d);
 function angle(a, b, t) = str("L ", a, " x ", b, " x ", t);
@@ -79,6 +87,14 @@ rows_listed = [
    ["metal saw", "file", "drill press", "countersink"]],
   ["P-13", "top frame corner plate", tray_count * sides, "pc", str("from H-14, ", top_frame_plate[1], " mm"), "metal saw, file, drill press, M4 tap", "", "", "", [],
    ["metal saw", "file", "drill press", "taps"]],
+  ["P-14", "shaft plate", sides, "pc", str("EN AW-6082-T6 aluminium ", shaft_plate, " mm (H-16), ", shaft_plate_size()[0], " x ", shaft_plate_size()[1], " mm"),
+   "CNC router: outline, track, reliefs and pad pockets (one file per depth), small holes spot-marked; drilled and tapped M8 and M4, the wood-screw holes countersunk, on the drill press", "", "", "", ["CNC router"], ["drill press", "taps"]],
+  ["P-15", "coupler block", 2 * sides, "pc", str("from H-16, ", stub_block_width, " x ", coupler_block_length, " mm"), "CNC router (outline, slots, a mark at the stub); stub hole drilled and tapped M8", "", "", "", ["CNC router"], ["drill press", "taps"]],
+  ["P-16", "tension block", loops_per_side * sides, "pc", str("from H-16, ", stub_block_width, " x ", tension_block_length, " mm"), "CNC router (outline, slots, a mark at the stub); stub hole drilled and tapped M8", "", "", "", ["CNC router"], ["drill press", "taps"]],
+  ["P-17", "spacer disc", loops_per_side * sides, "pc", str("from H-16, diameter ", spacer_disc, " mm"), str("CNC router (outline, a mark at the centre); bore drilled ", screw_large_hole, " mm"), "", "", "", ["CNC router"], ["drill press"]],
+  ["P-18", "C3 bridge", sides, "pc", "from H-16", str("CNC router (outline, marks); holes drilled ", screw_large_hole, " and 10.2 mm"), "", "", "", ["CNC router"], ["drill press"]],
+  ["P-19", "guide lip", guides_per_side * sides, "pc", str("from H-28, ", backing_length, " mm"), "metal saw, file (the rollers' edge smooth and rounded), drill press, countersink", "", "", "", [], ["metal saw", "file", "drill press"]],
+  ["P-20", "guide pad", guides_per_side * sides, "pc", str("from H-19, ", backing_length, " mm"), "metal saw, file, drill press", "", "", "", [], ["metal saw", "file", "drill press"]],
   ["H-01", str("steel angle ", angle(lug_angle_long, lug_angle_short, lug_angle_thickness), ", EN 10056-1, S235JR"), metres(lugs_per_unit, lug_length), "m",
    "hot-rolled, cut to length", "steel stockholder (S-83)", str(angle(lug_angle_long, 65, lug_angle_thickness), ", the short leg sawn to ", lug_angle_short, " mm"), "", "", [], []],
   ["H-02", str("bright steel square bar ", rail_bar, " mm, EN 10277, S235JRC+C"), metres(sides, rail_length), "m", "cold-drawn, cut to length", "steel stockholder (S-84)",
@@ -89,8 +105,8 @@ rows_listed = [
    "the same in stainless steel A2-70", m(lug_screw), "hex key", [], []],
   ["H-06", str("countersunk socket screw ", m(frame_screw), " x ", frame_screw_length, iso10642), 2 * lugs_per_unit, "pc", "", "fastener supplier",
    "the same in stainless steel A2-70", m(frame_screw), "hex key", [], []],
-  ["H-08", str("countersunk wood screw ", wood_screw, " x ", wood_screw_length, ", zinc-plated, DIN 7997 head"), sides * (runner_base_screws + 1), "pc",
-   "the runner rail bases and one stop per side", "DIY store",
+  ["H-08", str("countersunk wood screw ", wood_screw, " x ", wood_screw_length, ", zinc-plated, DIN 7997 head"), sides * (runner_base_screws + 1 + shaft_plate_wood_screws()), "pc",
+   str("the runner rail bases, one stop per side, and ", shaft_plate_wood_screws(), " per shaft plate into the carcass side"), "DIY store",
    str("chipboard screw ", wood_screw, " x ", wood_screw_length, ", any head drive the kit's screwdriver takes"), str("wood ", wood_screw), "screwdriver", [], []],
   ["H-09", str("countersunk socket screw ", m(screw_small), " x ", flat_bar_screw, iso10642), 2 * sides + tray_count * sides * 4, "pc",
    "the top lug rail through its flat-bar standoff (the post's screw comes with the post); 4 per corner plate (P-13)",
@@ -107,7 +123,36 @@ rows_listed = [
    str("bright steel flat bar ", flat(top_frame_plate_bar), ", EN 10278"), "", "", [], []],
   ["H-15", str("countersunk wood screw ", wood_screw, " x ", box_screw_length, ", zinc-plated, DIN 7997 head"), tray_count * (box_screws + frame_wood_screws), "pc",
    str("per tray ", box_screws, " in the box and ", frame_wood_screws, " for the top frame, with ", wood_screw_pilot, " mm pilot holes"), "DIY store",
-   str("chipboard screw ", wood_screw, " x ", box_screw_length, ", any head drive the kit's screwdriver takes, its head no wider than ", wood_screw_head, " mm"), str("wood ", wood_screw), "screwdriver", [], []]];
+   str("chipboard screw ", wood_screw, " x ", box_screw_length, ", any head drive the kit's screwdriver takes, its head no wider than ", wood_screw_head, " mm"), str("wood ", wood_screw), "screwdriver", [], []],
+  ["H-16", str("aluminium sheet EN AW-6082-T6, ", shaft_plate, " mm, EN 485-2"), ceil(sides * (shaft_plate_area() + shaft_plate_small_area() / router_nest_use) * 100) / 100, "m2",
+   str("two panels cut to ", shaft_plate_size()[0], " x ", shaft_plate_size()[1], " mm and an offcut for the small parts"), "aluminium stockholder, cut-to-size panels",
+   str("EN AW-5083 or 5754 sheet ", shaft_plate, " mm: weaker, so the seats and threads fail the plate's model at their proof strength until checked again"), "", "", [], []],
+  ["H-17", str("low-head socket cap screw ", m(stub_screw), " x ", shaft_plate_stub_screws()[2], ", DIN 7984, 8.8, zinc-plated"), shaft_plate_stub_screws()[0] * sides, "pc", "the stubs of C1, C2 and the bottom idlers, into their blocks",
+   "fastener supplier", str("ISO 14580 or any low-head M8 screw whose head is at most ", stub_screw_head[1], " mm high and ", stub_abutment, " mm across"), m(stub_screw), "hex key", [], []],
+  ["H-18", str("deep groove ball bearing 6000-2RS (", stub_bearing[0], " x ", stub_bearing[1], " x ", stub_bearing[2], ")"), bearings_per_side * sides, "pc", "pressed into the idlers and couplers",
+   "bearing supplier", "6000-2Z (shields), or any maker's 6000 sealed", "", "", [], []],
+  ["H-19", str("bright steel flat bar ", flat(guide_pad), ", EN 10278, S235JRC+C"), metres(guides_per_side * sides, backing_length), "m", "cold-drawn, cut to length", "steel stockholder (S-84)",
+   str("hot-rolled flat bar ", flat(guide_pad), ", EN 10058, its faces filed flat"), "", "", [], []],
+  ["H-20", str("steel spacer sleeve 8.4 x ", bridge_sleeve, " x ", bridge_spacer, " mm"), 2 * sides, "pc", "under C3's bridge", "machine-parts supplier",
+   str("cut from steel tube ", bridge_sleeve, " x 2.5 mm (EN 10305), its ends filed square"), "", "", [], []],
+  ["H-21", str("shoulder screw ", c3_shoulder, " x ", shaft_plate_c3_screw(), ", thread ", m(stub_screw), ", ISO 7379, 12.9"), sides, "pc", str("C3's stub; the thread sawn to ", min(c3_thread_length, shaft_plate - c3_thread_gap), " mm"), "fastener or machine-parts supplier",
+   "the same, any maker", m(stub_screw), "hex key", [], []],
+  ["H-22", str("shim ring ", shim[0], " x ", shim[1], ", DIN 988, steel, in thicknesses ", shaft_plate_shim_set()), shaft_plate_shims() * sides, "pc",
+   str("set each bearing near the roller plane: per stub ", shaft_plate_shim_set(), " mm"), "fastener or bearing supplier",
+   str("thin washers ", shim[0], " x ", shim[1], " cut from steel shim stock"), "", "", [], []],
+  ["H-23", str("countersunk socket screw ", m(screw_small), " x ", guide_screw_length, iso10642), 2 * guides_per_side * sides, "pc", "each guide's lip and pad into the plate",
+   "fastener supplier", "the same in stainless steel A2-70", m(screw_small), "hex key", [], []],
+  ["H-24", str("low-head socket cap screw ", m(stub_screw), " x ", shaft_plate_stub_screws()[3], ", DIN 7984, 8.8, zinc-plated"), shaft_plate_stub_screws()[1] * sides, "pc", "the top idlers' stubs, through their discs into the plate",
+   "fastener supplier", str("ISO 14580 or any low-head M8 screw whose head is at most ", stub_screw_head[1], " mm high and ", stub_abutment, " mm across"), m(stub_screw), "hex key", [], []],
+  ["H-25", str("socket head cap screw ", m(clamp_thread), " x ", clamp_screw_length, iso4762), clamp_screws_per_side * sides, "pc", "the blocks' clamp screws",
+   "fastener supplier", "the same in stainless steel A2-70", m(clamp_thread), "hex key", [], []],
+  ["H-26", str("socket head cap screw ", m(clamp_thread), " x ", bridge_screw_length, iso4762), 2 * sides, "pc", "C3's bridge, through its sleeves into the plate",
+   "fastener supplier", "the same in stainless steel A2-70", m(clamp_thread), "hex key", [], []],
+  ["H-27", "plain washer 8.4 x 16 x 1.6, ISO 7089, steel", clamp_screws_per_side * sides, "pc", "under the clamp screws", "fastener supplier", "any maker's ISO 7089 washer 8", "", "", [], []],
+  ["H-28", str("bright steel flat bar 30 x ", backing_width, ", EN 10278, S235JRC+C"), metres(guides_per_side * sides, backing_length), "m", "cold-drawn, cut to length", "steel stockholder (S-84)",
+   str("hot-rolled flat bar 30 x ", backing_width, ", EN 10058, the rollers' edge filed smooth"), "", "", [], []],
+  ["H-29", str("steel sleeve ", shaft_plate_sleeve()[0], " x ", shaft_plate_sleeve()[1], " x ", shaft_plate_sleeve()[2], " mm"), stubs_per_side * sides, "pc", "in each stub bearing's bore, round its screw", "machine-parts supplier (bearing spacer sleeve)",
+   str("cut from precision steel tube ", shaft_plate_sleeve()[0], " x 1 mm (EN 10305-1), drilled out to ", shaft_plate_sleeve()[1], " mm, its ends filed square"), "", "", [], []]];
 assert(plate_screw == flat_bar_screw, "the corner plates' screws are no longer the length of H-09");
 
 run_glue_probe = false;

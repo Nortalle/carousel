@@ -60,10 +60,10 @@ away from it, with a force of about k times the force it drives.
 So each mesh has a **backing guide**: a strip inside the loop, behind the
 strand at the mesh, on which the rollers roll.
 
-- **Size:** 6 mm wide, between the inner plates (7.75 mm apart in ISO 606, an estimate until read on [S-74](../00-framing/risks.md#sources)), 10 mm deep behind the rollers and 38.1 mm (three links) long.
+- **Size:** 6 mm wide, between the inner plates (7.75 mm apart in ISO 606, an estimate until read on [S-74](../00-framing/risks.md#sources)), 30 mm deep behind the rollers (a lip of 30 × 6 flat bar on a pad, [ADR-0042](../decisions/0042-carry-the-column-line-on-a-routed-aluminium-shaft-plate.md); 10 mm before it) and 38.1 mm (three links) long.
 - **Room:**
-  - each guide reaches 14.3 mm from the strand, past the plates' edges and their clearance (8 mm), so its mount can reach the shaft plate without crossing the chain;
-  - it leaves 32.8 mm to the plates of the loop's other strand;
+  - each guide reaches 34.3 mm from the strand, past the plates' edges and their clearance (8 mm), so its pad can reach the shaft plate without crossing the chain;
+  - it leaves 12.8 mm to the plates of the loop's other strand;
   - no loop has two guides facing each other: f1 is guided at C1 and C3, b0 at C3 and C2, at different heights.
 - **Loss:** each backed mesh loses μ_b·k of the force it carries. μ_b is the rollers' rolling friction on the guide: the bushing friction, about 0.1 lubricated, times the bushing-to-roller radius ratio, about 0.7. That gives μ_b ≈ 0.07, an estimate, or 0.15 if the rollers slide.
 - **Efficiency:** with the mesh itself at 0.98, a backed mesh is 0.98 × (1 − 0.07 × 0.5) = 0.946.
@@ -164,10 +164,13 @@ put them, on the worm shaft at y 801.7.
 
 **C1 and C2.** They now carry torque between the two loops of a column, each
 backed like C3. They have no shaft of their own to drive. Each turns on a
-fixed stub in the shaft plate, on a 608 bearing. The forces of its two
-strands nearly cancel on it: their pulls form a couple and their separating
-forces push opposite ways. C3's stub carries the link chain's pull and the
-difference of its strands' pulls; the shaft plate's slice sizes it.
+stub on a sliding block of the shaft plate, on a 6000-2RS bearing
+([ADR-0042](../decisions/0042-carry-the-column-line-on-a-routed-aluminium-shaft-plate.md)).
+A free coupler balances in torque, so its two strands, one on each side,
+pull it the same way: their pulls add on its stub, about 755 N, while their
+separating forces push opposite ways. (This section first said the pulls
+cancel; ADR-0042 corrected it.) C3's stub carries the link chain's pull
+and its strands' pulls; the shaft plate's slice sizes it.
 
 **The holding path.** A side's whole static hold runs:
 
@@ -182,9 +185,9 @@ side's lugs then hold the trays racked, which SC-06 does not allow.
 Mitigations:
 
 - the link chain's factor of 4.5 on its peak pull;
-- guides located by dowels, not slots alone;
+- guides located by their pads in routed pockets, the lips centred by countersunk screws (ADR-0042);
 - inspection in the maintenance protocol;
-- the mock-up holds the design load with a guide loosened (open point 4).
+- the mock-up holds the design load with a guide loosened (open point 3).
 
 ### G4. Phase: each coupler is set at a height where it meets both strands
 
@@ -248,7 +251,7 @@ straight strand, 708.3; f1's top stands a rise higher. That gives
 
 - **The drift:** e × 223 mm, the same for every tray position on the straight strands: 0.22 mm for each 0.1 % of elongation.
 - **The limit:** 0.2 mm at 0.09 %, about the run-in of new chains.
-- **The remedy:** each coupler's stub and guides share one bracket, in a slot along the strands. Re-phasing moves it by half the misfit. The slot of ±3.2 mm covers any misfit, so the chains last to the usual 2 to 3 % of wear. The re-phasing is a step of the maintenance protocol, after the loops are re-tensioned.
+- **The remedy:** each coupler's stub stands on a block that slides along the strands, its guides fixed to the plate (ADR-0042; first a bracket carrying both). Re-phasing moves it by half the misfit. The slot of ±3.2 mm covers any misfit, so the chains last to the usual 2 to 3 % of wear. The re-phasing is a step of the maintenance protocol, after the loops are re-tensioned.
 - **C3:** it is not in such a loop, since no tray ties the front column to the back column, so it needs no re-phasing.
 
 ### G5. The K2 attachments are on one side only
@@ -369,37 +372,42 @@ At the worst step, the strand C3 pulls toward the rising column carries up to
 | C3's size | 36 teeth (guides press 1.14 mm); 37 teeth (push 0.88 mm); 38 teeth (push 2.90 mm) | **36 teeth** (G4): a press-in set by the guides, not a strand bent round the teeth |
 | Wheel's link to C3 | 9 to 9 teeth; 9 to 25 teeth | **9 to 25** (G3): the wheel's torque stays within its rating |
 | The flat-bar standoff | Split its root either side of the link chain; hold that part of the rail from the rail layer; route the link chain round it | **Split root** (G3): the chain keeps a straight run, the bar its full width on the tray side |
-| Wear | Replace the chains at 0.09 %; a slotted bracket for each coupler and its guides | **Slotted bracket** (G4) |
+| Wear | Replace the chains at 0.09 %; a slotted bracket for each coupler and its guides | **Slotted bracket** (G4); ADR-0042 makes it a sliding block, the guides fixed |
 | K-03 | A 1:16 worm with a 150 mm crank; 1:15 with 156 mm; 1:17; 1:20; a smaller margin | **1:16, 150 mm** ([ADR-0041](../decisions/0041-use-a-1-16-worm-and-a-150-mm-crank.md)) |
 
 ## 5. Open points
 
-For the shaft plate's slice:
+For the shaft plate's slice, settled by parts slice 3 and
+[ADR-0042](../decisions/0042-carry-the-column-line-on-a-routed-aluminium-shaft-plate.md):
 
-1. **Guide mounts:** each guide is held from inside its loop, on the carcass side, to the shaft plate, on its coupler's slotted bracket, located by dowels. Six guides a side. Wear strips replaceable on their own.
-2. **Stubs, hubs and the standoff:**
-   - C1 and C2 on stubs with 608 bearings;
-   - C3 and its 25-tooth sprocket on one hub with a 2.1 mm spacer;
+- the guides are fixed to the plate, each a 30 × 6 mm lip on a pad in a pocket;
+- C1 and C2 stand on sliding blocks, the bottom idlers on tension blocks;
+- every idler and coupler turns on 6000-2RS bearings, not 608, on low-head M8 screws clear of the pins' layer;
+- C3's stub is held by the plate's core and a bridge.
+
+For the drive's slice:
+
+1. **Hubs and the standoff:**
+   - C3 and its 25-tooth sprocket on one hub with a 2.1 mm spacer, on two 6000-2RS bearings;
+   - the 13-tooth sprockets bored for the 6000's 26 mm outer diameter, 0.5 mm off their tooth plane;
    - the 9-tooth sprocket and the wheel on one hub;
    - the flat-bar standoff's root tabs.
 
    9-tooth 05B sprockets have small bores: the 10 mm shaft is pinned, or the sprocket bolted to a plate on the hub, not keyed. That catalogue check is still to do.
-3. **Catalogue:** the 36-tooth 08B plate wheel and the 25-tooth 05B sprocket have two suppliers each ([S-98](../00-framing/risks.md#sources)), still to check on their pages. The 9-tooth 05B sprocket is still to find. A rough cost per side, at list prices to confirm:
+2. **Catalogue:** the 36-tooth 08B plate wheel and the 25-tooth 05B sprocket have two suppliers each ([S-98](../00-framing/risks.md#sources)), still to check on their pages. The 9-tooth 05B sprocket is still to find. A rough cost per side, at list prices to confirm:
    - one 36-tooth plate wheel and one 25-tooth sprocket;
    - two 13-tooth plate wheels;
-   - three 608 bearings;
-   - stubs, guides and brackets from stock.
-
-   That is small against P's two extra worm sets, about 830 a unit at S-82's prices.
+   - twelve 6000 bearings;
+   - the shaft plate (ADR-0042 and R-40: its aluminium may cost more than the rest).
 
 For the mock-up of one column pair (ADR-0022's confirmation):
 
-4. **The backed mesh:**
+3. **The backed mesh:**
    - measure μ_b·k and the separating force;
    - check C3's 1.14 mm press-in against jumping and wear;
    - hold the design load with a guide loosened.
-5. **Phase:** check the phase over a run of steps, and the re-phasing in the bracket's slot after re-tensioning.
-6. **Chordal speed:** the chordal speed variation of a 13-tooth coupler, about 2.9 %, between loops that also run over their own sprockets.
+4. **Phase:** check the phase over a run of steps, and the re-phasing by the coupler blocks after re-tensioning.
+5. **Chordal speed:** the chordal speed variation of a 13-tooth coupler, about 2.9 %, between loops that also run over their own sprockets.
 
 Still open from drive-layout.md:
 

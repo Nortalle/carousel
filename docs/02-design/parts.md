@@ -133,7 +133,7 @@ K-08's count leaves out, as the maintainer confirmed
   to measure its roll stiffness; the plays are re-tuned to it before the side
   strips are cut, and below 0.7e6 N·mm/rad the corners and the joints are
   looked at first, then the frame is enlarged ([top-transfer-stiffness.md](top-transfer-stiffness.md), [ADR-0034](../decisions/0034-fit-the-trays-with-a-steel-top-frame-and-confirm-their-roll-with-a-hang-test.md), [R-36](../00-framing/risks.md#register)).
-- The standoffs of the top lug rail and the shaft plate, the lip and its
+- The standoffs of the top lug rail (the shaft plate is slice 3), the lip and its
   hangers, the pin brackets on the chain attachments, the guard sheets, and
   the front cover of the side strip, with the access each repair above
   needs.
@@ -276,3 +276,167 @@ year, check that the corner screws are still tight.
 - The plywood's finish for the trays' inner faces (food contact beside the mat) is not chosen.
 - K-08 has no margin left: three tool types, three screw sizes.
 - For a later version: joints held by their shape (through-tenons locked by wedges, pins or the side frame; finger joints) instead of screws alone, noted in [ADR-0036](../decisions/0036-join-the-tray-box-with-wood-screws-into-the-plywood-edges.md#more-information); not studied.
+
+## Slice 3: the shaft plate and the column line's mountings
+
+Status: produced, reviewed, corrected. The plate and its mountings are set by
+[ADR-0042](../decisions/0042-carry-the-column-line-on-a-routed-aluminium-shaft-plate.md),
+decided by Claude on its own recommendation. It amends the bearings, the
+stubs, the guides and C1's and C2's mountings of
+[ADR-0040](../decisions/0040-turn-the-column-loops-through-backed-couplers-driven-at-the-middle.md),
+and corrects the loads on C1 and C2. The column line itself is in
+[column-line.md](column-line.md).
+
+The model: [`shaft-plate.scad`](../../cad/parts/shaft-plate.scad), its drive
+geometry shared with `drive-layout-2d.scad` through
+[`cad/lib/drive.scad`](../../cad/lib/drive.scad). `scripts/render-parts.sh`
+writes to `build/parts/`:
+
+- its render;
+- a cut file and a mark file per flat part;
+- one pocket file per depth of the plate.
+
+The plate carries the column line only. These come in their own slices, on
+zones the model keeps free of this slice's holes:
+
+- the wheel's axle and the worm's bearings (the handle slice);
+- the transfer loops' axles (the transfer slice);
+- the top lug rail's standoffs.
+
+### Made parts
+
+Quantities for one unit, two sides.
+
+| ID | Part | Per unit | Stock | Process | Model |
+| -- | ---- | -------: | ----- | ------- | ----- |
+| P-14 | Shaft plate | 2 | 6 mm EN AW-6082-T6 (H-16), 533 × 682 mm | CNC router: outline; reliefs 1 mm, track 2.9 mm and pad pockets 0.6 mm, one file per depth; a mark at each hole. Drill press: holes drilled and tapped M8 and M4, wood-screw holes drilled and countersunk | [`shaft-plate.scad`](../../cad/parts/shaft-plate.scad) |
+| P-15 | Coupler block | 4 | H-16, 30 × 135 mm | CNC router (outline, four slots, a mark at the stub); stub hole drilled and tapped M8 | same |
+| P-16 | Tension block | 8 | H-16, 30 × 145 mm | as P-15 | same |
+| P-17 | Spacer disc | 8 | H-16, diameter 24 mm | CNC router (outline, a mark); bore drilled 9 mm | same |
+| P-18 | C3 bridge | 2 | H-16 | CNC router (outline, marks); holes drilled 9 and 10.2 mm | same |
+| P-19 | Guide lip | 12 | H-28, 38.1 mm | Saw; file the rollers' edge smooth and round its ends; drill and countersink 2 holes | same |
+| P-20 | Guide pad | 12 | H-19, 38.1 mm | Saw, deburr; drill 2 holes | same |
+
+### The stubs
+
+The lugs sweep the pins' layer (z 71.4 to 79.4) within 6 mm of C1's and
+C2's axes, so no stub head may enter it. Each idler, C1 and C2 turns on:
+
+- a DIN 7984 low-head M8 screw (5 mm head), its head's face at z 81.4,
+  where the column layer starts;
+- a 6000-2RS bearing round a 10 mm steel sleeve on the screw, its centre
+  0.5 mm off the roller plane (the sprocket's bore takes it up);
+- 1.9 mm of DIN 988 shims 10 × 14 (1 + 0.5 + 0.3 + 0.1) between the inner
+  ring and the seat, on a block or a spacer disc.
+
+C3 turns on two 6000-2RS on an ISO 7379 10 × 25 shoulder screw. Its thread is
+sawn to 5 mm and screwed into a core of full plate inside the track. The
+bridge holds its other end, with three 1 mm shims between the bearings and
+the plate. C3 stands between the columns, where no lug passes: the bridge and
+its head stand 13.6 mm from the lugs' paths.
+
+### Figures per part
+
+The model checks these on every render, with the load factor 1.5. The loads
+take the worst lug share (column-line.md) and a pretension of 50 N a loop
+(estimate). A free coupler balances in torque, so its two strands pull it
+the same way: C1 and C2 carry 755 N. The pull from C3 to C1 or C2 runs round
+the bottom idler of the loop that links them: 876 N. The other two bottom
+idlers carry 112 N, but every tension block is made for 876 N.
+
+| Part | Check | Figure | Limit |
+| ---- | ----- | -----: | ----: |
+| P-14 | Floor left under the link chain's track | 3.1 mm | at least 3 mm |
+| P-14 | Full-plate core under C3's stub (radius) | 26.3 mm | at least 10 mm |
+| P-14 | Holes from the plate's edges | 3 d | at least 1.5 d |
+| P-14 | Carcass screws on the grid, clear of every part | 32 | at least 20 |
+| P-14 | Wood screws' bite into the 18 mm carcass side | 14 mm | 14 to 15 mm (4 d; not through it) |
+| P-14 | Plate within the reference router (K-11) | 533 × 682 mm | 2400 × 1200 mm |
+| H-17, H-24 | Stub bending at its seat, M8 core alone (876 N) | 292 N/mm² | 427 N/mm² (8.8) |
+| H-17, H-24 | Threads: top idler 4.1 mm in the plate, block stub 6 mm in its block (preload 2.5 kN and tipping) | 3.74 and 3.61 kN | 7.42 and 10.86 kN |
+| H-22 | Shims' pressure on the aluminium seat | 33 N/mm² | 160 N/mm² |
+| H-18 | The most loaded bearing, static | 1.31 kN | 1.96 kN |
+| H-18 | C3's two bearings, static, each | 1.30 kN | 1.96 kN |
+| P-15, P-16 | Blocks against slipping (four M8 at 2.5 kN, μ 0.2): tension, coupler | 1.31 and 1.13 kN | 2.0 kN |
+| P-15, P-16 | Clamp screw's thread in the plate (4.4 mm engaged) | 2.80 kN | 7.96 kN |
+| P-15, P-16 | Clamp screw heads from the sprocket's teeth, block at the end of its travel | 5.2 mm | at least 5 mm |
+| P-16 | Tension travel against the chain's wear to 3 % | 20 mm | at least 17.4 mm |
+| P-19 | Lip clear of its loop's other strand | 12.8 mm | at least 5 mm |
+| P-20 | Pad clear of the chain's plates | 2 mm | at least 2 mm |
+| H-23 | Guide's M4 screws (4.6 mm in the plate, preload and tipping) | 2.07 kN | 4.16 kN |
+| P-18 | C3's thread in the plate's core, bearing | 40 N/mm² | 160 N/mm² |
+| P-18 | Bridge screws' thread in the plate (5 mm engaged) | 3.17 kN | 9.05 kN |
+| P-18 | Sleeves clear of C3's teeth | 5 mm | at least 5 mm |
+
+### Bought items
+
+| ID | Item | Used in | Source |
+| -- | ---- | ------- | ------ |
+| H-16 | Aluminium sheet EN AW-6082-T6, 6 mm, EN 485-2 | P-14 to P-18 | aluminium stockholder, cut-to-size panels |
+| H-17 | Low-head socket cap screw M8 × 16, DIN 7984, 8.8 | stubs in the blocks (12) | fastener supplier |
+| H-18 | Ball bearing 6000-2RS, 10 × 26 × 8 | idlers and couplers (12 a side) | bearing supplier |
+| H-19 | Bright steel flat bar 20 × 10, EN 10278 | P-20 | steel stockholder (S-84) |
+| H-20 | Steel spacer sleeve 8.4 × 14 × 19 | under C3's bridge | machine-parts supplier, or cut from tube |
+| H-21 | Shoulder screw 10 × 25, M8, ISO 7379, 12.9 | C3 | fastener or machine-parts supplier |
+| H-22 | Shim ring 10 × 14, DIN 988, 1, 0.5, 0.3 and 0.1 mm | under the bearings (86) | fastener or bearing supplier |
+| H-23 | Countersunk socket screw M4 × 20, ISO 10642 | guides | fastener supplier |
+| H-24 | Low-head socket cap screw M8 × 20, DIN 7984, 8.8 | the top idlers' stubs (8) | fastener supplier |
+| H-25 | Socket head cap screw M8 × 12, ISO 4762 | the blocks' clamp screws (48) | fastener supplier |
+| H-26 | Socket head cap screw M8 × 30, ISO 4762 | C3's bridge | fastener supplier |
+| H-27 | Plain washer 8.4 × 16 × 1.6, ISO 7089 | under the clamp screws | fastener supplier |
+| H-28 | Bright steel flat bar 30 × 6, EN 10278 | P-19 | steel stockholder (S-84) |
+| H-29 | Steel sleeve 10 × 8.1 × 9.8 mm | in each stub bearing's bore | machine-parts supplier, or cut from tube |
+
+The carcass screws are H-08, 3.5 × 20 mm, 32 a plate. The idlers'
+sprockets, the couplers and the chains come with the drive's slice.
+
+### Assembly of a side
+
+Tools: the 5 and 6 mm hex keys (the 2.5 mm for the guides) and the
+screwdriver.
+
+1. Fit the top idlers: spacer disc (P-17), shims, the sprocket with its
+   bearing and sleeve, the M8 × 20 low-head screw into the plate.
+2. Fit the guides: pad (P-20) in its pocket, lip (P-19) on it, two M4 × 20
+   countersunk screws, whose heads centre the lip on the tapped holes.
+3. Fit the coupler and tension blocks with their stubs, the clamp screws
+   finger tight, the tension blocks at the top of their travel.
+4. Stand the plate on the carcass bottom against the side and drive its 32
+   wood screws.
+5. Fit C3 on its shoulder screw with its shims, then the bridge and its
+   sleeves, and tighten the bridge screws.
+6. Lay the column chains. Slide each tension block down until the loop sags
+   about 5 mm between its sprockets, then tighten its four clamp screws (the
+   key's long arm, about 6 N·m). Set C1 and C2 in phase (column-line.md, G4)
+   by sliding their blocks, then tighten them.
+
+### Repair
+
+- **A bearing.** The spare is a sprocket with its bearing pressed in at the
+  fablab, so no press is needed in the kitchen. A bottom idler's loop is
+  slackened by its tension block. A top idler or a coupler carries a loaded
+  loop: that loop is unloaded first, and how is an open point. Then take
+  out the stub's screw from the tray side and swap the sprocket. K-07's
+  15 minutes are to confirm on the mock-up (SC-28).
+- **Tension and phase after wear.** Slide the blocks as in step 6. When a
+  tension block reaches the end of its 20 mm travel, the chain has reached
+  its 3 % wear limit: replace the loop's chain. Never take a link out: that
+  shifts the loop's pins by a pitch against the other loops and racks the
+  trays (SC-06).
+- **The plate.** It is not a wear part. Its threads are M8 in aluminium:
+  tighten them by hand with the key, never with a power driver. A stripped
+  thread takes a helical insert, which this project does not stock: a
+  repair, not a wear part.
+
+### Open points
+
+- R-40: about 14 kg of aluminium at 15 to 30 EUR/kg retail may break K-12 on its own. Get a service centre's quote before ordering.
+- R-39: the reference fablab may not route aluminium. The fallbacks are a plate drilled from a template, and the link chain raised off the plate.
+- K-11 counts the aluminium panels as a third piece of sheet stock. The maintainer must settle that.
+- C3's guides press its strands in by 1.14 mm against a 1.2 mm limit. That 0.06 mm margin is finer than a router places a pocket (R-38).
+- How a loaded loop is unloaded before its top idler or coupler comes out, for the maintenance protocol (R-37).
+- The sprockets' bores take the 6000's 26 mm outer diameter, with a 0.5 mm offset, which needs a lathe: for the drive's slice.
+- The pretension (50 N), the screws' preload (2.5 kN), the slip factor (0.2) and the thread strength (0.6 of the proof strength) are estimates. The mock-up must show the blocks do not slip.
+- The bottom transfer loop's axles stand inside the chain's wrap of two bottom idlers, and the top transfer shafts have 11.3 mm outside it. Their slices must carry them from elsewhere than this plate (ADR-0042, R-37).
+- The bridge and C3's head stand in the pins' layer at mid-height between the columns. The top lug rail's further standoffs, which the side view suggested there, must keep clear of them.
+- The hex keys (2.5, 5 and 6 mm) count as one tool type for K-08.

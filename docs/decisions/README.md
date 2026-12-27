@@ -53,6 +53,7 @@ Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
 | [0039](0039-drive-each-side-with-its-own-worm-linked-behind-the-trays.md) | Drive each side with its own worm, the sides linked behind the trays | accepted |
 | [0040](0040-turn-the-column-loops-through-backed-couplers-driven-at-the-middle.md) | Turn the column loops through backed couplers driven at the middle | accepted |
 | [0041](0041-use-a-1-16-worm-and-a-150-mm-crank.md) | Use a 1:16 worm and a 150 mm crank | accepted |
+| [0042](0042-carry-the-column-line-on-a-routed-aluminium-shaft-plate.md) | Carry the column line on a routed aluminium shaft plate | accepted |
 
 ## Provisional choices
 

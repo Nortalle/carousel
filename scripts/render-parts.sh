@@ -37,5 +37,14 @@ render cad/parts/runner-rail.scad "$out/runner-rail.dxf" -D flat=true
 for op in cut mark pocket; do
   render cad/parts/tray-box.scad "$out/tray-box-$op.dxf" -D flat=true -D "op=\"$op\""
 done
+render cad/parts/shaft-plate.scad "$out/shaft-plate.png" $view --imgsize=1300,1900 --projection=o --camera=0,0,0,0,0,0,0
+for p in relief track pads; do
+  render cad/parts/shaft-plate.scad "$out/shaft-plate-$p.dxf" -D "part=\"$p\""
+done
+for p in plate coupler-block tension-block disc bridge; do
+  for op in cut mark; do
+    render cad/parts/shaft-plate.scad "$out/shaft-plate-$p-$op.dxf" -D "part=\"$p\"" -D "op=\"$op\""
+  done
+done
 rm -f "$out/log.txt"
 echo "$out written"

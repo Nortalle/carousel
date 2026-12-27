@@ -177,3 +177,10 @@ The handle forces are at ADR-0041's 1:16 worm and 150 mm crank. The formulas are
 - Revisit:
   - if the mock-up measures μ_b·k over about 0.04;
   - if C3's press-in makes the chain jump or wear.
+
+Amended by [ADR-0042](0042-carry-the-column-line-on-a-routed-aluminium-shaft-plate.md) (2026-12-27): the shaft plate is routed 6 mm aluminium. These points of this record no longer hold as written:
+
+- **Stubs and bearings:** every idler, C1 and C2 turns on a 6000-2RS bearing round a sleeve on a DIN 7984 low-head M8 screw, its head clear of the pins' layer that the lugs sweep. A 608 would need an M6 shoulder screw, a fourth screw size under K-08. C3 turns on two 6000-2RS on an ISO 7379 shoulder screw, held by the plate's core and a bridge.
+- **Loads:** a free coupler balances in torque, so the two strands' pulls add on C1's and C2's stubs (about 755 N), not cancel.
+- **Mounting and re-phasing:** C1 and C2 stand on blocks that slide ±4 mm along the strands, clamped by four M8 screws. Their guides stay fixed to the plate, 38.1 mm long, so a re-phased mesh still lies on them. This replaces the bracket in a slot.
+- **Guides:** each is a lip of 30 × 6 mm bright flat bar on a pad of 20 × 10 mm. The pad's pocket locates it, in place of dowels.
