@@ -20,6 +20,11 @@ SPDX-FileCopyrightText = "2026 Carousel contributors"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
 [[annotations]]
+path = "scripts/column-line-options.scad"   # restates the design's load formulas (R-19)
+SPDX-FileCopyrightText = "2026 Carousel contributors"
+SPDX-License-Identifier = "CERN-OHL-S-2.0"
+
+[[annotations]]
 path = ["**/*.md", "docs/**", ".claude/**", "features/**"]
 SPDX-FileCopyrightText = "2026 Carousel contributors"
 SPDX-License-Identifier = "CC-BY-SA-4.0"

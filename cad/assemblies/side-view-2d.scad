@@ -541,7 +541,7 @@ echo("INFO", "tipping at places 1 and 2 (ADR-0035, R-32):", tray_load, "kg tips 
 echo("INFO", "mountings: runner rail in its base on the carcass bottom (P-04, P-06) and lip hung from the top rail, in the runner layer;",
      "top lug rail on two standoffs from the shaft plate, a post under its back end and a flat bar under its front part (checked);",
      "the guard islands inside the lug loops",
-     "take standoffs through the gap between the columns too, at mid height (part design, Step 2)");
+     "further standoffs at mid height must keep clear of C3 and its link chain between the columns (drive-layout-2d, ADR-0040)");
 echo("INFO", "closing gaps of the transfer supports and their guard (ADR-0023, ADR-0028): runner landing on the runner rail,",
      "tab rising under the lip and passing the lip ends, back lug reaching the top lug rail ends, front lug passing under the",
      "rail's flat-bar standoff and rising to", part_clearance, "mm under it at the back top place (", part_clearance - worst_pin_error,

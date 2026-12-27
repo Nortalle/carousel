@@ -145,7 +145,8 @@ K-08's count leaves out, as the maintainer confirmed
 - The friction estimates (0.15 greased steel, 0.18 plywood edges on
   UHMW-PE) leave the transfers a third of their margin at 1:2
   ([R-30](../00-framing/risks.md#register)); the worm's column step is at
-  16.7 N against 17 N ([ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md)).
+  16.7 N against 17 N ([ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md); 16.5 N with the column line of ADR-0040 and the
+  1:16 worm and 150 mm crank of [ADR-0041](../decisions/0041-use-a-1-16-worm-and-a-150-mm-crank.md)).
 
 ## Slice 2: the tray box and its top frame
 

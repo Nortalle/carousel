@@ -1,5 +1,6 @@
-// Drive train of the stepwise paternoster: handle, selector lever, worm to
-// the column shafts and chain ratio to the transfer shafts, with the
+// Drive train of the stepwise paternoster: handle, selector lever, worm and
+// column line (a link chain to the middle coupler C3, the couplers C1 and
+// C2) to the column loops, and chain ratio to the transfer shafts, with the
 // handle force of each motion (K-03, with the design margin of ADR-0030)
 // and the time to bring any tray to the front (K-01). A 2D diagram of the
 // chain of parts and a bar of the time budget; checks run on every render
@@ -7,28 +8,34 @@
 // Assumptions: one worm per side, the two linked by a chain behind the
 // back trays (ADR-0039); the handle reaches the worm shafts through a
 // chain, and the far side's worm may carry nearly all the load; each wheel
-// turns its side's loops through the column line proposed in
-// docs/02-design/drive-layout.md (a link chain and couplers, C1 with the
-// column sprockets' teeth), so one wheel turn is one step; the transfer
-// shafts run through their own stages (a proposal), not through the worm.
+// turns its side's loops through a link chain to the middle coupler C3 and
+// the couplers C1 and C2, a backing guide behind each strand at a mesh, so
+// the two columns' weights meet in the couplers (ADR-0040; a 1:16 worm and
+// a 150 mm crank, ADR-0041; the wheel's
+// torque is column_wheel_torque in parameters.scad, its turns a step
+// wheel_turns_per_step); the transfer shafts run through their own stages
+// (a proposal), not through the worm.
 //
 // Traces to: SC-03, SC-04, SC-05, SC-06; F3, F4 of
 // docs/02-design/mechanism.md; ADR-0020, ADR-0021, ADR-0022, ADR-0025,
-// ADR-0027, ADR-0028, ADR-0030, ADR-0039; D-13, D-17; K-01, K-03, K-18; R-03,
-// R-24, R-27, R-28, R-30, R-37; S-72 (worm efficiency), S-82 (worm set).
+// ADR-0027, ADR-0028, ADR-0030, ADR-0039, ADR-0040, ADR-0041; D-13, D-17; K-01, K-03,
+// K-18; R-03, R-24, R-27, R-28, R-30, R-37, R-38; S-72 (worm efficiency), S-82 (worm set).
 //
 // Estimates used (see cad/lib/parameters.scad): handle speed, handle-side,
-// column-drive and transfer efficiencies, the worm's starting friction,
+// column-drive (coupler mesh, backing friction, mesh separation) and
+// transfer efficiencies, the worm's starting friction,
 // chain friction, lever action time, tray load, mass and sliding
 // friction, the load's centre of gravity, lug positions.
 //
 // Breaking runs (each must stop with ERROR):
-//   -D 'worm_ratio=12'            (column force over the K-03 margin)
+//   -D 'worm_ratio=12'            (no such wheel in S-82: its rating is unknown)
 //   -D 'worm_friction_start=0.21' (column force over the K-03 margin)
+//   -D 'backing_friction=0.17'    (wheel torque over its rating: rollers dragging on the backing guides; sliding, 0.15, passes the rating but not the K-03 margin)
+//   -D 'backing_friction=0.09'    (column force over the K-03 margin)
 //   -D 'transfer_ratio=1.2'       (transfer force over the K-03 margin)
 //   -D 'slide_friction=0.3'       (transfer force over the K-03 margin: a dry top lug rail)
 //   -D 'uhmw_friction=0.3'        (transfer force over the K-03 margin)
-//   -D 'handle_speed=0.9'         (K-01: 70.5 s)
+//   -D 'handle_speed=0.9'         (K-01: 74.0 s)
 //   -D 'worm_diameter=20'         (lead angle over the running friction angle, R-28)
 //   -D 'worm_wheel_rating=8'      (wheel torque over the rating)
 //   -D 'worm_ratio=14.5'          (not a whole number of wheel teeth)
@@ -57,7 +64,7 @@ cycles_short = max(shorter);
 cycles_long = max(longer);
 
 // --- Turns of the handle ---
-column_turns = worm_ratio * links_per_pitch / sprocket_teeth;          // per step: the wheel turns with the sprocket
+column_turns = worm_ratio * wheel_turns_per_step;                       // per step: the wheel turns with C3 through the link chain (ADR-0040)
 transfer_turns = transfer_ratio * transfer_links_per_stroke / transfer_sprocket_teeth;  // per stroke
 transfer_sprocket_radius = transfer_sprocket_diameter / 2;
 
@@ -73,7 +80,7 @@ worm_efficiency_run = worm_eta(rho_run);
 
 // --- Handle forces, N (torques in N mm) ---
 force_limit = handle_force_max * force_margin;
-column_torque = (column_imbalance + chain_friction * column_carried) * sprocket_radius / column_drive_efficiency;
+column_torque = column_wheel_torque;   // parameters.scad: the two columns' weights through the couplers (ADR-0040)
 column_force = column_torque / (worm_ratio * worm_efficiency_start * handle_efficiency) / crank_radius;
 column_force_run = column_torque / (worm_ratio * worm_efficiency_run * handle_efficiency) / crank_radius;
 transfer_torque = (bottom_slide_force + top_slide_force) * transfer_sprocket_radius;
@@ -102,7 +109,7 @@ if (run_checks) {
   assert(abs(column_shaft_turns - round(column_shaft_turns)) < 1e-6 && abs(transfer_shaft_turns - round(transfer_shaft_turns)) < 1e-6,
          str("a motion ends part way through a turn of its output shaft (", column_shaft_turns, ", ", transfer_shaft_turns, "): the interlock has no fixed end position (ADR-0021)"));
   assert(worm_ratio == round(worm_ratio), str("a single-start worm ratio is a whole number of wheel teeth, not ", worm_ratio));
-  echo("CHECK", "each motion ends on whole turns of its output shaft, where the interlock reads its end (ADR-0021); whole worm ratio",
+  echo("CHECK", "each motion ends on whole turns of its output shaft (the column sprockets, C1 and C2; the transfer shafts), where the interlock must read its end (ADR-0021); single-start worm of whole teeth",
        [column_shaft_turns, transfer_shaft_turns], worm_ratio, "ok");
 
   assert(worm_lead < rho_run, str("R-28: lead angle ", worm_lead, " degrees at or over the running friction angle ", rho_run,
@@ -172,8 +179,8 @@ module diagram() {
           "; ", fmt(column_torque / 1000, 2), " N m on the wheel"), colour_column_path);
   box(x[2], row_transfer, w[2], str("Transfer stage 1:", transfer_ratio),
       str("eta ", fmt(transfer_efficiency, 2), "; ", fmt(transfer_torque / 1000, 2), " N m on the shafts"), colour_transfer_path);
-  box(x[3], row_column, w[3], str("Column shafts, ", sprocket_teeth, "-tooth"),
-      str(column_turns, " turns a step, peak ", fmt(column_force), " N at the handle"), colour_column_path);
+  box(x[3], row_column, w[3], str("Link chain ", link_sprocket_teeth, ":", coupler_link_teeth, " to C3; couplers ", coupler_teeth[0], "/", coupler_teeth[1], "/", coupler_teeth[2]),
+      str(fmt(column_turns, 2), " turns a step, peak ", fmt(column_force), " N at the handle"), colour_column_path);
   box(x[3], row_transfer, w[3], str("Transfer shafts, ", transfer_sprocket_teeth, "-tooth"),
       str(transfer_turns, " turns a stroke, peak ", fmt(transfer_force), " N at the handle"), colour_transfer_path);
   mid = box_h / 2;

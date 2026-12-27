@@ -83,6 +83,6 @@ The mock-up of one column pair runs SC-05 and SC-06 with uneven loads, in both d
 
 ## More information
 
-Research on suppliers, 2026-12-26: Origin (Japan) locking clutches lock only 0.2 N·m; NTN and NSK seat-lifter clutches were found only as patents; no 3D-printable bidirectional lock was found. Review: [02-architecture-and-adr-0021-0022](../reviews/02-architecture-and-adr-0021-0022.md). Later: [ADR-0030](0030-set-the-drive-ratios-and-k-01-at-70-s.md) sets the worm at 1:15, module 2, and recalculates the time budget (61.2 s, K-01 70 s).
+Research on suppliers, 2026-12-26: Origin (Japan) locking clutches lock only 0.2 N·m; NTN and NSK seat-lifter clutches were found only as patents; no 3D-printable bidirectional lock was found. Review: [02-architecture-and-adr-0021-0022](../reviews/02-architecture-and-adr-0021-0022.md). Later: [ADR-0030](0030-set-the-drive-ratios-and-k-01-at-70-s.md) sets the worm at 1:15, module 2, and recalculates the time budget (61.2 s, K-01 70 s); [ADR-0041](0041-use-a-1-16-worm-and-a-150-mm-crank.md) later sets it at 1:16, the lead angle and so the self-locking unchanged.
 
 Amended by [ADR-0039](0039-drive-each-side-with-its-own-worm-linked-behind-the-trays.md) (2026-12-27): each side has its own self-locking worm, the two linked by a chain behind the back trays; no shaft crosses the cabinet. How each wheel turns its side's loops is proposed in drive-layout.md, not decided.

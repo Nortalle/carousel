@@ -56,7 +56,7 @@ pin_support_error_max = 2.5; // estimate: height error a pin may give a lug
 // link's joints. The K2 attachment face is 8.9 mm off that line (S-78); a
 // pin left there is about 3 to 5 mm off its height at a sprocket tangent.
 pin_offset = 0;              // pin centre off its link's line, to the left of the chain's travel
-attachment_face = 8.9;       // S-78: the K2 attachment's face off its link's line
+attachment_face = 8.9;       // S-78: the K2 attachment's face off its link's line (h4); kept for the pin-bracket slice
 pin_level_band = 1;          // a pin within this of the support error limit counts as at the lug's level
 // Transfer supports (ADR-0028), fixed, carrying a tray during a transfer
 // once its lugs leave their pins, all in the guarded side strips: at the
@@ -116,19 +116,19 @@ gravity = 9.81;              // m/s2
 // the worm shafts and the transfer shafts through chains (ADR-0039).
 handle_force_max = 20;       // K-03, N
 force_margin = 0.85;         // ADR-0030: each motion is sized to at most 85 % of K-03 at the estimated values
-crank_radius = 135;          // ADR-0039 (was 125 mm, ADR-0030; 80 mm, estimate): handle radius, to recheck once the column line and the handle's place are decided
+crank_radius = 150;          // ADR-0041 (was 135 mm, ADR-0039; 125 mm, ADR-0030; 80 mm, estimate): handle radius, provisional until the handle's place is decided
 handle_speed = 1;            // estimate: handle turns per second at the K-03 force
 link_chain_efficiency = 0.97;  // estimate: one 05B link chain stage (handle chain, cross chain; ADR-0039)
 screw_pair_efficiency = 0.85;  // estimate: a crossed helical (screw) gear pair, sliding contact (transfer line proposed in drive-layout.md)
 handle_efficiency = 0.95 * link_chain_efficiency * link_chain_efficiency;  // estimates: handle-shaft bearings and the selector's dog clutch (0.95), the handle chain, then the cross chain to the far side's worm, which may carry nearly all the load (ADR-0039)
-worm_ratio = 15;             // ADR-0030: HPC Europe PWG2.0-15-1 wheel, 15 teeth, single start (S-82)
+worm_ratio = 16;             // ADR-0041 (was 15, ADR-0030): HPC Europe PWG2.0-16-1 wheel, 16 teeth, single start (S-82)
 worm_module = 2;             // S-82
-worm_diameter = 25;          // S-82: reference diameter of the PW2.0-1 worm (centre distance 27.5 mm, wheel 30 mm)
-worm_wheel_rating = 11.30;   // S-82: wheel torque, N m, at 100 r/min, a guide value
+worm_diameter = 25;          // S-82: reference diameter of the PW2.0-1 worm (centre distance 28.5 mm with the 16-tooth wheel, 32 mm)
+worm_wheel_ratings = [[15, 11.30], [16, 12.69], [20, 19.29]];  // S-82: PWG2.0-<teeth>-1 wheel torque, N m, at 100 r/min, guide values (the 20-tooth from the reviewer of ADR-0041)
+worm_wheel_rating = let (m = [for (w = worm_wheel_ratings) if (w[0] == worm_ratio) w[1]]) len(m) == 1 ? m[0] : 0;  // 0 (fails the rating check) for a wheel not listed
 worm_guide_lead = 4.1;       // S-72: a single-start worm at a 4 deg 6 min lead...
 worm_guide_efficiency = 0.45; // S-72: ...has a guide efficiency of 0.45 running; the running friction angle follows
 worm_friction_start = 0.18;  // estimate: effective flank friction at start under load, steel on bronze, lubricated
-column_drive_efficiency = 0.97 * pow(0.98, 3);  // estimates for the proposed column line (drive-layout.md): the link chain from the wheel to C1 (0.97), then 0.98 a coupler (two chain meshes); the worst loop, the back column's back lug, is reached through three couplers
 chain_friction = 0.03;       // estimate: chain and sprocket-bearing losses of the column loops, as a fraction of the weight they carry
 transfer_ratio = 2;          // ADR-0033 (was 1.5, ADR-0030): handle turns per transfer sprocket turn (for example a 10-tooth sprocket driving a 20-tooth one)
 transfer_efficiency = 0.95 * link_chain_efficiency * screw_pair_efficiency * link_chain_efficiency;  // estimates for the transfer line proposed in drive-layout.md (was 0.85): bearings and dog clutch, the handle chain, a screw-gear pair, a cross chain to the far side
@@ -519,23 +519,41 @@ clamp_friction = 0.2;         // EN 1090-2, table 18, class D: surfaces as rolle
 silicone_density = 1200;      // estimate: the mat's silicone, kg/m3
 screw_mass_head = 1;          // estimate: a screw weighs as a steel rod of its diameter, its length plus this many diameters long (the head)
 steel_density = 7850;         // kg/m3
-// --- Drive layout (study docs/02-design/drive-layout.md, ADR-0039) ---
+// --- Drive layout (studies docs/02-design/drive-layout.md and column-line.md; ADR-0039, ADR-0040) ---
 // No shaft can cross the cabinet's width: the closing gaps of D-10 fill the
 // bands above, below and in front of the trays, and the back gap leaves
 // too little depth for a sprocket. So each side has its own worm, its
 // shaft along the depth in the top band of the strip, and a chain behind
 // the back trays, on sprockets on the worm shafts, links the two sides
-// (ADR-0039). Proposed, not decided: couplers, sprockets set between facing
-// strands of two loops that move opposite ways, tie the four column loops
-// of a side, and a link chain brings the wheel's torque to coupler C1.
-link_sprocket_teeth = 9;       // ISO 606 05B, the smallest the project allows (9 teeth, as for the loops)
-coupler_teeth = [13, 37, 13];  // proposal: 08B plate wheels for couplers C1 (front column), C3 (between the columns), C2 (back column), chosen to match the strand gaps
-coupler_y = [650, 470, 650];   // estimate: coupler centres, on the straight strands of both loops
+// (ADR-0039). Couplers, 08B plate wheels set between facing strands of two
+// loops that move opposite ways, tie the four column loops of a side, with
+// a backing guide behind each strand at the mesh; a link chain brings the
+// wheel's torque to the middle coupler C3, so the two columns' weights
+// meet in the couplers, ahead of the self-locking worm (ADR-0040).
+link_sprocket_teeth = 9;       // ISO 606 05B, the smallest the project allows (9 teeth, as for the loops): the link chain's sprocket on the wheel's shaft
+coupler_link_teeth = 25;       // ADR-0040: the link chain's 05B sprocket on C3, so the wheel turns about once a step (36 / 13 x 9 = 24.9 teeth) and its torque stays within its rating
+coupler_teeth = [13, 36, 13];  // ADR-0040: 08B plate wheels for couplers C1 (front column), C3 (between the columns) and C2 (back column), in depth order, chosen to match the strand gaps; C3's 36 teeth (a usual size, S-98) leave a gap its guides close, 37 would push the strands out
+coupler_y = [649.95, 472.15, 649.95];  // ADR-0040: coupler centres on the straight strands, each set at the height nearest 650 or 470 (estimates) where it meets the rollers of both strands (drive-layout-2d prints them)
+driven_coupler = 1;            // ADR-0040: the link chain drives C3, which meshes one loop of each column
+loop_meshes = [[3, 1], [1, 3]];  // ADR-0040: chain meshes from the driven coupler to each loop, [front column, back column] x [lug 0 loop, lug 1 loop]: from C3, the far loop (lug 0 front, lug 1 back) through C1 or C2, the near one directly; [[1, 1], [3, 5]] with C1 driven
 coupler_push_max = 1;          // estimate: how far a coupler may push each strand out of its line
+coupler_press_max = 1.2;       // estimate: how far a coupler's backing guides may press each strand in, onto its teeth, where the strand gap is wider than its pitch diameter: set by the guide's place, not the teeth, so allowed a little more than a push
+coupler_phase_max = 0.2;       // estimate: height misfit between the two strands' rollers that a coupler may take up in its tooth gaps
 mesh_half = chain_pitch;       // estimate: straight strand needed above and below a coupler's centre
 sprocket_tip = 0.3 * chain_pitch;  // estimate: an 08B tooth tip beyond the pitch circle
+chain_inner_width = 7.75;      // ISO 606 08B-1 least width between the inner plates, b1 (estimate until read on S-74); the attachments stand outside it
+roller_radius = 8.51 / 2;      // ISO 606 08B-1 roller diameter 8.51 mm (estimate until read on S-74)
+backing_width = 6;             // ADR-0040: backing guide, a strip between the inner plates on which the rollers roll: bright mild steel flat bar drilled in the fablab, a bought hardened wear strip if the mock-up shows wear (estimate)
+backing_depth = 10;            // estimate: guide depth behind the rollers, past the plates' edges to its mount
+backing_length = 3 * chain_pitch;  // estimate: guide length along the strand, centred on the mesh
+mesh_separation = 0.5;         // estimate: a tooth pushing a straight strand pushes it away by this fraction of the drive force (ISO 606 seating angles give a pressure angle of about 10 to 20 deg for 13 teeth at the tangent, up to about 34 deg as the tooth turns away)
+backing_friction = 0.07;       // estimate: effective friction of rollers rolling on the guide (bushing friction 0.1 lubricated, times the bushing to roller radius ratio, about 0.7); 0.15 if the rollers slide
+coupler_mesh_efficiency = 0.98;  // estimate: one coupler mesh (one strand), as a sprocket
+coupler_link_gap = 2.1;        // estimate: spacer between a coupler and its link sprocket, which puts the link chain clear of the worm over the wheel
+drive_side_clearance = 1;      // estimate: least gap in the side view between two drive parts that overlap across the width
+standoff_tab_min = 20;         // estimate: least width of each root tab of the top lug rail's flat-bar standoff, either side of the link chain (ADR-0040)
 worm_tip_diameter = worm_diameter + 2 * worm_module;   // S-82: PW2.0-1
-wheel_tip_diameter = worm_ratio * worm_module + 2 * worm_module;  // S-82: PWG2.0-15-1, pitch 30 mm
+wheel_tip_diameter = worm_ratio * worm_module + 2 * worm_module;  // S-82: PWG2.0-16-1, pitch 32 mm
 worm_centre_distance = (worm_diameter + worm_ratio * worm_module) / 2;
 worm_wheel_width = 10;         // estimate: wheel face width (to take from the set chosen)
 worm_length = 40;              // estimate: worm length along its shaft
@@ -546,6 +564,30 @@ cross_chain_x = 549;           // estimate: plane of the chain across the width,
 // design load and the other empty (SC-05, R-24); tray weights cancel.
 column_imbalance = (places_per_column - 1) * tray_load * gravity;
 column_carried = tray_count * tray_weight;   // every tray loaded, for the chain losses
+column_rising = (places_per_column - 1) * tray_weight;           // the loaded column, rising
+column_falling = (places_per_column - 1) * tray_mass * gravity;  // the other column, its trays empty, falling
+// The wheel's torque in the worst column step (ADR-0040): each column hangs
+// on its two loops, shared by the trays' centre of gravity (lug_share), the
+// worst putting the loads against the wall nearest the far loop; the rising
+// column takes its weight through the couplers, the falling one gives its
+// weight back through them, every chain mesh losing to its backing guide,
+// so the two weights meet ahead of the worm; the link chain's loss on top,
+// its sprockets setting the lever. Each loop also takes a quarter of the
+// chain losses. Every tray's weight is put on one side (a lopsided load):
+// conservative for one wheel, the same for the handle.
+assert(driven_coupler == 1 ? loop_meshes == [[3, 1], [1, 3]] : driven_coupler == 0 ? loop_meshes == [[1, 1], [3, 5]] : false,
+       "loop_meshes does not follow driven_coupler (C3: [[3, 1], [1, 3]]; C1: [[1, 1], [3, 5]])");
+coupler_mesh = coupler_mesh_efficiency * (1 - backing_friction * mesh_separation);
+loop_friction = chain_friction * column_carried / 4;
+driven_coupler_radius = chain_pitch / (2 * sin(180 / coupler_teeth[driven_coupler]));
+wheel_lever = driven_coupler_radius * link_sprocket_teeth / coupler_link_teeth;   // chain force on the driven coupler to torque on the wheel (the 05B stage's average lever)
+wheel_turns_per_step = links_per_pitch / coupler_teeth[driven_coupler] * coupler_link_teeth / link_sprocket_teeth;
+empty_share = [for (k = [0, 1]) let (f = (lugs[1][0] - tray_depth / 2) / (lugs[1][0] - lugs[0][0])) k == 0 ? f : 1 - f];
+loaded_share = [[for (k = [0, 1]) lug_share(load_cog_front, k)], [for (k = [0, 1]) lug_share(tray_depth - load_cog_front, k)]];  // front column: loads at the front wall; back column: at the back wall
+function column_need(c) = sum_widths([for (k = [0, 1]) (column_rising * loaded_share[c][k] + loop_friction) / pow(coupler_mesh, loop_meshes[c][k])]);
+function column_give(c) = sum_widths([for (k = [0, 1]) (column_falling * empty_share[k] - loop_friction) * pow(coupler_mesh, loop_meshes[c][k])]);
+column_wheel_torque = wheel_lever / link_chain_efficiency * max(column_need(0) - column_give(1), column_need(1) - column_give(0));
+column_drive_efficiency = (column_imbalance + chain_friction * column_carried) * wheel_lever / column_wheel_torque;  // the line's equivalent efficiency against the plain imbalance and chain losses (ADR-0030's form), the lug shares included
 
 assert(gap >= 25, "K-05: the closing gap must be at least 25 mm");
 assert(rail_support_min > fork_play, "a lug borne over less than the fork play could slip off its support");

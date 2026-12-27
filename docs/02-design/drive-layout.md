@@ -8,7 +8,11 @@ shaft plate's holes depend on it. It records three things:
 - the part that is decided, [ADR-0039](../decisions/0039-drive-each-side-with-its-own-worm-linked-behind-the-trays.md): one worm per side, the sides linked behind the trays;
 - the leading proposal for the rest, with its open points: the column line, the transfer line and the handle.
 
-Model: [drive-layout-2d.scad](../../cad/assemblies/drive-layout-2d.scad), side view of one strip at rest, 23 checks, 11 breaking runs.
+The column line proposed here (F2, F3) was then studied in [column-line.md](column-line.md) and
+decided, with changes, in [ADR-0040](../decisions/0040-turn-the-column-loops-through-backed-couplers-driven-at-the-middle.md). Those sections keep the proposal as it
+stood, each with a note; the figures elsewhere follow the current model.
+
+Model: [drive-layout-2d.scad](../../cad/assemblies/drive-layout-2d.scad), side view of one strip at rest, 30 checks, 14 breaking runs (with the column line of ADR-0040).
 The forces are in [drive-train-2d.scad](../../cad/assemblies/drive-train-2d.scad). The figures below come from those two models
 with the parameters of [parameters.scad](../../cad/lib/parameters.scad). Lengths are in mm:
 
@@ -68,22 +72,26 @@ of, under, over or behind the trays.
 So **each side drives its column loops through its own worm**:
 
 - **Worm shafts:** along the depth in the strip's top band, at y 801.7.
-- **Wheels:** above the front column, at (126.5, 774.2).
+- **Wheels:** above the middle coupler C3, at (280, 773.2) with the 16-tooth wheel of [ADR-0041](../decisions/0041-use-a-1-16-worm-and-a-150-mm-crank.md) ([ADR-0040](../decisions/0040-turn-the-column-loops-through-backed-couplers-driven-at-the-middle.md); above the front column, at (126.5, 774.2), before it).
 - **Cross chain:** an 05B chain ([S-97](../00-framing/risks.md#sources)) across the cabinet, behind the back trays in the plane x 549, on a 9-tooth sprocket on each worm shaft. It passes 30.7 mm behind the trays, 8.4 mm behind the top transfer's dogs and 4.7 mm in front of the back allowance.
 
-In the side view the worm overlaps the top transfer's dog sweep by 16.8 mm.
-The width keeps them apart: the worm (z 74 to 103) and the cross chain's
-sprocket (z 73.2 to 103.8) stay 1.8 mm clear of the transfer layer and its
-dogs.
-
-The shaft plate is routed for the worm (1.7 mm deep) and the cross chain's
-sprocket (2.5 mm), within half its 6 mm.
+In the side view the worm stands over the top transfer loop. The width
+keeps them apart: the worm (z 71.4 to 100.4) stays 2 mm clear of the
+transfer layer and its dogs. The cross chain's sprocket (z 70.6 to 101.2)
+stands behind the dogs' sweep. ADR-0040 moved both 2.6 mm toward the tray,
+so that the worm clears the link chain over the wheel; neither now reaches
+the shaft plate.
 
 Each worm must still be rated for nearly the whole column torque, since a
 lopsided load can put almost all of it on one side. That doubles the worm
 sets ([K-12](../00-framing/README.md#success-criteria), [Q-04](../00-framing/scope.md#open-questions)).
 
 ### F2. Couplers between facing strands (proposal)
+
+> Decided with changes in [ADR-0040](../decisions/0040-turn-the-column-loops-through-backed-couplers-driven-at-the-middle.md) ([column-line.md](column-line.md)): a backing guide
+> behind each strand at each mesh, the wheel driving C3, C3 with 36 teeth,
+> and each coupler set at the height where it meets the rollers of both
+> strands (column-line.md, G4). The lugs stay as ADR-0026 set them.
 
 The four column loops of a side all turn the same way (clockwise in the side
 view). Facing strands of two loops therefore move in opposite directions. A
@@ -112,6 +120,10 @@ What it does not show, so the couplers stay a proposal:
 4. **C3** has no exact catalogue size: 37 teeth push each strand 0.88 mm out of line.
 
 ### F3. The link chain from the wheel to C1 (proposal)
+
+> Replaced by [ADR-0040](../decisions/0040-turn-the-column-loops-through-backed-couplers-driven-at-the-middle.md): the link chain runs from the wheel, above C3,
+> down the middle to a 25-tooth sprocket on C3; the width stack is that of
+> column-line.md, G6. The text below is the proposal as it stood.
 
 An 05B link chain on 9-tooth sprockets ([S-97](../00-framing/risks.md#sources)) runs from the wheel's shaft down
 the front corridor to C1, 5.2 mm clear of the front loops' plates.
@@ -171,11 +183,15 @@ chain) stays in `transfer_efficiency` until part 2.
 
 The handle's place is open, with three facts known:
 
-- **K-16 and the plinth:** with a 135 mm crank, the handle axis must stand at 515 mm or more above the floor for K-16's 380 mm. The plinth varies from 100 to 150 mm (AS-07), so the axis must be placed from the floor, not from the carcass.
-- **The flap:** the top place's flap ([ADR-0024](../decisions/0024-open-the-top-place-with-a-transparent-drop-down-flap.md)) opens forwards from about 658 mm (with a 120 mm plinth). A crank in front of the cabinet's face must stay clear of it, or be locked while it is open ([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md)).
-- **The overhang:** a crank whose axis lies in the strip, about 38 mm from the cabinet's outer side, sweeps about 97 mm in front of the next cabinet. A folding or removable crank, a handle moved inwards, or a unit at the end of a run are the answers to weigh.
+- **K-16 and the plinth:** with a 150 mm crank ([ADR-0041](../decisions/0041-use-a-1-16-worm-and-a-150-mm-crank.md); 135 mm before), the handle axis must stand at 530 mm or more above the floor for K-16's 380 mm (515 mm at 135 mm). The plinth varies from 100 to 150 mm (AS-07), so the axis must be placed from the floor, not from the carcass.
+- **The flap:** the top place's flap ([ADR-0024](../decisions/0024-open-the-top-place-with-a-transparent-drop-down-flap.md)) opens forwards from about 658 mm (with a 120 mm plinth). A crank in front of the cabinet's face must stay clear of it, or be locked while it is open; with the 150 mm crank of [ADR-0041](../decisions/0041-use-a-1-16-worm-and-a-150-mm-crank.md) and its axis at 530 mm, it reaches 680 mm, 22 mm into the flap's opening (139 mm or less would clear it) ([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md)).
+- **The overhang:** a crank whose axis lies in the strip, about 38 mm from the cabinet's outer side, sweeps about 112 mm in front of the next cabinet with a 150 mm crank (97 mm at 135 mm). A folding or removable crank, a handle moved inwards, or a unit at the end of a run are the answers to weigh.
 
 ## 4. Forces: K-03 and K-01
+
+> These are the figures of ADR-0039. With the column line of ADR-0040, its
+> worst lug shares, and the 1:16 worm and 150 mm crank of ADR-0041, the
+> column step needs 16.5 N and K-01 is 67.3 s ([column-line.md](column-line.md), section 3).
 
 The estimates of the stages:
 
@@ -194,7 +210,7 @@ At 125 mm the column step exceeds the 17 N of ADR-0030's margin. A 135 mm
 crank brings it back to 16.84 N, with the same turns and so the same time.
 Other ways were rejected:
 
-- a 1:16 worm is not a catalogue ratio;
+- a 1:16 worm, wrongly taken here for a ratio outside the catalogue: S-82 lists the 16-tooth wheel, which [ADR-0041](../decisions/0041-use-a-1-16-worm-and-a-150-mm-crank.md) later chose;
 - a 1:20 worm takes K-01 to 79 s.
 
 The margin is 1 %; one more chain stage would take the step past 17 N.
@@ -206,12 +222,12 @@ handle are decided.
 | Question | Options | Recommended |
 | --- | --- | --- |
 | Link the two sides | S1: one worm and a shaft across the top gap; S2: one worm per side, a cross shaft behind the trays with two bevel pairs; S3: one worm per side, a cross chain behind the trays; S4: one worm, a bare cross shaft behind the trays with sprockets in the strips | **S3, decided in ADR-0039.** S1 breaks K-05; S2 needs gear pairs aligned across a carcass that is not machined; S4's sprockets pass the back allowance |
-| Link the four loops of a side | Couplers between facing strands; gears between sprocket shafts on the carcass side; a second chain over all the loops' shafts | **Couplers, as a proposal** (F2). The other two need width the stack does not have |
-| Bring the wheel's torque to C1 | A link chain on C1's tray side; in a layer of its own; on C1's carcass side, in a track in the shaft plate | **Carcass side, as a proposal** (F3). The tray side meets the lugs; a layer of its own breaks K-02 |
+| Link the four loops of a side | Couplers between facing strands; gears between sprocket shafts on the carcass side; a second chain over all the loops' shafts | **Couplers**, each strand held by a backing guide, decided in ADR-0040 (F2, column-line.md). The other two need width the stack does not have |
+| Bring the wheel's torque to the couplers | A link chain on C1's tray side; in a layer of its own; on C1's carcass side, in a track in the shaft plate | **A link chain on the carcass side of C3**, decided in ADR-0040 (F3 proposed C1). The tray side meets the lugs; a layer of its own breaks K-02 |
 
 ## 6. Open points
 
-Before the shaft plate's slice, a coupler study:
+Before the shaft plate's slice, a coupler study, now done in [column-line.md](column-line.md) ([ADR-0040](../decisions/0040-turn-the-column-loops-through-backed-couplers-driven-at-the-middle.md)):
 
 1. How a coupler carries torque without jumping: guides behind the strands or wrapping idlers, their friction, and K-03 again.
 2. The couplers' phase with the rollers, and its drift with wear.
@@ -230,11 +246,11 @@ Then part 2 of the drive layout:
 
 The model checks:
 
-- each coupler's mesh against its strand gap, its place on the straight strands and its clearance from the sprockets;
-- C1's teeth against the column sprockets';
+- each coupler's mesh against its strand gap, its place on the straight strands, its clearance from the sprockets and, since ADR-0040, its phase with the rollers;
+- the backing guides within the chain and the loop (ADR-0040);
 - the worm and wheel against the loops, the lugs and the carcass top;
-- the link chain in its corridor, and its pull;
+- the link chain in the middle region, its pull, and the worm over it (ADR-0040);
 - the cross chain against the back loop, the top transfer's dogs, K-05 and the back allowance;
-- the width of the parts beside C1, the shaft plate's tracks, and the worm and cross chain sprocket against the transfer layer.
+- the width of the parts beside C3 and the wheel, the shaft plate's tracks, and the worm against the transfer layer.
 
-Its 11 breaking runs each stop with an error.
+Its 14 breaking runs each stop with an error.

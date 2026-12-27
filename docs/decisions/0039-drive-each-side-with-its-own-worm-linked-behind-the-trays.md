@@ -90,3 +90,15 @@ Chosen: **S3**.
 - [drive-layout.md](../02-design/drive-layout.md): the map of the room, the findings, the proposed column line, the forces and the open points of part 2.
 - Reviews: [02-openscad-modeling-drive-layout](../reviews/02-openscad-modeling-drive-layout.md), [02-architecture-and-adr-0039](../reviews/02-architecture-and-adr-0039.md), with the producer's corrections.
 - Revisit if the column line cannot be built without width, if the mock-up shows the sides fighting, or if the back allowance can shrink (S4).
+
+## Amendment
+
+Amended by [ADR-0040](0040-turn-the-column-loops-through-backed-couplers-driven-at-the-middle.md) (2026-12-27), which decides the column line:
+
+- **Couplers:** they need a backing guide behind each strand to carry torque.
+- **Feed:** the wheel moves from above C1 to above C3, and drives C3 through a 9 to 25 tooth link chain, so the two columns' weights meet in the couplers ahead of the worm.
+- **Width:** the worm's axis moves to z 85.9, so the worm (z 71.4 to 100.4) clears the link chain over the wheel, which the model above did not check. The cross chain's sprocket is at z 70.6 to 101.2. Neither reaches the shaft plate.
+
+Amended by [ADR-0041](0041-use-a-1-16-worm-and-a-150-mm-crank.md) (2026-12-27): the worm becomes 1:16 (the PWG2.0-16-1 wheel), and the crank 150 mm, still provisional. The column step needs 16.5 N, the transfers 11.9 N, and K-01 is 67.3 s.
+
+The worms, the worm shafts and the cross chain stand as decided here. The figures in the sections above are those of 2026-12-27, before ADR-0040.
