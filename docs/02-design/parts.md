@@ -349,7 +349,7 @@ idlers carry 112 N, but every tension block is made for 876 N.
 | P-14 | Floor left under the link chain's track | 3.1 mm | at least 3 mm |
 | P-14 | Full-plate core under C3's stub (radius) | 26.3 mm | at least 10 mm |
 | P-14 | Holes from the plate's edges | 3 d | at least 1.5 d |
-| P-14 | Carcass screws on the grid, clear of every part | 32 | at least 20 |
+| P-14 | Carcass screws on the grid, clear of every part and of the transfer line's zones ([ADR-0043](../decisions/0043-drive-the-transfer-loops-at-their-back-end-sprockets-through-gear-trains.md)) | 24 | at least 20 |
 | P-14 | Wood screws' bite into the 18 mm carcass side | 14 mm | 14 to 15 mm (4 d; not through it) |
 | P-14 | Plate within the reference router (K-11) | 533 × 682 mm | 2400 × 1200 mm |
 | H-17, H-24 | Stub bending at its seat, M8 core alone (876 N) | 292 N/mm² | 427 N/mm² (8.8) |
@@ -359,8 +359,8 @@ idlers carry 112 N, but every tension block is made for 876 N.
 | H-18 | C3's two bearings, static, each | 1.30 kN | 1.96 kN |
 | P-15, P-16 | Blocks against slipping (four M8 at 2.5 kN, μ 0.2): tension, coupler | 1.31 and 1.13 kN | 2.0 kN |
 | P-15, P-16 | Clamp screw's thread in the plate (4.4 mm engaged) | 2.80 kN | 7.96 kN |
-| P-15, P-16 | Clamp screw heads from the sprocket's teeth, block at the end of its travel | 5.2 mm | at least 5 mm |
-| P-16 | Tension travel against the chain's wear to 3 % | 20 mm | at least 17.4 mm |
+| P-15, P-16 | Clamp screw heads from the sprocket's teeth, block at the end of its travel | 7.2 mm | at least 5 mm |
+| P-16 | Tension travel against the chain's wear to 1 % ([ADR-0043](../decisions/0043-drive-the-transfer-loops-at-their-back-end-sprockets-through-gear-trains.md); was 3 %), the slots' end a stop that keeps lug 0's back loop off the transfer line's bottom shaft | 6 mm | at least 5.8 mm |
 | P-19 | Lip clear of its loop's other strand | 12.8 mm | at least 5 mm |
 | P-20 | Pad clear of the chain's plates | 2 mm | at least 2 mm |
 | H-23 | Guide's M4 screws (4.6 mm in the plate, preload and tipping) | 2.07 kN | 4.16 kN |
@@ -387,7 +387,7 @@ idlers carry 112 N, but every tension block is made for 876 N.
 | H-28 | Bright steel flat bar 30 × 6, EN 10278 | P-19 | steel stockholder (S-84) |
 | H-29 | Steel sleeve 10 × 8.1 × 9.8 mm | in each stub bearing's bore | machine-parts supplier, or cut from tube |
 
-The carcass screws are H-08, 3.5 × 20 mm, 32 a plate. The idlers'
+The carcass screws are H-08, 3.5 × 20 mm, 24 a plate. The idlers'
 sprockets, the couplers and the chains come with the drive's slice.
 
 ### Assembly of a side
@@ -401,7 +401,7 @@ screwdriver.
    countersunk screws, whose heads centre the lip on the tapped holes.
 3. Fit the coupler and tension blocks with their stubs, the clamp screws
    finger tight, the tension blocks at the top of their travel.
-4. Stand the plate on the carcass bottom against the side and drive its 32
+4. Stand the plate on the carcass bottom against the side and drive its 24
    wood screws.
 5. Fit C3 on its shoulder screw with its shims, then the bridge and its
    sleeves, and tighten the bridge screws.
@@ -419,8 +419,10 @@ screwdriver.
   out the stub's screw from the tray side and swap the sprocket. K-07's
   15 minutes are to confirm on the mock-up (SC-28).
 - **Tension and phase after wear.** Slide the blocks as in step 6. When a
-  tension block reaches the end of its 20 mm travel, the chain has reached
-  its 3 % wear limit: replace the loop's chain. Never take a link out: that
+  tension block reaches the end of its slots, 6 mm down from where a new
+  chain put it, the chains have reached their 1 % wear limit
+  ([ADR-0043](../decisions/0043-drive-the-transfer-loops-at-their-back-end-sprockets-through-gear-trains.md)):
+  replace the eight column chains, both sides, together. Never take a link out: that
   shifts the loop's pins by a pitch against the other loops and racks the
   trays (SC-06).
 - **The plate.** It is not a wear part. Its threads are M8 in aluminium:

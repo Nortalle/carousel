@@ -56,6 +56,7 @@ and constraints (`C-xx`) are in the [framing README](README.md); risks
 | AS-05 | Each bought item is sold by several suppliers in Europe                                             | The bill of materials loses its alternatives; the item is redesigned        |
 | AS-06 | The user operates the unit standing, crouching, or seated in a wheelchair beside the front, parallel to it (the ADA parallel approach on a 760 × 1220 mm floor space, §305.3 and §305.5, [S-60](risks.md#sources)); children may also reach it | Handle position, force limits and reach are revised; safe gaps use children's dimensions where they differ ([R-13](risks.md#register)) |
 | AS-07 | The carcass bottom stands 100 to 150 mm above the floor on the kitchen plinth (estimate) | The heights of [K-16](README.md#success-criteria) are recalculated for the real plinth |
+| AS-08 | Beside side A, the next cabinet's front leaves free the crank's sweep: 113 mm beyond the shared edge (the grip's surface), from 32 to 140 mm in front of the faces (the arm, then the grip out), between 382 and 778 mm from the floor over the plinths of AS-07; door and drawer pulls stand outside it ([ADR-0045](../decisions/0045-put-the-handle-low-on-side-a-with-a-160-mm-indexed-crank.md)) | The unit goes at the end of a run or beside a tall unit or a wall with a gap, or the next cabinet's pulls are moved; [R-41](risks.md#register) |
 
 ## Decisions
 

@@ -107,8 +107,8 @@ Relaxing K-01 or lowering K-04 changes the framing and goes through
 
 Set by [ADR-0030](../decisions/0030-set-the-drive-ratios-and-k-01-at-70-s.md) and checked by `cad/assemblies/drive-train-2d.scad`
 on every render. The farthest tray is 3 cycles from the front turning the
-shorter way (the model follows the cycle). The drive: the handle, a 150 mm
-crank, chained to the shafts of two 1:16 single-start worms of module 2
+shorter way (the model follows the cycle). The drive: the handle, a 160 mm
+crank ([ADR-0045](../decisions/0045-put-the-handle-low-on-side-a-with-a-160-mm-indexed-crank.md)), chained to the shafts of two 1:16 single-start worms of module 2
 (1:15 until [ADR-0041](../decisions/0041-use-a-1-16-worm-and-a-150-mm-crank.md)), one per side, whose wheels drive the column loops
 through a link chain and three backed couplers (1.003 wheel turns a step;
 [ADR-0039](../decisions/0039-drive-each-side-with-its-own-worm-linked-behind-the-trays.md), [ADR-0040](../decisions/0040-turn-the-column-loops-through-backed-couplers-driven-at-the-middle.md), [column-line.md](column-line.md)); a 1:2 stage to
@@ -119,8 +119,8 @@ a second; estimates:
 
 | Part | Time | Inputs |
 | --- | --- | --- |
-| Column steps | 48.1 s | 3 steps × 16.05 turns; worst step 16.5 N at the handle: 10.72 N·m on the wheel (the rising column's three loaded trays, their loads against the wall nearest the far loop, and the falling column's three empty ones, the weights meeting through the couplers, each backed mesh at 0.946, the link chain to C3 at 0.97, 3 % chain losses; 0.778 against the plain 294 N imbalance), worm starting at 0.30 (4.57° lead, flank friction 0.18), handle side 0.95 × 0.97 × 0.97 (handle chain, cross chain), 150 mm crank |
-| Transfers | 12 s | 3 strokes × 4 turns; 11.9 N at the handle: 2.71 N·m on the 10-tooth shafts with the load at the tray front and the top tray moving backwards (3.4 kg tray, friction 0.15 on the greased top lug rail and 0.18 on UHMW-PE), stages 0.76 (handle chain, screw gears, cross chain) |
+| Column steps | 48.1 s | 3 steps × 16.05 turns; worst step 15.4 N at the handle: 10.72 N·m on the wheel (the rising column's three loaded trays, their loads against the wall nearest the far loop, and the falling column's three empty ones, the weights meeting through the couplers, each backed mesh at 0.946, the link chain to C3 at 0.97, 3 % chain losses; 0.778 against the plain 294 N imbalance), worm starting at 0.30 (4.57° lead, flank friction 0.18), handle side 0.95 × 0.97 × 0.97 (handle chain, cross chain), 160 mm crank |
+| Transfers | 12 s | 3 strokes × 4 turns; 14.0 N at the handle (14.8 N with the worm's drag, [transfer-line.md](transfer-line.md) §5): 2.71 N·m on the 10-tooth shafts with the load at the tray front and the top tray moving backwards (3.4 kg tray, friction 0.15 on the greased top lug rail and 0.18 on UHMW-PE), the transfer line's longest path 0.60 (side B's bottom loop: the handle shaft, handle and cross chains, four spur meshes, two miter meshes, the crossed pair, the loop, seven shafts' bearings; [transfer-line.md](transfer-line.md) §5) |
 | Lever actions | 7.2 s | 6 actions at about 1.2 s (the lever moves before each motion in the worst case) |
 | **Total** | **67.3 s** | K-01: 70 s ([D-17](../00-framing/scope.md#decisions)) |
 
@@ -383,14 +383,18 @@ guards do not fit in the strip.
    linked by a chain behind the back trays. The column line is in
    [column-line.md](column-line.md) and [ADR-0040](../decisions/0040-turn-the-column-loops-through-backed-couplers-driven-at-the-middle.md): backed couplers, the
    wheel driving the middle one through a link chain; with it a 1:16 worm
-   and a 150 mm crank, provisional ([ADR-0041](../decisions/0041-use-a-1-16-worm-and-a-150-mm-crank.md)).
-   Part 2: the worm set (a commercial-grade
-   module 2 set with a second supplier, or the HPC set of [S-82](../00-framing/risks.md#sources)), the
-   1:2 transfer stage to both transfer shafts (proposed in drive-layout.md,
-   F4), the selector's two clutches and its interlock, and the crank's
-   270 mm sweep, its overhang into the next cabinet and its clearance from
-   the open flap ([ADR-0024](../decisions/0024-open-the-top-place-with-a-transparent-drop-down-flap.md)), with the handle lock ([ADR-0023](../decisions/0023-guard-the-drive-and-lock-the-handle-while-the-cabinet-is-open.md)) and within
-   [K-16](../00-framing/README.md#success-criteria).
+   ([ADR-0041](../decisions/0041-use-a-1-16-worm-and-a-150-mm-crank.md)).
+   Part 2 is in [transfer-line.md](transfer-line.md): the transfer loops
+   driven at their back end sprockets through gear trains
+   ([ADR-0043](../decisions/0043-drive-the-transfer-loops-at-their-back-end-sprockets-through-gear-trains.md)),
+   two clutches a side with pinned idle parts
+   ([ADR-0044](../decisions/0044-select-the-motion-with-two-clutches-a-side-and-pin-the-idle-parts.md)),
+   the handle low on side A with a 160 mm indexed crank
+   ([ADR-0045](../decisions/0045-put-the-handle-low-on-side-a-with-a-160-mm-indexed-crank.md)), and
+   the flap opening only in "columns" with a 24-notch handle lock, refining ADR-0023
+   ([ADR-0046](../decisions/0046-open-the-flap-only-in-columns-and-lock-the-handle-with-a-notched-disc.md)).
+   Still open: the worm set's second supplier ([S-82](../00-framing/risks.md#sources)), the brackets, the
+   lever's place and force, tensioners and the two sides' timing.
 3. How a tray is held, cleaned and kept from tipping: [tray-support.md](tray-support.md),
    [ADR-0032](../decisions/0032-clean-the-trays-with-a-removable-food-contact-mat-the-tray-staying-in-the-unit.md) (accepted: the tray stays in the unit, a mat comes out to clean it).
 4. Parts (`P-xx`), bought items (`H-xx`) and the bill of materials: slice 1

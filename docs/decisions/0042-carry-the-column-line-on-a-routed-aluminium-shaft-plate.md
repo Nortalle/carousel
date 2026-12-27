@@ -119,3 +119,5 @@ C3 keeps an ISO 7379 10 × 25 shoulder screw. It stands on a core of full plate 
   - if the reference fablab cannot route aluminium;
   - if the mock-up shows the blocks slipping;
   - if the handle's slice needs the plate for the worm's bearings.
+- 2026-12-27: the transfer line ([ADR-0043](0043-drive-the-transfer-loops-at-their-back-end-sprockets-through-gear-trains.md)) adds its bearings, the front spur's 1.9 mm pocket and its shafts' zones to the plate. The carcass screws on the grid fall from 32 to 24, against at least 20. The top transfer loop's end axles take the plate's bearings; the bottom ones are carried from the tray side.
+- 2026-12-27: the column chains are now replaced at 1 % elongation, all eight together, not 3 % ([ADR-0043](0043-drive-the-transfer-loops-at-their-back-end-sprockets-through-gear-trains.md)): the transfer line's bottom shaft passes 11.2 mm under lug 0's back loop. The tension travel falls from 20 to 6 mm, which covers the 5.8 mm that 1 % needs, and the slots' end is the stop that keeps the loop 5.2 mm off the shaft ([R-45](../00-framing/risks.md#register)).

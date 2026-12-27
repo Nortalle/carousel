@@ -1,6 +1,6 @@
 // Drive train of the stepwise paternoster: handle, selector lever, worm and
 // column line (a link chain to the middle coupler C3, the couplers C1 and
-// C2) to the column loops, and chain ratio to the transfer shafts, with the
+// C2) to the column loops, and the transfer line's ratio to the transfer loops, with the
 // handle force of each motion (K-03, with the design margin of ADR-0030)
 // and the time to bring any tray to the front (K-01). A 2D diagram of the
 // chain of parts and a bar of the time budget; checks run on every render
@@ -10,15 +10,16 @@
 // chain, and the far side's worm may carry nearly all the load; each wheel
 // turns its side's loops through a link chain to the middle coupler C3 and
 // the couplers C1 and C2, a backing guide behind each strand at a mesh, so
-// the two columns' weights meet in the couplers (ADR-0040; a 1:16 worm and
-// a 150 mm crank, ADR-0041; the wheel's
+// the two columns' weights meet in the couplers (ADR-0040; a 1:16 worm, ADR-0041, and
+// a 160 mm crank, ADR-0045; the wheel's
 // torque is column_wheel_torque in parameters.scad, its turns a step
-// wheel_turns_per_step); the transfer shafts run through their own stages
-// (a proposal), not through the worm.
+// wheel_turns_per_step); the transfer loops run through the transfer line
+// of ADR-0043 (transfer_efficiency, its longest path), not through the worm.
 //
 // Traces to: SC-03, SC-04, SC-05, SC-06; F3, F4 of
 // docs/02-design/mechanism.md; ADR-0020, ADR-0021, ADR-0022, ADR-0025,
-// ADR-0027, ADR-0028, ADR-0030, ADR-0039, ADR-0040, ADR-0041; D-13, D-17; K-01, K-03,
+// ADR-0027, ADR-0028, ADR-0030, ADR-0039, ADR-0040, ADR-0041, ADR-0043, ADR-0044,
+// ADR-0045; D-13, D-17; K-01, K-03,
 // K-18; R-03, R-24, R-27, R-28, R-30, R-37, R-38; S-72 (worm efficiency), S-82 (worm set).
 //
 // Estimates used (see cad/lib/parameters.scad): handle speed, handle-side,
@@ -109,7 +110,7 @@ if (run_checks) {
   assert(abs(column_shaft_turns - round(column_shaft_turns)) < 1e-6 && abs(transfer_shaft_turns - round(transfer_shaft_turns)) < 1e-6,
          str("a motion ends part way through a turn of its output shaft (", column_shaft_turns, ", ", transfer_shaft_turns, "): the interlock has no fixed end position (ADR-0021)"));
   assert(worm_ratio == round(worm_ratio), str("a single-start worm ratio is a whole number of wheel teeth, not ", worm_ratio));
-  echo("CHECK", "each motion ends on whole turns of its output shaft (the column sprockets, C1 and C2; the transfer shafts), where the interlock must read its end (ADR-0021); single-start worm of whole teeth",
+  echo("CHECK", "each motion ends on whole turns of its output shaft (the column sprockets, C1 and C2; the transfer loops' sprockets, whose top-shaft spurs turn whole turns a stroke, where their pins read its end, ADR-0044); single-start worm of whole teeth",
        [column_shaft_turns, transfer_shaft_turns], worm_ratio, "ok");
 
   assert(worm_lead < rho_run, str("R-28: lead angle ", worm_lead, " degrees at or over the running friction angle ", rho_run,

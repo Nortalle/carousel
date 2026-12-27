@@ -23,8 +23,8 @@
 //     travel) and under the block stubs' ends, the link chain's track, and
 //     the 3.5 x 20 wood screws (H-08) into the carcass side.
 // DIN 988 shims 10 x 14 (H-22) set each bearing near the roller plane. The
-// wheel's axle, the worm's bearings, the transfer shafts and the top lug
-// rail's standoffs come in their own slices: the model draws their zones
+// wheel's axle, the worm's bearings, the transfer line (ADR-0043,
+// cad/lib/transfer.scad) and the top lug rail's standoffs come in their own slices: the model draws their zones
 // and keeps every hole of this slice out of them.
 //
 // Coordinates: x along the depth from the carcass front, y up from the
@@ -43,7 +43,7 @@
 // Breaking runs (each must stop with ERROR):
 //   -D 'stub_block_width=34'        (a stub block reaches the chain's plates)
 //   -D 'tension_travel=40'          (a tension block's screw heads reach its sprocket at the end of its travel)
-//   -D 'tension_travel=12'          (the tension travel falls short of the chain's wear limit)
+//   -D 'tension_travel=5'           (the tension travel falls short of the chain's wear limit)
 //   -D 'clamp_preload=1500'         (a tension block slips on the plate)
 //   -D 'clamp_preload=8000'         (a top idler's stub strips its thread in the plate)
 //   -D 'chain_pretension=400'       (a top idler's stub bends past its limit)
@@ -60,7 +60,7 @@
 // Render: scripts/render-parts.sh (build/parts/shaft-plate.png and the
 // cut, mark and pocket DXF files of P-14 to P-18).
 
-include <../lib/drive.scad>   // includes kinematics.scad and parameters.scad
+include <../lib/transfer.scad>   // includes drive.scad, kinematics.scad and parameters.scad
 include <../lib/colours.scad>
 
 part = "assembly";   // "assembly" (side view, coloured), "plate", "coupler-block", "tension-block", "disc", "bridge" (each with op), "relief", "track", "pads" (pockets by depth)
@@ -156,8 +156,10 @@ reserved = [
   ["wheel's axle and its bridge", wheel, (worm_ratio + 2) * worm_module / 2 + reserved_wheel_margin],
   ["top transfer shaft, front", top_ends[0], transfer_radius + reserved_shaft_margin], ["top transfer shaft, back", top_ends[1], transfer_radius + reserved_shaft_margin],
   ["bottom transfer shaft, front", bottom_transfer_c - [transfer_straight / 2, 0], transfer_radius + reserved_shaft_margin],
-  ["bottom transfer shaft, back", bottom_transfer_c + [transfer_straight / 2, 0], transfer_radius + reserved_shaft_margin]];
-reserved_boxes = [for (p = rail_posts) [[p[0][0] - part_clearance, p[0][0] + p[1][0] + part_clearance], [p[0][1] - part_clearance, p[0][1] + p[1][1] + part_clearance]]];   // the top lug rail's standoffs
+  ["bottom transfer shaft, back", bottom_transfer_c + [transfer_straight / 2, 0], transfer_radius + reserved_shaft_margin],
+  each transfer_plate_zones];   // the transfer line's bearings (ADR-0043)
+reserved_boxes = concat([for (p = rail_posts) [[p[0][0] - part_clearance, p[0][0] + p[1][0] + part_clearance], [p[0][1] - part_clearance, p[0][1] + p[1][1] + part_clearance]]],   // the top lug rail's standoffs
+                        [for (b = transfer_plate_boxes) b[1]]);   // the transfer line's shafts, bearings and pocket (ADR-0043)
 worm_band = worm_y - worm_tip_diameter / 2 - part_clearance;   // above this: the worm's bearings (handle slice)
 // The bands the lugs sweep in the pins' layer (as drive-layout-2d draws them).
 lug_boxes = concat(

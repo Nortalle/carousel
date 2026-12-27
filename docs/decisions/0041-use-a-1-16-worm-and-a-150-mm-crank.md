@@ -92,3 +92,4 @@ The 16-tooth wheel's rating covers rollers sliding on the guides, 12.5 N·m, whi
 - Revisit:
   - when the handle's place is decided;
   - if the mock-up measures the backed mesh's loss low enough for 1:15.
+- 2026-12-27: the handle's place is decided in [ADR-0045](0045-put-the-handle-low-on-side-a-with-a-160-mm-indexed-crank.md), which takes a 160 mm catalogue crank instead of 150 mm. The column step becomes 15.4 N; the 1:16 worm stands.

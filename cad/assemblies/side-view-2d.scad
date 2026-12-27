@@ -79,7 +79,6 @@ fn = 48;
 colour_carcass = "#b9b2a6";
 colour_worktop = "#8d7357";
 colour_front = "#6f5a44";
-colour_flap = [0.45, 0.75, 0.95, 0.85];
 colour_tray = [[0.91, 0.53, 0.37], [0.89, 0.69, 0.29], [0.56, 0.75, 0.35],
                [0.31, 0.64, 0.65], [0.42, 0.50, 0.82], [0.71, 0.44, 0.77]];
 include <../lib/colours.scad>

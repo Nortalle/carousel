@@ -54,6 +54,10 @@ Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
 | [0040](0040-turn-the-column-loops-through-backed-couplers-driven-at-the-middle.md) | Turn the column loops through backed couplers driven at the middle | accepted |
 | [0041](0041-use-a-1-16-worm-and-a-150-mm-crank.md) | Use a 1:16 worm and a 150 mm crank | accepted |
 | [0042](0042-carry-the-column-line-on-a-routed-aluminium-shaft-plate.md) | Carry the column line on a routed aluminium shaft plate | accepted |
+| [0043](0043-drive-the-transfer-loops-at-their-back-end-sprockets-through-gear-trains.md) | Drive the transfer loops at their back end sprockets through gear trains | accepted |
+| [0044](0044-select-the-motion-with-two-clutches-a-side-and-pin-the-idle-parts.md) | Select the motion with two clutches a side and pin the idle parts | accepted |
+| [0045](0045-put-the-handle-low-on-side-a-with-a-160-mm-indexed-crank.md) | Put the handle low on side A, with a 160 mm indexed crank | accepted |
+| [0046](0046-open-the-flap-only-in-columns-and-lock-the-handle-with-a-notched-disc.md) | Open the flap only in "columns" and lock the handle with a notched disc | accepted |
 
 ## Provisional choices
 

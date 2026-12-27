@@ -251,7 +251,7 @@ straight strand, 708.3; f1's top stands a rise higher. That gives
 
 - **The drift:** e × 223 mm, the same for every tray position on the straight strands: 0.22 mm for each 0.1 % of elongation.
 - **The limit:** 0.2 mm at 0.09 %, about the run-in of new chains.
-- **The remedy:** each coupler's stub stands on a block that slides along the strands, its guides fixed to the plate (ADR-0042; first a bracket carrying both). Re-phasing moves it by half the misfit. The slot of ±3.2 mm covers any misfit, so the chains last to the usual 2 to 3 % of wear. The re-phasing is a step of the maintenance protocol, after the loops are re-tensioned.
+- **The remedy:** each coupler's stub stands on a block that slides along the strands, its guides fixed to the plate (ADR-0042; first a bracket carrying both). Re-phasing moves it by half the misfit. The slot of ±3.2 mm covers any misfit, so the chains could last to the usual 2 to 3 % of wear; they are replaced at 1 %, so that lug 0's back loop clears the transfer line's bottom shaft ([ADR-0043](../decisions/0043-drive-the-transfer-loops-at-their-back-end-sprockets-through-gear-trains.md)). The re-phasing is a step of the maintenance protocol, after the loops are re-tensioned.
 - **C3:** it is not in such a loop, since no tray ties the front column to the back column, so it needs no re-phasing.
 
 ### G5. The K2 attachments are on one side only

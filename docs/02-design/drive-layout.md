@@ -161,6 +161,13 @@ That brings K-02 from 24.14 % to 23.69 % in the model's check, under its 24 %
 
 ### F4. The transfer line (direction for part 2)
 
+> Decided in [ADR-0043](../decisions/0043-drive-the-transfer-loops-at-their-back-end-sprockets-through-gear-trains.md)
+> after the study [transfer-line.md](transfer-line.md): each loop driven at
+> its back end sprocket through a gear train inside it, a bevel pair at the
+> top, a drop shaft with miters at the back and a crossed helical pair at the
+> bottom. The middle sprocket below was rejected: it meshes the strands at a
+> tangent, unbacked.
+
 A middle sprocket inside each transfer loop, meshing both of its strands
 from inside, can drive the loop. The dogs face outwards, so the inside is
 free, and the sprocket has the end sprockets' 10 teeth. The model review
@@ -180,6 +187,12 @@ The model therefore no longer draws them. The transfer stages' estimate
 chain) stays in `transfer_efficiency` until part 2.
 
 ### F5. The handle (direction for part 2)
+
+> Decided in [ADR-0045](../decisions/0045-put-the-handle-low-on-side-a-with-a-160-mm-indexed-crank.md)
+> ([transfer-line.md](transfer-line.md), section 7): low on the front of
+> side A, a 160 mm folding crank on an indexing hub that parks pointing down
+> and releases the flap's catch; the flap's interlock and the lock in
+> [ADR-0046](../decisions/0046-open-the-flap-only-in-columns-and-lock-the-handle-with-a-notched-disc.md).
 
 The handle's place is open, with three facts known:
 
@@ -234,7 +247,7 @@ Before the shaft plate's slice, a coupler study, now done in [column-line.md](co
 3. Which way the K2 attachments face, the couplers as hubless plate wheels, and the column sprockets' hubs.
 4. The 9-tooth link sprocket's bore and key, and C1's cantilevered shaft.
 
-Then part 2 of the drive layout:
+Then part 2 of the drive layout, now in [transfer-line.md](transfer-line.md) (points 5 to 7 decided in ADR-0043 to ADR-0046; 8 and 9 carried there as open points):
 
 5. The transfer line (F4), clear of the transfer loops' axles and the worm shaft.
 6. The selector's clutches, its interlock (ADR-0021) and the handle lock (ADR-0023).

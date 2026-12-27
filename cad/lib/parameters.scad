@@ -113,14 +113,20 @@ gravity = 9.81;              // m/s2
 // A selector lever with a dog clutch chooses the motion (ADR-0021). The
 // columns run through a single-start worm on each side (ADR-0022,
 // ADR-0039), the transfer loops through their own ratio. The handle drives
-// the worm shafts and the transfer shafts through chains (ADR-0039).
+// the top shaft of its side through the handle chain; the cross chain links
+// the two top shafts, and a dog clutch on each top shaft selects the worm
+// or the transfer line (ADR-0039, ADR-0043).
 handle_force_max = 20;       // K-03, N
 force_margin = 0.85;         // ADR-0030: each motion is sized to at most 85 % of K-03 at the estimated values
-crank_radius = 150;          // ADR-0041 (was 135 mm, ADR-0039; 125 mm, ADR-0030; 80 mm, estimate): handle radius, provisional until the handle's place is decided
+crank_radius = 160;          // ADR-0045 (was 150 mm, ADR-0041; 135 mm, ADR-0039; 125 mm, ADR-0030; 80 mm, estimate): handle radius, the longest catalogue crank with a retractable grip (S-102)
 handle_speed = 1;            // estimate: handle turns per second at the K-03 force
 link_chain_efficiency = 0.97;  // estimate: one 05B link chain stage (handle chain, cross chain; ADR-0039)
-screw_pair_efficiency = 0.85;  // estimate: a crossed helical (screw) gear pair, sliding contact (transfer line proposed in drive-layout.md)
-handle_efficiency = 0.95 * link_chain_efficiency * link_chain_efficiency;  // estimates: handle-shaft bearings and the selector's dog clutch (0.95), the handle chain, then the cross chain to the far side's worm, which may carry nearly all the load (ADR-0039)
+spur_mesh_efficiency = 0.98;   // estimate: one spur gear mesh, greased (transfer line, ADR-0043)
+shaft_bearing_efficiency = 0.995;  // estimate: the two bearings of one more shaft in a path (transfer line, ADR-0043)
+bevel_mesh_efficiency = 0.96;  // estimate: one straight bevel gear mesh, greased (transfer line, ADR-0043)
+crossed_mesh_efficiency = 0.85;  // estimate: a 90 deg crossed helical pair, 45 deg both, steel, greased: (1 - mu) / (1 + mu) for mu 0.05 to 0.1 gives 0.82 to 0.90 (transfer line, ADR-0043)
+handle_shaft_efficiency = 0.95;  // estimate: the handle shaft's bearings and the selector's dog clutch
+handle_efficiency = handle_shaft_efficiency * link_chain_efficiency * link_chain_efficiency;  // estimates: handle-shaft bearings and the selector's dog clutch (0.95), the handle chain, then the cross chain to the far side's worm, which may carry nearly all the load (ADR-0039)
 worm_ratio = 16;             // ADR-0041 (was 15, ADR-0030): HPC Europe PWG2.0-16-1 wheel, 16 teeth, single start (S-82)
 worm_module = 2;             // S-82
 worm_diameter = 25;          // S-82: reference diameter of the PW2.0-1 worm (centre distance 28.5 mm with the 16-tooth wheel, 32 mm)
@@ -131,7 +137,7 @@ worm_guide_efficiency = 0.45; // S-72: ...has a guide efficiency of 0.45 running
 worm_friction_start = 0.18;  // estimate: effective flank friction at start under load, steel on bronze, lubricated
 chain_friction = 0.03;       // estimate: chain and sprocket-bearing losses of the column loops, as a fraction of the weight they carry
 transfer_ratio = 2;          // ADR-0033 (was 1.5, ADR-0030): handle turns per transfer sprocket turn (for example a 10-tooth sprocket driving a 20-tooth one)
-transfer_efficiency = 0.95 * link_chain_efficiency * screw_pair_efficiency * link_chain_efficiency;  // estimates for the transfer line proposed in drive-layout.md (was 0.85): bearings and dog clutch, the handle chain, a screw-gear pair, a cross chain to the far side
+transfer_efficiency = handle_shaft_efficiency * pow(link_chain_efficiency, 3) * pow(spur_mesh_efficiency, 4) * pow(bevel_mesh_efficiency, 2) * crossed_mesh_efficiency * pow(shaft_bearing_efficiency, 7);  // ADR-0043 (was 0.590 with longer inner trains, 0.722 for the first draft of the line, 0.76 for the sketch of drive-layout.md, 0.85 before): side B's path to its bottom loop, the worst (transfer-line-2d.scad checks it): the handle shaft's bearings and dog clutch; the handle and cross chains and the loop's own run round its sprockets (3 chain stages); the back spur pair and the 3 meshes of the bottom inner train (4 spur meshes); two miter pairs; the crossed helical pair; 7 more shafts on ball bearings (the stub, the drop, bottom and bottom drive shafts, two inner idlers, the end axle); estimates
 lever_action_time = 1.2;     // estimate: one move of the selector lever, s
 k01_target = 70;             // K-01 (ADR-0030; was about 60 s, D-13), s
 lug_height = 65;            // option A reference only (plan view): one lug per side
@@ -655,8 +661,8 @@ tension_block_length = 145;  // a tension block (a bottom idler), along the loop
 block_screws_coupler = [48, 66, 84, 102];   // the four M8 clamp screws' centres from the stub, along the block: their heads clear of the sprocket's teeth at the end of the travel
 block_screws_tension = [52, 70, 88, 106];
 spacer_disc = 24;            // the top idlers' spacer disc, 6 mm aluminium from the plate's sheet: the stub's shims seat on it
-chain_wear_limit = 0.03;     // estimate: the elongation at which a roller chain is replaced, 2 to 3 % (column-line.md G4)
-tension_travel = 20;         // a bottom idler's travel down its block's slots, from a new chain to the wear limit, with room to assemble
+chain_wear_limit = 0.01;     // ADR-0043 (was 3 %, an estimate, column-line.md G4): the elongation at which the column chains are replaced, all eight together (both sides); the transfer line's bottom shaft passes 11 mm under lug 0's back loop, whose bottom idler comes down by half the elongation; set by that room, not by the chain's life (R-45)
+tension_travel = 6;          // ADR-0043 (was 20, ADR-0042): a bottom idler's travel down its block's slots, from a new chain to the wear limit; the slots' end is the stop that keeps lug 0's back loop off the transfer line's bottom shaft
 phase_travel = 4;            // a coupler block's travel either way, beyond a quarter link (3.2 mm) for re-phasing (column-line.md G4)
 chain_pretension = 50;       // estimate: each column loop's static pretension, N
 clamp_preload = 2500;        // estimate: an M8 screw's preload into a tapped aluminium hole, tightened to about 6 N m with the hex key
@@ -686,3 +692,71 @@ wood_screw_edge = 12;        // estimate: the grid's first row and column from t
 wood_screws_min = 20;        // estimate: least carcass screws per plate
 reserved_wheel_margin = 30;  // estimate: room kept round the wheel's tip for its axle's bridge (handle slice)
 reserved_shaft_margin = 15;  // estimate: room kept round a transfer loop's sprocket for its shaft's bearing (transfer slice)
+
+// --- Transfer line, selector and handle (ADR-0043 to ADR-0046) ---
+// Each side: the top shaft (the worm shaft, along the depth) carries the
+// worm, a front spur and a back spur, all idling, and two dog clutches keyed
+// to it, moved by one shift rod (ADR-0044). The front spur turns the front
+// shaft, below it on the top loop's centre line; a bevel pair turns a drive
+// shaft across the width inside the top loop, and a train of gears inside
+// the loop turns the loop's back end sprocket (ADR-0043). The back spur
+// turns a back stub behind that sprocket's axle; miter pairs and a drop
+// shaft down the back region turn a bottom shaft, and a crossed helical
+// pair and a train inside the bottom loop turn its back end sprocket. The
+// handle, on side A only, drives the top shaft through the handle chain in
+// the front region (ADR-0045); a notched disc on the handle shaft takes the
+// handle lock (ADR-0046). Geometry: cad/lib/transfer.scad.
+plinth_range = [100, 150];   // AS-07: the carcass bottom above the floor
+assert(plinth_height >= plinth_range[0] && plinth_height <= plinth_range[1], "the model's plinth lies outside AS-07's range");
+crank_grip_diameter = 26;    // S-102: GN 471.3's grip, 23 to 26 mm
+handle_margin = 15;          // estimate: the grip's axis above K-16's low end at the lowest plinth, beyond the crank's radius; K-16 is read on the grip's surface
+handle_y = k16_low + crank_radius + (plinth_height - plinth_range[0]) + handle_margin;  // the handle's axis above the floor, at the model's plinth (ADR-0045)
+handle_z = 66;               // ADR-0045: the handle's axis across the width, from the tray wall: inside the strip, in the front region, which is free in every layer
+crank_index_positions = 24;  // ADR-0045: holes of the crank's index disc, keyed to the handle shaft behind the arm, so that the crank, idling on the shaft, parks pointing down without turning it
+crank_index_pin = 5;         // S-102: the GN 617 indexing plunger's pin, its smallest size (M10 body, screwed into the crank's arm)
+crank_index_web = 2;         // estimate: aluminium left between two index holes
+crank_index_radius = 27;     // ADR-0045: the index holes' circle, on the arm beyond the hub (the GN 471.3-160 hub, Ø 35, has no room for the plunger)
+crank_index_disc = 66;       // ADR-0045: the index disc's diameter, routed from the shaft plate's 6 mm aluminium (H-16), the lock disc's blank
+crank_index_thickness = 6;   // the index disc, along the handle shaft (the sheet's thickness)
+crank_arm_width = 20;        // estimate: the crank arm's width, parked pointing down
+crank_arm_thickness = 8;     // estimate: the crank arm's thickness, edge on
+crank_plane = 25;            // estimate: the index disc's back face in front of the front's outer face, at least the K-05 gap; the arm stands in front of the disc
+crank_hub_radius = 17.5;     // S-102: the GN 471.3-160 hub, Ø 35
+crank_grip_length = 100;     // estimate: the retractable grip, out of the arm, drawn
+flap_edge_z = gap;           // estimate: the flap spans the trays and the K-05 gaps beside them, to this width from the tray wall
+lock_notches = 24;           // ADR-0046: radial notches of the handle lock's disc, keyed to the handle shaft; the spring pawl of ADR-0023's latch may rest anywhere within one notch
+lock_disc_diameter = 66;     // ADR-0046: the lock disc, routed from the shaft plate's 6 mm aluminium (H-16)
+lock_disc_thickness = 6;     // ADR-0046: the lock disc, along the handle shaft (the sheet's thickness)
+gear_module = 1;             // ADR-0043: module of the transfer line's gears (S-101)
+gear_bending_stress = 138;   // S-104: safe working stress of steel gear teeth in the Lewis formula, 20 000 psi, at 100 ft/min (0.5 m/s) or less, MPa; the line's gears turn at under 0.1 m/s (was 100, an estimate)
+lewis_factor = 0.29;         // Lewis form factor of a 15-tooth 20 deg gear, the least of the line's gears (estimate for the crossed teeth on their normal module and the bevels on their virtual teeth, 17 and 67)
+side_load_share = 0.75;      // estimate: the share of a tray's transfer force that one side's loop carries at most, the load off the tray's middle
+top_spur_teeth = 27;         // ADR-0043: the front and back spur pairs, 1:1, from the top shaft down to the front shaft and the back stub
+spur_bore = 14;              // ADR-0043: the 27-tooth spurs (HPC G1-27, bore 8, S-101) reamed on the drill press for a 10 x 14 plain bush where they idle on the top shaft
+inner_gear_teeth = 20;       // ADR-0043: the gears of the trains inside the transfer loops, all alike, 1:1
+inner_bore = 10;             // ADR-0043: an inner gear's bore (HPC G1-20, bore 8, S-101), reamed to 10 on the drill press where it sits on a drive shaft or an end axle; the idlers keep 8 mm and are pinned to stubs that turn in two ball bearings
+inner_meshes = [[2, 3], [3, 3]];  // ADR-0043: meshes of the inner trains, [top, bottom], side A then side B; side B's top train has one idler more, which turns its loop the same way as side A's (transfer-line-2d.scad works out the senses)
+bevel_teeth = [15, 30];      // ADR-0043: steel bevel pair, module 1, 1:2 (S-101)
+bevel_mounting = [24, 18];   // S-101 (HPC DB1-15 and DB1-30, to confirm on the part bought): mounting distance, from the pitch cone's apex to the back of the hub, pinion and gear
+bevel_hub_diameter = [14, 25];  // S-101
+bevel_face = 5;              // S-101: face width of the bevel gears, about
+bevel_side = -1;             // ADR-0043: the large top bevel on the tray side (-1) of the front shaft, side A (side B, the mirror, has it on its own tray side)
+miter_teeth = 16;            // ADR-0043: the drop shaft's miter pairs, steel, module 1, 1:1, bore 5, outside 17.4 mm (S-103)
+miter_mounting = 16;         // estimate until the part is bought (S-103): a miter gear's mounting distance
+miter_face = 5;              // estimate: face width of the miter gears
+crossed_teeth = [10, 20];    // ADR-0043: HPC H1-10 on the bottom shaft and H1-20 on the bottom drive shaft, 45 deg right-hand both, module 1, 1:2 (S-101)
+crossed_hand = 1;            // ADR-0043: right-hand gears on both sides (+1); a left-hand pair would be -1
+crossed_face = 12;           // S-101: face width of the H1 gears
+crossed_boss = [11, 15];     // S-101: boss diameter, H1-10 and H1-20, steel
+crossed_boss_length = 8;     // S-101
+gear_face = 8;               // S-101: face width of HPC's module 1 steel spur gears, G and PG ranges (was 6, an estimate)
+gear_web_min = 3;            // estimate: least metal between a gear's root and its bore, keyway or pin included
+sprocket_tooth_width = 0.93 * chain_inner_width;  // ISO 606: tooth width of a simplex sprocket, about 0.93 times the chain's inner width
+strand_play = 1;             // estimate: how far a transfer strand may sag into its loop between its sprockets, short and held at its ends
+clutch_length = 16;          // estimate: the dog clutch's sliding sleeve, along the shaft, with its travel (S-101)
+clutch_hub_length = 8;       // estimate: a jaw hub on the worm or on a spur, with its locking disc (S-101)
+clutch_diameter = 24;        // estimate: the sleeve and the locking discs
+worm_lock_holes = 24;        // ADR-0044: tooth spaces of the worm's locking disc, a 24-tooth module 1 spur gear (S-101) beside its jaw hub; the shift rod's blade enters one before clutch 1 leaves the worm, the handle turned on by at most one space
+bearing_length = 8;          // estimate: one bearing and its bracket along a shaft
+stub_bearing_length = 6;     // estimate: a 626 bearing (6 x 19 x 6) and its bracket on the 6 mm back stub
+sag_guide_depth = 3;         // ADR-0043: the UHMW-PE guide under a transfer loop's upper strand over its inner train, between the inner plates, below the rollers
