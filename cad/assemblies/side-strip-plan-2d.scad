@@ -42,18 +42,14 @@ panel_dy = 160;
 layer_step = 0.2;
 
 // --- Colours (same kinds as side-view-2d.scad) ---
-colour_carcass = "#b9b2a6";
-colour_tray = [0.91, 0.53, 0.37];
-colour_chain = "#333333";
-colour_pin = "#000000";
-colour_lug = "#a0522d";
-colour_transfer = "#1f6f3f";
-colour_guard = [0.6, 0.6, 0.6, 0.6];
+// The kinds of part shared with the other models come from colours.scad;
+// these are the plan view's own.
+colour_tray_plan = [0.91, 0.53, 0.37];        // the tray wall, seen from above
+colour_guard_plan = [0.6, 0.6, 0.6, 0.6];     // the guard sheet, seen edge on
 colour_guide = "#7a6fb0";
 colour_gap = [0.85, 0.92, 1, 1];
-colour_rail = "#4a6fa5";
-colour_runner = "#8fb0d9";
 colour_standoff = "#2f4f7f";
+include <../lib/colours.scad>
 
 module layer(z, c) { color(c) translate([0, 0, z * layer_step]) linear_extrude(layer_step) children(); }
 
@@ -210,7 +206,7 @@ function label_ys(s, i = 0, last = -1e9) = i >= len(s) ? []
          y = s[i][0] == "" ? last : max(want, last + label_gap))
     concat([y], label_ys(s, i + 1, s[i][0] == "" ? last : y));
 module band_parts(kind, y, w, option) {
-  if (kind == "fixed") layer(0, colour_carcass) translate([usable_front_x, y]) square([usable_depth, w]);
+  if (kind == "fixed") layer(0, colour_carcass_side) translate([usable_front_x, y]) square([usable_depth, w]);
   if (kind == "chain") {
     for (x = column_loop_xs(option)) layer(1, colour_chain) translate([x - sprocket_radius - chain_half_width, y]) square([2 * (sprocket_radius + chain_half_width), w]);
   }
@@ -234,10 +230,10 @@ module band_parts(kind, y, w, option) {
   // at their depths, and the top lug rail over its depth (at the top place).
   if (kind == "rail") {
     for (x = [for (p = transfer_sprockets(option)) if (p[1] < bottom_y + pitch) p[0]])
-      layer(1, colour_carcass) translate([x - bracket_depth / 2, y]) square([bracket_depth, w]);
+      layer(1, colour_carcass_side) translate([x - bracket_depth / 2, y]) square([bracket_depth, w]);
     layer(1.2, colour_rail) translate([rails[0][1][0][0], y]) square([rails[0][1][1][0], w]);
   }
-  if (kind == "guard") layer(6, colour_guard) translate([usable_front_x, y]) square([usable_depth, w]);
+  if (kind == "guard") layer(6, colour_guard_plan) translate([usable_front_x, y]) square([usable_depth, w]);
   if (kind == "guide")
     for (x = [front_column_x, back_column_x]) for (e = [0, tray_depth])
       layer(1, colour_guide) translate([x + e - guide_width / 2, y]) square([guide_width, w]);
@@ -245,7 +241,7 @@ module band_parts(kind, y, w, option) {
 module panel(option) {
   s = stack(option);
   total = stack_width(s);
-  layer(0, colour_carcass) translate([usable_front_x, -board_thickness]) square([usable_depth, board_thickness]);
+  layer(0, colour_carcass_side) translate([usable_front_x, -board_thickness]) square([usable_depth, board_thickness]);
   ly = label_ys(s);
   for (i = [0 : len(s) - 1]) {
     y = band_y(s, i);
@@ -264,7 +260,7 @@ module panel(option) {
   // Trays at the bottom place (front) and its neighbour (back), and their lugs.
   lugs = lug_depths(option);
   for (x0 = [front_column_x + fork_play, back_column_x - fork_play]) {
-    layer(2, colour_tray) translate([x0, total + gap]) square([tray_depth, tray_wall]);
+    layer(2, colour_tray_plan) translate([x0, total + gap]) square([tray_depth, tray_wall]);
     for (l = lugs) layer(4, colour_lug)
       translate([x0 + l - lug_length / 2, shaft_plate + column_w + width_clearance])
         square([lug_length, total + gap - shaft_plate - column_w - width_clearance]);
@@ -275,11 +271,11 @@ module panel(option) {
   layer(9, "red") translate([usable_front_x, strip_framing]) square([usable_depth, 1]);
 }
 module legend() {
-  items = [[colour_carcass, "fixed: carcass side, shaft plate, brackets"], [colour_chain, "column loops (top view)"],
+  items = [[colour_carcass_side, "fixed: carcass side, shaft plate, brackets"], [colour_chain, "column loops (top view)"],
            [colour_pin, "support pins"], [colour_lug, "tray lugs"], [colour_transfer, "transfer loops: bottom (lower half), top (upper half)"],
            [colour_guide, "vertical guides (A)"], [colour_rail, "runner rail (A2, ADR-0028; the lip above, same layer)"],
            [colour_runner, "tray runners, moving with the trays (A2)"],
-           [colour_standoff, "top lug rail and its standoffs to the shaft plate, at the top place (A2; placed clear of moving parts in the side view)"], [colour_guard, "guards"], [colour_gap, "25 mm gap of K-05"], [colour_tray, "tray side wall"]];
+           [colour_standoff, "top lug rail and its standoffs to the shaft plate, at the top place (A2; placed clear of moving parts in the side view)"], [colour_guard_plan, "guards"], [colour_gap, "25 mm gap of K-05"], [colour_tray_plan, "tray side wall"]];
   for (j = [0 : len(items) - 1]) {
     layer(7, items[j][0]) translate([usable_back_x + legend_dx, panel_dy + 60 - j * 2 * label_size]) square([label_size, label_size]);
     layer(7, "black") translate([usable_back_x + legend_dx + 2 * label_size, panel_dy + 60 - j * 2 * label_size]) text(items[j][1], size = label_size);

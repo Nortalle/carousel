@@ -30,3 +30,10 @@ RUN curl -fsSL -o /tmp/openscad.AppImage "$OPENSCAD_URL" \
 RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 python3-numpy python3-scipy \
  && rm -rf /var/lib/apt/lists/*
+
+# ffmpeg, ImageMagick and the DejaVu fonts from the same Debian release, to
+# caption the 3D model's frames and encode its video (ADR-0047,
+# scripts/render-cabinet-3d.sh). A layer of its own, after Python's.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg imagemagick fonts-dejavu-core \
+ && rm -rf /var/lib/apt/lists/*

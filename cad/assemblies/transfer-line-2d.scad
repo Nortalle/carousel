@@ -137,49 +137,15 @@ function loop_seg_gap(p, l) = let (b = box_of(p), pc = p[0] == "c" ? p[1] : unde
                   : norm([max(b[0][0] - l[0], 0, l[0] - b[0][1]), max(l[1] - b[1][1], 0, b[1][0] - l[2])])) d - r - loop_reach;
 function loops_gap(p) = min([for (l = column_loops_worn) loop_seg_gap(p, l)]);
 function overlaps(a, b) = a[0] < b[1] && b[0] < a[1];
-function is_in(name, names) = len([for (n = names) if (n == name) 1]) > 0;
 function check(ok, what, value, rel, limit, unit = "mm") = assert(ok, str(what, ": ", value, " against ", limit)) echo("CHECK", what, value, rel, limit, str(unit, " ok"));
 mirror_z = [1, -1];   // side B is side A mirrored across the width
 
-// --- The parts of the line, side A (and side B where its places differ) ---
-// [name, side-view part, z span]
-function zs(c, half) = [c - half, c + half];
-worm_disc_r = max(clutch_diameter / 2, gear_tip(worm_lock_holes));   // the worm's locking disc, a 24-tooth gear
-function line_parts(side) = [
-  ["the worm's jaw hub and locking disc", ["r", [worm_hub, zs(worm_y, worm_disc_r)]], zs(z_worm_axis, worm_disc_r)],
-  ["clutch 1", ["r", [sleeve1, zs(worm_y, clutch_diameter / 2)]], zs(z_worm_axis, clutch_diameter / 2)],
-  ["the front spur's jaw hub", ["r", [front_hub, zs(worm_y, clutch_diameter / 2)]], zs(z_worm_axis, clutch_diameter / 2)],
-  ["the top shaft's front spur", ["r", [zs(front_spur_x, gear_face / 2), zs(worm_y, gear_tip(top_spur_teeth))]], zs(z_worm_axis, gear_tip(top_spur_teeth))],
-  ["the front shaft's spur", ["r", [zs(front_spur_x, gear_face / 2), zs(y_front, gear_tip(top_spur_teeth))]], zs(z_front, gear_tip(top_spur_teeth))],
-  ["the front shaft", ["r", [[front_spur_x + gear_face / 2, pinion_x(side)[0]], zs(y_front, drive_shaft_radius)]], zs(z_front, drive_shaft_radius)],
-  ["the top bevel pinion", ["r", [pinion_x(side), zs(y_front, bevel_tip[0])]], zs(z_front, bevel_tip[0])],
-  ["the large top bevel", ["c", [top_drive_x(side), y_front], bevel_tip[1]], z_large_bevel],
-  ["clutch 2", ["r", [sleeve2, zs(worm_y, clutch_diameter / 2)]], zs(z_worm_axis, clutch_diameter / 2)],
-  ["the back spur's jaw hub", ["r", [back_hub, zs(worm_y, clutch_diameter / 2)]], zs(z_worm_axis, clutch_diameter / 2)],
-  ["the top shaft's back spur", ["r", [zs(back_spur_x, gear_face / 2), zs(worm_y, gear_tip(top_spur_teeth))]], zs(z_worm_axis, gear_tip(top_spur_teeth))],
-  ["the back stub's spur", ["r", [zs(back_spur_x, gear_face / 2), zs(y_stub, gear_tip(top_spur_teeth))]], zs(z_stub, gear_tip(top_spur_teeth))],
-  ["the back stub", ["r", [[stub_x0, miter_x[0]], zs(y_stub, drive_shaft_radius)]], zs(z_stub, drive_shaft_radius)],
-  ["the back stub's miter", ["r", [miter_x, zs(y_stub, miter_tip)]], zs(z_stub, miter_tip)],
-  ["the drop shaft's top miter", ["r", [zs(drop_x, miter_tip), miter_y[1]]], zs(z_stub, miter_tip)],
-  ["the drop shaft", ["r", [zs(drop_x, drive_shaft_radius), drop_y]], zs(z_stub, drive_shaft_radius)],
-  ["the drop shaft's bottom miter", ["r", [zs(drop_x, miter_tip), miter_y[0]]], zs(z_bottom, miter_tip)],
-  ["the bottom shaft's miter", ["r", [miter_x, zs(y_bottom, miter_tip)]], zs(z_bottom, miter_tip)],
-  ["the bottom shaft", ["r", [bottom_shaft_x(side), zs(y_bottom, drive_shaft_radius)]], zs(z_bottom, drive_shaft_radius)],
-  ["the small crossed gear (H1-10)", ["r", [zs(bottom_drive_x(side), crossed_face / 2), zs(y_bottom, crossed_tip[0])]], zs(z_bottom, crossed_tip[0])],
-  ["the small crossed gear's boss", ["r", [crossed_small_boss(side), zs(y_bottom, crossed_boss[0] / 2)]], zs(z_bottom, crossed_boss[0] / 2)],
-  ["the large crossed gear (H1-20)", ["c", [bottom_drive_x(side), bottom_transfer_c[1]], crossed_tip[1]], z_crossed_large]];
-// the bottom drive shaft's carcass-side part, from its inner gear to the plate
-function drive_shafts(side) = [["the top drive shaft, past the inner train", ["c", [top_drive_x(side), y_front], drive_shaft_radius], [z_large_hub, a2_start("fixed")]],
-                               ["the bottom drive shaft, past the inner train", ["c", [bottom_drive_x(side), bottom_transfer_c[1]], drive_shaft_radius], [z_inner[1] + hub_gap, a2_start("fixed")]]];
+// The parts of the line (line_parts, drive_shafts) come from transfer.scad.
 pins_z = [a2_start("pins"), a2_end("pins")];
 columns_z = [a2_start("pins"), a2_end("chain")];
-handle_parts = [
-  ["the handle chain", ["r", [zs(handle_chain_x, link_chain_width / 2), [handle_y - link_out, worm_y + link_out]]], [min(handle_z, z_worm_axis) - link_out, max(handle_z, z_worm_axis) + link_out]],
-  ["the lock disc", ["r", [lock_x, zs(handle_y, lock_disc_diameter / 2)]], zs(handle_z, lock_disc_diameter / 2)]];
 lug_rects = concat([for (lg = lugs) for (x0 = tray_x0) ["r", [[x0 + lg[0] - lug_length / 2, x0 + lg[0] + lug_length / 2], [support_y(0, lg), support_y(places_per_column - 1, lg) + lug_thickness]]]],
                    [for (e = [[lugs[0], 0], [lugs[1], places_per_column - 1]]) ["r", [[tray_x0[0] + e[0][0] - lug_length / 2, tray_x0[1] + e[0][0] + lug_length / 2], [support_y(e[1], e[0]), support_y(e[1], e[0]) + lug_thickness]]]]);
 pocketed = ["the front shaft's spur"];   // the shaft plate is pocketed under it
-cross_part = ["r", [zs(cross_chain_x, link_chain_width / 2), zs(worm_y, link_out)]];
 
 // --- Checks: the handle (ADR-0045) ---
 grip = crank_grip_diameter / 2;
@@ -192,7 +158,6 @@ c3 = check(min(hc_gaps) >= part_clearance, "the handle chain in the front region
 hc_dogs = (handle_y - max(link_out, lock_disc_diameter / 2)) - (bottom_ends[0][1] + dog_reach);
 c4 = check(hc_dogs >= part_clearance, "the handle's sprocket and lock disc above the bottom transfer's dogs, which sweep the front region", hc_dogs, ">=", part_clearance);
 c5 = check(crank_plane >= gap, "the crank's index disc, its nearest turning part, in front of the front, at least the K-05 gap (no nip with the front)", crank_plane, ">=", gap);
-arm_plane = crank_plane + crank_index_thickness + hub_gap;   // the arm, in front of its index disc
 // The crank parks pointing down to within half an index step, beside the flap's width.
 park_angle = 180 / crank_index_positions;
 park_gap = handle_z - (crank_radius + crank_arm_width / 2) * sin(park_angle) - crank_arm_width / 2 * cos(park_angle) - flap_edge_z;
@@ -366,9 +331,8 @@ module column_drive() {
   layer(5, colour_drive) part(cross_part);
   layer(4.5, colour_rail) for (rp = rail_posts) translate(rp[0]) square(rp[1]);
 }
-clutch_names = ["the worm's jaw hub and locking disc", "clutch 1", "the front spur's jaw hub", "clutch 2", "the back spur's jaw hub"];
 module transfer_line() {
-  for (p = line_parts(0)) layer(is_in(p[0], clutch_names) ? 5.6 : 5.5, is_in(p[0], clutch_names) ? colour_clutch : colour_transfer_line) part(p[1]);
+  for (p = line_parts(0)) layer(p[3] == "clutch" ? 5.6 : 5.5, p[3] == "clutch" ? colour_clutch : colour_transfer_line) part(p[1]);
   for (p = drive_shafts(0)) layer(5.7, colour_transfer_line) part(p[1]);
   for (top = [true, false]) for (g = inner_gears(0, top)) layer(5.4, colour_transfer_line) ring(g, gear_r(inner_gear_teeth), 1.5);
   // the plate's zones and the pocket, outlined

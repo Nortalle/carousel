@@ -58,6 +58,7 @@ Status values: `proposed`, `accepted`, `rejected`, `deprecated`,
 | [0044](0044-select-the-motion-with-two-clutches-a-side-and-pin-the-idle-parts.md) | Select the motion with two clutches a side and pin the idle parts | accepted |
 | [0045](0045-put-the-handle-low-on-side-a-with-a-160-mm-indexed-crank.md) | Put the handle low on side A, with a 160 mm indexed crank | accepted |
 | [0046](0046-open-the-flap-only-in-columns-and-lock-the-handle-with-a-notched-disc.md) | Open the flap only in "columns" and lock the handle with a notched disc | accepted |
+| [0047](0047-add-ffmpeg-and-imagemagick-to-the-devcontainer-for-the-renders.md) | Add ffmpeg and ImageMagick to the devcontainer for the renders | accepted |
 
 ## Provisional choices
 

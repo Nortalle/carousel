@@ -15,7 +15,20 @@ traced to the [scenarios](../01-scenarios/README.md).
 | [drive-train-2d.scad](../../cad/assemblies/drive-train-2d.scad) | Drive ratios, handle forces and the time budget, with their checks | Done |
 | [drive-layout.md](drive-layout.md) | Study: where the drive fits in the side strips, with [drive-layout-2d.scad](../../cad/assemblies/drive-layout-2d.scad) | Worms and cross chain decided in ADR-0039; the column line in column-line.md; transfer line and handle for part 2 |
 | [column-line.md](column-line.md) | Study: how each worm wheel turns its side's four column loops, with [drive-layout-2d.scad](../../cad/assemblies/drive-layout-2d.scad) and [drive-train-2d.scad](../../cad/assemblies/drive-train-2d.scad) | Backed couplers driven at the middle, decided in [ADR-0040](../decisions/0040-turn-the-column-loops-through-backed-couplers-driven-at-the-middle.md) |
+| [cabinet-3d.scad](../../cad/assemblies/cabinet-3d.scad) | The whole unit in 3D as designed so far, moving with the cycle; checks that it fits the cabinet (SC-26, reference cabinet); rendered by `scripts/render-cabinet-3d.sh` to a video, still views and a 3D viewer page | Done for the slices so far; SC-26 fails for the smallest and largest cabinets (below) |
 | [transfer-line.md](transfer-line.md) | Study, drive layout part 2: the transfer line, the selector's clutches and the handle, with [transfer-line-2d.scad](../../cad/assemblies/transfer-line-2d.scad) | Decided in ADR-0043 to ADR-0046 |
+
+## Cabinet range (SC-26, K-10)
+
+The design does not yet adapt to the range of cabinets that SC-26 and K-10
+ask for. The 3D model checks that the unit fits the reference cabinet. With
+the smallest cabinet (`carcass_width=400`, `carcass_depth=460`,
+`board_thickness=16`), `parameters.scad` stops on K-05's back gap. With the
+largest (`carcass_width=900`, `carcass_depth=590`, `carcass_height=800`,
+`board_thickness=19`), it stops on the pitch against the tray height. Found by
+the review of the 3D model
+([02-openscad-modeling-cabinet-3d](../reviews/02-openscad-modeling-cabinet-3d.md),
+F4). To fix or defer by the maintainer's decision.
 
 ## Decided
 

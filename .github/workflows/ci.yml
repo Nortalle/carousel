@@ -26,3 +26,11 @@ jobs:
       - run: docker run --rm --user 1000:1000 carousel-dev openscad --version 2>&1 | tee /dev/stderr | grep -q '2026\.11'
       # ADR-0038: the study scripts' Python, numpy and scipy are in the image.
       - run: docker run --rm --user 1000:1000 carousel-dev python3 -c "import numpy, scipy; print(numpy.__version__, scipy.__version__)"
+      # ADR-0047: ffmpeg and ImageMagick caption and encode the 3D model's video.
+      # Each check fails on its own: no status is lost in a pipe.
+      - run: >-
+          docker run --rm --user 1000:1000 carousel-dev sh -c
+          'set -e; ffmpeg -hide_banner -version > /dev/null; magick -version > /dev/null;
+          ffmpeg -hide_banner -encoders | grep -q libx264;
+          magick -list font | grep -q "Font: DejaVu-Sans$";
+          ffmpeg -version | head -1; magick -version | head -1'

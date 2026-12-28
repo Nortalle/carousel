@@ -76,11 +76,7 @@ legend_swatch = 28;
 fn = 48;
 
 // --- Colours, one per kind of part (openscad-modeling skill) ---
-colour_carcass = "#b9b2a6";
-colour_worktop = "#8d7357";
-colour_front = "#6f5a44";
-colour_tray = [[0.91, 0.53, 0.37], [0.89, 0.69, 0.29], [0.56, 0.75, 0.35],
-               [0.31, 0.64, 0.65], [0.42, 0.50, 0.82], [0.71, 0.44, 0.77]];
+// (colours.scad: the carcass, worktop, front and the six trays' colours too)
 include <../lib/colours.scad>
 
 module layer(z, c) { color(c) translate([0, 0, z * layer_step]) linear_extrude(layer_step) children(); }
@@ -636,7 +632,7 @@ echo("INFO", "a tray pushed by hand at the front top place could drive the top t
 
 
 // --- Drawing ---
-layer(0, colour_carcass) carcass();
+layer(0, colour_carcass_side) carcass();
 layer(0, colour_worktop) worktop();
 layer(1, colour_front) fixed_front();
 layer(8, colour_flap) flap();

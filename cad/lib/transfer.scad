@@ -100,6 +100,44 @@ handle = [handle_chain_x, handle_y];
 lock_x = [front_inner_x + hub_gap, front_inner_x + hub_gap + lock_disc_thickness];
 z_outer_side = a2_end("fixed") + board_thickness;   // the cabinet's outer side
 
+// --- The parts of the line, side A (and side B where its places differ),
+// shared by transfer-line-2d.scad (checks) and cabinet-3d.scad (drawing) ---
+// [name, side-view part, z span, kind ("clutch" for the selector's parts, else "gear")]
+function is_in(name, names) = len([for (n = names) if (n == name) 1]) > 0;
+function zs(c, half) = [c - half, c + half];
+worm_disc_r = max(clutch_diameter / 2, gear_tip(worm_lock_holes));   // the worm's locking disc, a 24-tooth gear
+function line_parts(side) = [
+  ["the worm's jaw hub and locking disc", ["r", [worm_hub, zs(worm_y, worm_disc_r)]], zs(z_worm_axis, worm_disc_r), "clutch"],
+  ["clutch 1", ["r", [sleeve1, zs(worm_y, clutch_diameter / 2)]], zs(z_worm_axis, clutch_diameter / 2), "clutch"],
+  ["the front spur's jaw hub", ["r", [front_hub, zs(worm_y, clutch_diameter / 2)]], zs(z_worm_axis, clutch_diameter / 2), "clutch"],
+  ["the top shaft's front spur", ["r", [zs(front_spur_x, gear_face / 2), zs(worm_y, gear_tip(top_spur_teeth))]], zs(z_worm_axis, gear_tip(top_spur_teeth)), "gear"],
+  ["the front shaft's spur", ["r", [zs(front_spur_x, gear_face / 2), zs(y_front, gear_tip(top_spur_teeth))]], zs(z_front, gear_tip(top_spur_teeth)), "gear"],
+  ["the front shaft", ["r", [[front_spur_x + gear_face / 2, pinion_x(side)[0]], zs(y_front, drive_shaft_radius)]], zs(z_front, drive_shaft_radius), "gear"],
+  ["the top bevel pinion", ["r", [pinion_x(side), zs(y_front, bevel_tip[0])]], zs(z_front, bevel_tip[0]), "gear"],
+  ["the large top bevel", ["c", [top_drive_x(side), y_front], bevel_tip[1]], z_large_bevel, "gear"],
+  ["clutch 2", ["r", [sleeve2, zs(worm_y, clutch_diameter / 2)]], zs(z_worm_axis, clutch_diameter / 2), "clutch"],
+  ["the back spur's jaw hub", ["r", [back_hub, zs(worm_y, clutch_diameter / 2)]], zs(z_worm_axis, clutch_diameter / 2), "clutch"],
+  ["the top shaft's back spur", ["r", [zs(back_spur_x, gear_face / 2), zs(worm_y, gear_tip(top_spur_teeth))]], zs(z_worm_axis, gear_tip(top_spur_teeth)), "gear"],
+  ["the back stub's spur", ["r", [zs(back_spur_x, gear_face / 2), zs(y_stub, gear_tip(top_spur_teeth))]], zs(z_stub, gear_tip(top_spur_teeth)), "gear"],
+  ["the back stub", ["r", [[stub_x0, miter_x[0]], zs(y_stub, drive_shaft_radius)]], zs(z_stub, drive_shaft_radius), "gear"],
+  ["the back stub's miter", ["r", [miter_x, zs(y_stub, miter_tip)]], zs(z_stub, miter_tip), "gear"],
+  ["the drop shaft's top miter", ["r", [zs(drop_x, miter_tip), miter_y[1]]], zs(z_stub, miter_tip), "gear"],
+  ["the drop shaft", ["r", [zs(drop_x, drive_shaft_radius), drop_y]], zs(z_stub, drive_shaft_radius), "gear"],
+  ["the drop shaft's bottom miter", ["r", [zs(drop_x, miter_tip), miter_y[0]]], zs(z_bottom, miter_tip), "gear"],
+  ["the bottom shaft's miter", ["r", [miter_x, zs(y_bottom, miter_tip)]], zs(z_bottom, miter_tip), "gear"],
+  ["the bottom shaft", ["r", [bottom_shaft_x(side), zs(y_bottom, drive_shaft_radius)]], zs(z_bottom, drive_shaft_radius), "gear"],
+  ["the small crossed gear (H1-10)", ["r", [zs(bottom_drive_x(side), crossed_face / 2), zs(y_bottom, crossed_tip[0])]], zs(z_bottom, crossed_tip[0]), "gear"],
+  ["the small crossed gear's boss", ["r", [crossed_small_boss(side), zs(y_bottom, crossed_boss[0] / 2)]], zs(z_bottom, crossed_boss[0] / 2), "gear"],
+  ["the large crossed gear (H1-20)", ["c", [bottom_drive_x(side), bottom_transfer_c[1]], crossed_tip[1]], z_crossed_large, "gear"]];
+// the bottom drive shaft's carcass-side part, from its inner gear to the plate
+function drive_shafts(side) = [["the top drive shaft, past the inner train", ["c", [top_drive_x(side), y_front], drive_shaft_radius], [z_large_hub, a2_start("fixed")]],
+                               ["the bottom drive shaft, past the inner train", ["c", [bottom_drive_x(side), bottom_transfer_c[1]], drive_shaft_radius], [z_inner[1] + hub_gap, a2_start("fixed")]]];
+handle_parts = [
+  ["the handle chain", ["r", [zs(handle_chain_x, link_chain_width / 2), [handle_y - link_out, worm_y + link_out]]], [min(handle_z, z_worm_axis) - link_out, max(handle_z, z_worm_axis) + link_out]],
+  ["the lock disc", ["r", [lock_x, zs(handle_y, lock_disc_diameter / 2)]], zs(handle_z, lock_disc_diameter / 2)]];
+cross_part = ["r", [zs(cross_chain_x, link_chain_width / 2), zs(worm_y, link_out)]];
+arm_plane = crank_plane + crank_index_thickness + hub_gap;   // the arm, in front of its index disc
+
 // --- Zones on the shaft plate (P-14): bearings of the line's shafts that
 // end on it, and the pocket under the front spur pair, for both sides ---
 transfer_plate_zones = concat(

@@ -453,3 +453,13 @@ function shaft_plate_sleeve() = [stub_sleeve[0], stub_sleeve[1], stub_bearing[2]
 function shaft_plate_area() = plate_size[0] * plate_size[1] / 1e6;
 function shaft_plate_small_area() = (len(coupler_blocks) * stub_block_width * coupler_block_length + len(tension_blocks) * stub_block_width * tension_block_length
   + len(discs) * spacer_disc * spacer_disc + (bridge_span + 2 * bridge_boss) * (bridge_drop + 2 * bridge_boss)) / 1e6;
+// For the 3D assembly (cabinet-3d.scad): the parts on the plate's tray face
+// in the side view, the coupler and tension blocks (P-15, P-16, mid-travel)
+// and the top idlers' spacer discs (P-17); C3's bridge (P-18) is bridge_2d()
+// at shaft_plate_bridge_z().
+module shaft_plate_parts_2d() {
+  for (b = blocks) block_shape(b);
+  for (dsc = discs) translate(dsc) circle(spacer_disc / 2, $fn = fn);
+}
+function shaft_plate_bridge_z() = z_bridge;
+function shaft_plate_box() = [plate_x, plate_y];   // the plate in the side view, [x span, y span]
