@@ -461,7 +461,7 @@ grid fall from 32 to 24, against at least 20.
 
 ## 10. Bought items, cost and open points
 
-Counted for both sides. They get `H-xx` IDs in the drive's parts slice.
+Counted for both sides. They now have IDs H-30 to H-57 in [`bill-of-materials.scad`](../../cad/assemblies/bill-of-materials.scad).
 
 | Item | Count | Source |
 | --- | --- | --- |
@@ -480,7 +480,7 @@ Counted for both sides. They get `H-xx` IDs in the drive's parts slice.
 | Thrust ball bearings for the worms, 10 mm bore | 4 | |
 
 The lock disc and the crank's index disc are routed from the plate's aluminium.
-The items are not priced. Together with the aluminium of
+Their prices are in [drive-cost.md](drive-cost.md). Together with the aluminium of
 [R-40](../00-framing/risks.md#register), they press on
 [K-12](../00-framing/README.md#success-criteria). The cost question is
 [Q-04](../00-framing/scope.md#open-questions).

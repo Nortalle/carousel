@@ -1,21 +1,33 @@
 // Bill of materials of the parts modelled so far (ADR-0031, ADR-0032,
-// ADR-0033, ADR-0036, ADR-0037, ADR-0042): one ECHO row per made part (P-xx) and per bought item (H-xx),
+// ADR-0033, ADR-0036, ADR-0037, ADR-0042), and the drive's bought items
+// as designed (ADR-0027, ADR-0039 to ADR-0046; priced in
+// docs/02-design/drive-cost.md): one ECHO row per made part (P-xx) and per bought item (H-xx),
 // with its quantity for one unit computed from the parameters, its stock or
 // standard, the process or a supplier, and for bought items at least one
 // alternative. scripts/bom.sh turns the rows into build/bom.md. H-04 (film
 // tape) and H-07 (DIY-store bracket) were withdrawn by ADR-0033; their IDs
 // are not reused. The list grows as each slice of Step 2 adds parts; the
-// drive, the chains, the standoffs, the lip and the carcass parts are not
-// in it yet.
+// drive's made parts (brackets, worm housings, pins and their brackets,
+// dogs, pawl, lever), its screws, the standoffs, the lip and the carcass
+// parts are not in it yet, nor the drive's small bought items (feather
+// keys, spring pins, the back stub's tube sleeve, the chains' tensioners).
+// The drive's ball bearings, bar stock and cables are counted by estimate
+// until its brackets are designed (marked so). The drive's rows leave the
+// screw and tool fields empty, so the K-08 check below does not yet see
+// the drive: its tools (a chain riveter or circlip pliers, a pin punch,
+// a spanner for the plunger's lock nut) are counted with the brackets
+// slice (INFO line).
 //
 // Row: "BOM", id, name, quantity, unit, stock or standard, process or
 // source, alternative. Each row also carries, for the checks only, its
 // screw size and the tool that fits it (K-08), its fablab processes (K-15)
 // and the hand tools that make it (C-03).
 //
-// Traces to: P-01 to P-20, H-01 to H-03, H-05, H-06, H-08 to H-29; SC-19,
-// SC-20, SC-21, SC-23, SC-31; ADR-0031, ADR-0032, ADR-0033, ADR-0034,
-// ADR-0036, ADR-0037; K-08, K-11, K-15; S-23, S-83, S-84, S-87, S-88, S-89.
+// Traces to: P-01 to P-20, H-01 to H-03, H-05, H-06, H-08 to H-57; SC-19,
+// SC-20, SC-21, SC-23, SC-31; ADR-0027, ADR-0031, ADR-0032, ADR-0033,
+// ADR-0034, ADR-0036, ADR-0037, ADR-0039 to ADR-0046; K-08, K-11, K-12,
+// K-15; S-23, S-78 to S-80, S-82 to S-84, S-87 to S-89, S-97, S-98, S-101 to S-103,
+// S-105 to S-108.
 //
 // Breaking runs (each must stop with ERROR):
 //   -D 'frame_screw=3'   (a fourth screw size: M3 frame screws beside the M4 rail screws)
@@ -23,7 +35,7 @@
 //
 // Run: scripts/bom.sh (build/bom.md).
 
-include <../lib/kinematics.scad>   // includes parameters.scad
+include <../lib/transfer.scad>   // includes drive.scad, kinematics.scad and parameters.scad
 use <../parts/tray-box.scad>
 use <../parts/top-frame.scad>
 use <../parts/shaft-plate.scad>
@@ -58,6 +70,29 @@ function flat(b) = str(b[0], " x ", b[1]);
 function m(d) = str("M", d);
 function angle(a, b, t) = str("L ", a, " x ", b, " x ", t);
 iso10642 = ", ISO 10642, 8.8, zinc-plated";
+// The drive (ADR-0027, ADR-0039 to ADR-0046), for both sides.
+column_loops = loops_per_side * sides;                                 // four per side
+transfer_loops = 2 * sides;                                           // a top and a bottom loop per side
+transfer_links = round(2 * transfer_straight / chain_pitch) + transfer_sprocket_teeth;
+chain_cut_allowance = 200;                                            // estimate: spare 08B chain for cutting the twelve loops, mm
+attachment_chain = ceil((column_loops * loop_length + transfer_loops * transfer_links * chain_pitch + chain_cut_allowance) / 100) / 10;   // bought length, m, rounded up to 0.1 m
+function chain_run(c1, r1, c2, r2) = let (d = norm(c2 - c1)) 2 * sqrt(d * d - pow(r1 - r2, 2)) + PI * (r1 + r2) + 2 * (r1 - r2) * asin((r1 - r2) / d) * PI / 180;
+cross_span = (inner_width - strip_framing - gap + z_worm_axis) - (strip_framing + gap - z_worm_axis);   // the cross chain's sprockets, across the width (as cabinet-3d.scad)
+link_chains = sides * chain_run(couplers[driven_coupler], link_r_low, wheel, link_r)                  // the wheel to C3, each side
+  + 2 * cross_span + 2 * PI * link_r                                                                  // the cross chain
+  + chain_run([strip_framing + gap - handle_z, handle_y], link_r, [strip_framing + gap - z_worm_axis, worm_y], link_r);   // the handle chain, side A (its centres across the width, the same plane)
+link_chain_length = ceil(link_chains / 100) / 10;
+coupler_13 = len([for (t = coupler_teeth) if (t == 13) t]);
+locking_gear_teeth = worm_lock_holes;   // the worms' locking discs, catalogue spur gears (transfer.scad)
+inner_gear_count = sum([for (side = [0, 1]) for (top = [true, false]) len(inner_gears(side, top))]);
+function sum(v, i = 0) = i == len(v) ? 0 : v[i] + sum(v, i + 1);
+clutch_hubs = sides * (2 * 2 + 3);    // per side two sleeves of two hubs (clutches 1 and 2), and the worm's, the front spur's and the back spur's jaw hubs (ADR-0044)
+spur_gears = sides * 4;               // per side the front and back 1:1 pairs from the top shaft (ADR-0043)
+drive_bearings = 50;                  // estimate (transfer-line.md section 10) until the brackets slice counts them
+keyed_top_shaft = 600;                // estimate: each top shaft's length, mm, until the brackets slice
+// The counts of transfer-line.md section 10, so that a change in the model shows here.
+assert(transfer_links % 2 == 0, str("a transfer loop of ", transfer_links, " links cannot close with a connecting link"));
+assert(inner_gear_count == 15 && clutch_hubs == 14 && spur_gears == 8, str("the drive's counts left transfer-line.md section 10: ", inner_gear_count, " inner gears, ", clutch_hubs, " jaw hubs, ", spur_gears, " spurs"));
 
 // id, name, quantity, unit, stock or standard, process or source,
 // alternative; for the checks: screw size (K-08), tool to fit it (K-08),
@@ -152,7 +187,43 @@ rows_listed = [
   ["H-28", str("bright steel flat bar 30 x ", backing_width, ", EN 10278, S235JRC+C"), metres(guides_per_side * sides, backing_length), "m", "cold-drawn, cut to length", "steel stockholder (S-84)",
    str("hot-rolled flat bar 30 x ", backing_width, ", EN 10058, the rollers' edge filed smooth"), "", "", [], []],
   ["H-29", str("steel sleeve ", shaft_plate_sleeve()[0], " x ", shaft_plate_sleeve()[1], " x ", shaft_plate_sleeve()[2], " mm"), stubs_per_side * sides, "pc", "in each stub bearing's bore, round its screw", "machine-parts supplier (bearing spacer sleeve)",
-   str("cut from precision steel tube ", shaft_plate_sleeve()[0], " x 1 mm (EN 10305-1), drilled out to ", shaft_plate_sleeve()[1], " mm, its ends filed square"), "", "", [], []]];
+   str("cut from precision steel tube ", shaft_plate_sleeve()[0], " x 1 mm (EN 10305-1), drilled out to ", shaft_plate_sleeve()[1], " mm, its ends filed square"), "", "", [], []],
+  // The drive's bought items (docs/02-design/drive-cost.md gives each a price and its source).
+  ["H-30", "roller chain 08B-1, ISO 606, K2 bent attachment on every outer link, one side", attachment_chain, "m",
+   str(column_loops, " column loops of ", loop_length / chain_pitch, " links and ", transfer_loops, " transfer loops of ", transfer_links, " links, cut in the fablab"), "chain supplier (S-78, S-105)",
+   "plain 08B-1 chain with a K2 connecting link only where a pin or a dog stands (drive-cost.md, lever L2)", "", "", [], []],
+  ["H-31", "offset link 08B-1, ISO 606, type 12", column_loops, "pc", "closes each 91-link column loop", "chain supplier (S-79, S-105)", "any maker's 08B-1 offset link with its own pin", "", "", [], []],
+  ["H-32", "connecting link 08B-1 with a K2 attachment, one side", transfer_loops, "pc", "closes each transfer loop", "chain supplier (S-105)", "a plain 08B-1 connecting link, its attachment left out where no dog stands", "", "", [], []],
+  ["H-33", str("plate wheel 08B-1, ", sprocket_teeth, " teeth, no hub"), 2 * column_loops + coupler_13 * sides, "pc",
+   str("the idlers and couplers C1 and C2, bored to ", stub_bearing[1], " mm in the fablab for the bearing"), "chain supplier (S-80, S-105)", "the same plate wheel from another maker (BS/ISO 606 B tooth form)", "", "", [], []],
+  ["H-34", str("plate wheel 08B-1, ", coupler_teeth[driven_coupler], " teeth, no hub"), sides, "pc", "coupler C3", "chain supplier (S-98, S-105)", "the same plate wheel from another maker", "", "", [], []],
+  ["H-35", str("sprocket 08B-1, ", transfer_sprocket_teeth, " teeth, one-sided hub, pilot bore"), 2 * transfer_loops, "pc", "the transfer loops' end sprockets", "chain supplier (S-80, S-105)", "the same sprocket from another maker", "", "", [], []],
+  ["H-36", "roller chain 05B-1, ISO 606, plain", link_chain_length, "m", "the link chains (the wheel to C3), the cross chain and the handle chain, each a whole even number of links, closed by H-56", "chain supplier (S-97, S-105)",
+   "any maker's 05B-1 simplex chain", "", "", [], []],
+  ["H-37", str("sprocket 05B-1, ", link_sprocket_teeth, " teeth, one-sided hub, pilot bore"), sides + 2 + 2, "pc", "on the wheels' shafts, the cross chain's ends, the handle chain's ends", "chain supplier (S-105)",
+   "the same sprocket from another maker", "", "", [], []],
+  ["H-38", str("plate wheel 05B-1, ", coupler_link_teeth, " teeth"), sides, "pc", "the link chain on C3's hub", "chain supplier (S-98, S-105)", "a 25-tooth 05B-1 sprocket with hub", "", "", [], []],
+  ["H-39", "worm, module 2, single start", sides, "pc", "the top shafts", "gear supplier (S-82, S-106)", "a module-2 single-start worm of another range: the centre distance and the lead change, so the drive's model and K-03 are checked again", "", "", [], []],
+  ["H-40", str("worm wheel, module 2, ", worm_ratio, " teeth, bronze"), sides, "pc", "the wheels on the shaft plates", "gear supplier (S-82, S-106)", "the matching wheel of the worm's range (H-39's alternative)", "", "", [], []],
+  ["H-41", str("spur gear, module 1, ", top_spur_teeth, " teeth, steel"), spur_gears, "pc", "the front and back spur pairs", "gear supplier (S-101, S-106)", "a module-1 steel spur gear of 10 mm face from another range, the layers checked again", "", "", [], []],
+  ["H-42", str("spur gear, module 1, ", inner_gear_teeth, " teeth, steel"), inner_gear_count, "pc", "the inner trains", "gear supplier (S-101, S-106)", "a module-1 steel spur gear of 10 mm face from another range, the layers checked again", "", "", [], []],
+  ["H-43", str("spur gear, module 1, ", locking_gear_teeth, " teeth, steel"), sides, "pc", "the worms' locking gears", "gear supplier (S-101, S-106)", "a module-1 steel spur gear of another range", "", "", [], []],
+  ["H-44", str("bevel gear pair, module 1, ", bevel_teeth[0], "/", bevel_teeth[1], " teeth, steel"), sides, "pair", "the front shaft to the top drive shaft", "gear supplier (S-101, S-106)", "a 1:2 module-1 steel bevel pair of another range, its mounting distances read again", "", "", [], []],
+  ["H-45", str("miter gear pair, module 1, ", miter_teeth, "/", miter_teeth, " teeth, steel"), 2 * sides, "pair", "the drop shaft's two corners", "gear supplier (S-103, S-106)", "a module-1 steel miter pair of another range", "", "", [], []],
+  ["H-46", str("crossed helical gear, module 1, 45 deg right hand, ", crossed_teeth[0], " teeth"), sides, "pc", "the bottom shaft", "gear supplier (S-101, S-106)", "a 45 deg helical pair of another ratio-1:2 size (13/26 teeth), the layout checked again", "", "", [], []],
+  ["H-47", str("crossed helical gear, module 1, 45 deg right hand, ", crossed_teeth[1], " teeth"), sides, "pc", "the bottom drive shaft", "gear supplier (S-101, S-106)", "H-46's alternative", "", "", [], []],
+  ["H-48", "jaw-coupling hub, size 14, bore 10 with a keyway", clutch_hubs, "pc", "the selector's sleeves and the jaws they engage (ADR-0044)", "coupling supplier (S-101, S-106)", "an unbored jaw-coupling hub of the same size, bored and keyed in the fablab", "", "", [], []],
+  ["H-49", "deep groove ball bearing, 2RS, for 10, 8 and 6 mm shafts, and in the worms' bores", drive_bearings, "pc", "the drive's shafts and idlers (an estimate until the brackets slice)", "bearing supplier (S-107)", "any maker's bearing of the same size", "", "", [], []],
+  ["H-50", "thrust ball bearing 51100, 10 mm bore", 2 * sides, "pc", "the worms' axial loads", "bearing supplier (S-107)", "any maker's 51100", "", "", [], []],
+  ["H-51", "precision ground steel bar, h6 or h9, 10, 8 and 6 mm", 4.5, "m", "the drive's other shafts and axles: about 2 m of 10 mm, 1 m of 8 mm, 1.5 m of 6 mm (an estimate until the brackets slice)", "machine-parts supplier (S-107)", "silver steel rod of the same diameters", "", "", [], []],
+  ["H-52", "cranked handle with retractable grip, 160 mm, bore 17, and an indexing plunger 5 mm, M10", 1, "set", "the crank (ADR-0045)", "operating-parts supplier (S-102, S-107)", "another maker's 160 mm crank with fold-away grip and a 5 mm indexing plunger", "", "", [], []],
+  ["H-53", "push-pull cable with end fittings, about 600 mm (an estimate until the selector slice)", 2, "pc", "the selector's shift rods to its lever (ADR-0044)", "model or machine-parts supplier (S-107)", "a steel rod and bell crank made in the fablab", "", "", [], []],
+  ["H-54", str("plain bush, polymer or sintered bronze, 10 x ", spur_bore), 2 * sides, "pc", "the front and back spurs idling on the top shaft (ADR-0043)", "plain-bearing supplier (S-107, size to confirm)", "a sintered bronze bush of the same size", "", "", [], []],
+  ["H-55", "precision steel shaft 10 mm with a feather keyway, cut to length", sides, "pc", str("the top shafts, about ", keyed_top_shaft, " mm each (an estimate); ADR-0043: the fablab cannot cut the keyway"), "machine-parts supplier (no catalogue price found, S-107)",
+   "a 10 mm hexagon bar with hexagon-bored sleeves (transfer-line.md, open point 7)", "", "", [], []],
+  ["H-56", "connecting link 05B-1, or a riveting link", 4, "pc", "closes the two link chains, the cross chain and the handle chain; riveting keeps the chain's width in its track (parameters.scad), a spring clip needs no riveter (K-08): open", "chain supplier (S-105)",
+   "a riveting link 05B-1, closed with a chain riveter", "", "", [], []],
+  ["H-57", "plain bush, polymer or sintered bronze, 10 x 17", 1, "pc", "the crank idling on the handle shaft (ADR-0045)", "plain-bearing supplier (S-107, size to confirm)", "a sintered bronze bush of the same size", "", "", [], []]];
 assert(plate_screw == flat_bar_screw, "the corner plates' screws are no longer the length of H-09");
 
 run_glue_probe = false;
@@ -189,4 +260,5 @@ echo("CHECK", "screw sizes and tool types for building and repairing (K-08, SC-2
 processes = unique([for (r = rows) for (p = r[9]) p]);
 assert(len(processes) >= 2, str("K-15: only ", processes));
 echo("CHECK", "fablab processes in the parts so far (K-15, SC-23)", processes, len(processes), ">=", 2, "ok");
+echo("INFO", "the drive's rows carry no screw or tool yet: its tools (a chain riveter or circlip pliers, a pin punch, a spanner for the plunger's lock nut) are counted with the brackets slice (K-08, SC-21)");
 echo("INFO", "tools to make the parts, beyond the fablab's machines:", making_tools, "(they widen C-03, ADR-0031; Q-05)");

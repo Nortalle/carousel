@@ -17,6 +17,7 @@ traced to the [scenarios](../01-scenarios/README.md).
 | [column-line.md](column-line.md) | Study: how each worm wheel turns its side's four column loops, with [drive-layout-2d.scad](../../cad/assemblies/drive-layout-2d.scad) and [drive-train-2d.scad](../../cad/assemblies/drive-train-2d.scad) | Backed couplers driven at the middle, decided in [ADR-0040](../decisions/0040-turn-the-column-loops-through-backed-couplers-driven-at-the-middle.md) |
 | [cabinet-3d.scad](../../cad/assemblies/cabinet-3d.scad) | The whole unit in 3D as designed so far, moving with the cycle; checks that it fits the cabinet (SC-26, reference cabinet); rendered by `scripts/render-cabinet-3d.sh` to a video, still views and a 3D viewer page | Done for the slices so far; SC-26 fails for the smallest and largest cabinets (below) |
 | [transfer-line.md](transfer-line.md) | Study, drive layout part 2: the transfer line, the selector's clutches and the handle, with [transfer-line-2d.scad](../../cad/assemblies/transfer-line-2d.scad) | Decided in ADR-0043 to ADR-0046 |
+| [drive-cost.md](drive-cost.md) | The drive's bought items (H-30 to H-57) priced from catalogues, against K-12; cost levers | Done; K-12 and Q-04 for the maintainer (R-46) |
 
 ## Cabinet range (SC-26, K-10)
 
